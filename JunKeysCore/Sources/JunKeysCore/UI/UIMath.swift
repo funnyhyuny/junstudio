@@ -12,3 +12,13 @@ public func faderPosition(db: Double) -> Double {
     if db <= 0 { return (db + 60) / 60 * 0.75 }
     return 0.75 + min(db, 6) / 6 * 0.25
 }
+
+/// Vertical knob drag: 200 pt up = full range; fine (⌥) = 1/10 (spec 5.6.3 ②).
+public func knobValue(start: Double, dragDeltaY: Double, fine: Bool) -> Double {
+    min(max(start + dragDeltaY / 200 * (fine ? 0.1 : 1), 0), 1)
+}
+
+/// Scale for the fixed 1440×900 live layout inside a window (spec 5.6.9).
+public func scaleToFit(window: CGSize, base: CGSize = CGSize(width: 1440, height: 900)) -> CGFloat {
+    min(window.width / base.width, window.height / base.height)
+}
