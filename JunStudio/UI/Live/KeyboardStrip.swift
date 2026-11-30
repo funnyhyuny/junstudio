@@ -3,9 +3,11 @@ import SwiftUI
 
 /// ⑧ Keyboard range strip (spec 5.6.3 ⑧): stacked layer range bars with sound names above a centred
 /// keyboard, held keys lit in the receiving layer colour,
-/// drone trigger octave tinted.
+/// drone trigger octave tinted. Clicking or dragging on the keys plays them (no MIDI keyboard needed).
 struct KeyboardStrip: View {
     @Bindable var state: AppState
+    /// Note sounding from the mouse, so a drag can glide key to key and release cleanly.
+    @State private var mouseNote: UInt8?
 
     private var range: ClosedRange<UInt8> {
         switch state.settings.keyboardKeys {
@@ -16,35 +18,45 @@ struct KeyboardStrip: View {
     }
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1.0 / 30)) { _ in
-            let held = state.processor?.heldNotes ?? []
-            Canvas { ctx, size in draw(ctx, size, held: held) }
+        GeometryReader { geo in
+            TimelineView(.periodic(from: .now, by: 1.0 / 30)) { _ in
+                let held = state.processor?.heldNotes ?? []
+                Canvas { ctx, size in draw(ctx, size, held: held) }
+            }
+            .contentShape(Rectangle())
+            .gesture(DragGesture(minimumDistance: 0)
+                .onChanged { v in play(layout(geo.size).note(atX: v.location.x, y: v.location.y)) }
+                .onEnded { _ in play(nil) })
         }
+        .onDisappear { play(nil) }
         .stagePanel(padding: 0)
         .accessibilityElement()
-        .accessibilityLabel("건반 음역 표시")
+        .accessibilityLabel("건반. 눌러서 소리를 들어 볼 수 있어요")
     }
 
-    private static func isBlack(_ n: UInt8) -> Bool { [1, 3, 6, 8, 10].contains(Int(n) % 12) }
+    private static func isBlack(_ n: UInt8) -> Bool { KeyboardLayout.isBlack(n) }
+
+    private func layout(_ size: CGSize) -> KeyboardLayout {
+        KeyboardLayout(range: range, width: size.width, height: size.height, layerCount: state.layerInfos.count)
+    }
+
+    /// Sends the mouse note through the same path as a MIDI keyboard (layers, drone trigger, held lights).
+    private func play(_ note: UInt8?) {
+        guard note != mouseNote, let p = state.processor else { return }
+        if let old = mouseNote { p.handle(.noteOff(channel: 0, note: old)) }
+        if let new = note { p.handle(.noteOn(channel: 0, note: new, velocity: 96)) }
+        mouseNote = note
+    }
 
     private func draw(_ ctx: GraphicsContext, _ size: CGSize, held: Set<UInt8>) {
-        let notes = Array(range)
+        let k = layout(size)
+        let notes = k.notes
         let whites = notes.filter { !Self.isBlack($0) }
-        let pad: CGFloat = 8
-        let barH: CGFloat = 11
+        let barH = KeyboardLayout.barHeight
         let layers = state.layerInfos
-        let barsH = CGFloat(max(layers.count, 1)) * (barH + 1)
-        // Keys sit at the bottom; the whole keyboard keeps a fixed key shape and is centred.
-        let keyH = min(size.height - 2 * pad - barsH - 2, 56)
-        let w = min((size.width - 2 * pad) / CGFloat(whites.count), keyH / 3)
-        let left = (size.width - w * CGFloat(whites.count)) / 2
-        let keyTop = size.height - pad - keyH
-        let barTop = keyTop - 2 - barsH
+        let keyH = k.keyHeight, w = k.whiteWidth, keyTop = k.keyTop, barTop = k.barTop
         var x: [UInt8: CGFloat] = [:]
-        var wi = 0
-        for n in notes {
-            if Self.isBlack(n) { x[n] = left + CGFloat(wi) * w - w * 0.3 } else { x[n] = left + CGFloat(wi) * w; wi += 1 }
-        }
+        for n in notes { x[n] = k.x(of: n).map { CGFloat($0) } }
         func color(for n: UInt8) -> Color? {
             layers.first { $0.keyRange.contains(n) }.map { Theme.color($0.category) }
         }
