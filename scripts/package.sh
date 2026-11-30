@@ -13,6 +13,8 @@ BUILT=build/Build/Products/Release/JunStudio.app
 # Sign outside synced folders (iCloud/File Provider re-adds extended attributes that codesign rejects).
 STAGE=$(mktemp -d)
 trap 'rm -rf "$STAGE"' EXIT
+# Keep the Release build out of Launchpad / "Open With" (spec: only the installed app should appear).
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -u "$BUILT" 2>/dev/null || true
 ditto --noextattr --norsrc "$BUILT" "$STAGE/JunStudio.app"
 APP="$STAGE/JunStudio.app"
 xattr -cr "$APP"
