@@ -18,7 +18,7 @@ import Observation
 
     private(set) var status: Status = .idle
 
-    static let feed = URL(string: "https://api.github.com/repos/funnyhyuny/junkeys-releases/releases/latest")!
+    static let feed = URL(string: "https://api.github.com/repos/funnyhyuny/junkeys/releases/latest")!
     @ObservationIgnored private var loop: Task<Void, Never>?
 
     var localBuild: Int { Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "") ?? 0 }

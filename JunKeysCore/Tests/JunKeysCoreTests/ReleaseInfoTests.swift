@@ -9,7 +9,7 @@ private func release(tag: String, assets: String) -> Data {
 }
 
 private let zipAsset = """
-{"name":"JunStudio.zip","browser_download_url":"https://github.com/funnyhyuny/junkeys-releases/releases/download/v0.1.0-b7/JunStudio.zip","digest":"sha256:ABCDEF"}
+{"name":"JunStudio.zip","browser_download_url":"https://github.com/funnyhyuny/junkeys/releases/download/v0.1.0-b7/JunStudio.zip","digest":"sha256:ABCDEF"}
 """
 
 @Test func parsesLatestRelease() throws {
@@ -22,14 +22,15 @@ private let zipAsset = """
 }
 
 @Test func rejectsMissingDigest() {
-    let asset = #"{"name":"JunStudio.zip","browser_download_url":"https://github.com/funnyhyuny/junkeys-releases/releases/download/v1/JunStudio.zip"}"#
+    let asset = #"{"name":"JunStudio.zip","browser_download_url":"https://github.com/funnyhyuny/junkeys/releases/download/v1/JunStudio.zip"}"#
     #expect(throws: ReleaseInfo.ParseError.noDigest) { try ReleaseInfo.parse(release(tag: "v1.2.3-b40", assets: asset)) }
 }
 
 @Test func rejectsDownloadOutsideReleasesRepo() {
-    for url in ["https://evil.example/funnyhyuny/junkeys-releases/releases/download/v1/JunStudio.zip",
-                "http://github.com/funnyhyuny/junkeys-releases/releases/download/v1/JunStudio.zip",
-                "https://github.com/other/repo/releases/download/v1/JunStudio.zip"] {
+    for url in ["https://evil.example/funnyhyuny/junkeys/releases/download/v1/JunStudio.zip",
+                "http://github.com/funnyhyuny/junkeys/releases/download/v1/JunStudio.zip",
+                "https://github.com/other/repo/releases/download/v1/JunStudio.zip",
+                "https://github.com/funnyhyuny/junkeys-releases/releases/download/v1/JunStudio.zip"] {
         let asset = #"{"name":"JunStudio.zip","browser_download_url":"\#(url)","digest":"sha256:ab"}"#
         #expect(throws: ReleaseInfo.ParseError.untrustedURL) { try ReleaseInfo.parse(release(tag: "v1.2.3-b40", assets: asset)) }
     }

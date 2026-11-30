@@ -12,7 +12,7 @@ public struct ReleaseInfo: Equatable, Sendable {
 
     public static let assetName = "JunStudio.zip"
     /// Only zips served from this repo's release downloads are accepted.
-    public static let downloadPrefix = "/funnyhyuny/junkeys-releases/releases/download/"
+    public static let downloadPrefix = "/funnyhyuny/junkeys/releases/download/"
 
     public enum ParseError: Error, Equatable { case badJSON, badTag(String), noZip, untrustedURL, noDigest }
 
