@@ -33,6 +33,8 @@ import Observation
     var dim = false
     var learningTarget: ControlTarget?
     var droneAvailable = false
+    var layerInfos: [LayerInfo] = []
+    var panel: Panel?
 
     // MARK: Dependencies
 
@@ -217,6 +219,11 @@ import Observation
         for k in 1...8 { engine.setMacro(k, knobs[k - 1]) }
         layerVolumes = engine.active.map(\.volumeDb)
         buttons = engine.active.map(\.buttons)
+        layerInfos = engine.active.enumerated().map { i, s in
+            LayerInfo(slotID: s.id, name: s.patchName.replacingOccurrences(of: "dev-", with: "Dev "), category: s.category,
+                      buttonTitles: s.spec.buttons, buttonEnabled: (0..<3).map { engine.buttonEnabled(layer: i, index: $0) },
+                      defaultDb: s.spec.volumeDb, keyRange: s.spec.keyRange, isBackup: s.isBackup)
+        }
         engine.setTempo(song.tempo)
         processor.update { $0.layers = layers }
         mapper.resetPickups()
@@ -311,11 +318,19 @@ import Observation
 
     var droneFading: (from: PitchClass?, to: PitchClass?)? { drones?.fading }
 
+    // MARK: Panels
+
+    func openPanel(_ p: Panel?) {
+        guard !locked || p == nil else { return }
+        panel = panel == p ? nil : p
+    }
+
     // MARK: Lock, panic, parts
 
     func setLocked(_ on: Bool) {
         locked = on
         if on {
+            panel = nil
             power.begin()
             showHUD("방해 금지 켜기 · 전원 연결 · 다른 앱 종료", seconds: 3)
         } else {
@@ -390,3 +405,16 @@ import Observation
         }
     }
 }
+
+struct LayerInfo: Equatable {
+    let slotID: Int
+    let name: String
+    let category: SoundCategory
+    let buttonTitles: [String]
+    let buttonEnabled: [Bool]
+    let defaultDb: Double
+    let keyRange: ClosedRange<UInt8>
+    let isBackup: Bool
+}
+
+enum Panel: Equatable { case setlist, settings }

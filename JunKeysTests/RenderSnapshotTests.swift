@@ -35,4 +35,13 @@ import JunKeysCore
         .background(Theme.panel)
         #expect(Self.write(v, "jk-components", scale: 2))
     }
+
+    @Test func liveViewRenders() async {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("jk-live-\(UUID().uuidString)")
+        let state = AppState(dataRoot: root, engineMode: .offline(sampleRate: 48000, maxFrames: 4096))
+        await state.start()
+        state.setTranspose(2)
+        state.playDrone(.a)
+        #expect(Self.write(LiveView(state: state).frame(width: 1470, height: 956), "jk-live", scale: 1))
+    }
 }

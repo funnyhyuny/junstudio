@@ -9,6 +9,9 @@ final class MIDIProcessor: Sendable {
     private let beatArmed = Atomic<Bool>(true)
     /// Last input time (ns, CLOCK_UPTIME_RAW) for the MIDI indicator.
     let activity = Atomic<UInt64>(0)
+    /// Input notes currently held (bits 0...63 and 64...127) for the keyboard strip.
+    private let heldLow = Atomic<UInt64>(0)
+    private let heldHigh = Atomic<UInt64>(0)
     private let engine: AudioEngine
     private let onControl: @Sendable (ControlSource, UInt8) -> Void
     private let onDrone: @Sendable (PitchClass) -> Void
@@ -23,6 +26,11 @@ final class MIDIProcessor: Sendable {
     func handle(_ e: MIDIEvent) {
         guard e != .other else { return }
         activity.store(clock_gettime_nsec_np(CLOCK_UPTIME_RAW), ordering: .relaxed)
+        switch e {
+        case let .noteOn(_, n, _): setHeld(n, true)
+        case let .noteOff(_, n): setHeld(n, false)
+        default: break
+        }
         let targets = router.withLock { $0.process(e) }
         engine.send(targets)
         for t in targets {
@@ -35,6 +43,24 @@ final class MIDIProcessor: Sendable {
         }
     }
 
+    private func setHeld(_ n: UInt8, _ on: Bool) {
+        let mask = UInt64(1) << UInt64(n % 64)
+        switch (n < 64, on) {
+        case (true, true): heldLow.bitwiseOr(mask, ordering: .relaxed)
+        case (true, false): heldLow.bitwiseAnd(~mask, ordering: .relaxed)
+        case (false, true): heldHigh.bitwiseOr(mask, ordering: .relaxed)
+        case (false, false): heldHigh.bitwiseAnd(~mask, ordering: .relaxed)
+        }
+    }
+
+    /// Input notes currently held down.
+    var heldNotes: Set<UInt8> {
+        let words = [heldLow.load(ordering: .relaxed), heldHigh.load(ordering: .relaxed)]
+        var out = Set<UInt8>()
+        for n in 0..<128 where (words[n / 64] >> UInt64(n % 64)) & 1 == 1 { out.insert(UInt8(n)) }
+        return out
+    }
+
     func update(_ change: (inout MIDIRouter) -> Void) { router.withLock { change(&$0) } }
 
     var busySlots: Set<Int> { router.withLock { $0.busySlots } }
@@ -42,7 +68,11 @@ final class MIDIProcessor: Sendable {
     /// The next Note On sets beat 1 (after a song loads, spec 5.1.3).
     func armBeatOrigin() { beatArmed.store(true, ordering: .relaxed) }
 
-    func panic() { engine.send(router.withLock { $0.panic() }) }
+    func panic() {
+        heldLow.store(0, ordering: .relaxed)
+        heldHigh.store(0, ordering: .relaxed)
+        engine.send(router.withLock { $0.panic() })
+    }
 }
 
 enum ControlAction: Equatable {
