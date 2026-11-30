@@ -17,7 +17,16 @@ targets:
   JunKeys:
     type: application
     platform: macOS
-    sources: [JunKeys]
+    sources:
+      - path: JunKeys
+        excludes: [Resources/Patches, Resources/Patches/**, Resources/Drones, Resources/Drones/**]
+      - path: JunKeys/Resources/Patches
+        type: folder
+        buildPhase: resources
+      - path: JunKeys/Resources/Drones
+        type: folder
+        buildPhase: resources
+        optional: true
     dependencies:
       - package: JunKeysCore
     info:

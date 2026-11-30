@@ -1,0 +1,31 @@
+{
+  "name": "dev-piano",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "samp",
+        "manufacturer": "appl"
+      },
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6,
+      "reverbSend": 0.25,
+      "delaySend": 0.1,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ]
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "2": 0.4,
+    "3": 0.5
+  }
+}
