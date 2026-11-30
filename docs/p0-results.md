@@ -22,3 +22,13 @@
 ## 자동으로 확인된 것
 
 - Apple 내장 Sampler(`aumu/samp/appl`) 로드, 상태 저장·복원, 없는 컴포넌트 오류, 기본 출력 장치 이름·지연 읽기 (`JunKeysTests/PluginHostTests` 4/4).
+
+## 자동 연주 테스트 (Task 16)
+
+| 실행 | 장소 | 소리 | 결과 |
+|---|---|---|---|
+| 5분 (`-stressSeconds 300 -stressMute YES`) | 개발 Mac, 개발 패치(Mac 내장 소리) | 끔 | 과부하 0, DSP 최대 9%, 메모리 최대 334 MB |
+| 2시간 | 개발 Mac, Vital·LABS 패치 | 켬 | 대기 (사용자) |
+| 2시간 | 준서 Mac | 켬 | 대기 (P5a) |
+
+실행: `open -W -n JunKeys.app --args -stressSeconds 7200 -stressQuit YES` 또는 개발 메뉴 `Run Stress Test (2h)`. 로그: `~/Library/Application Support/JunKeys/Logs/stress-*.csv`.

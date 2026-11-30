@@ -88,6 +88,16 @@ extension AppState {
         if i == cursor.song { await reloadCurrent() }
     }
 
+    /// Jumps straight to a position (stress test loop, future setlist taps).
+    func jump(to c: SetCursor) async {
+        let target = setList.clamp(c)
+        let songChanged = target.song != cursor.song
+        cursor = target
+        if songChanged { transpose = 0; await switchSong() }
+        activatePart()
+        saveSession()
+    }
+
     /// Reloads the current song's rig (its patch list changed) and re-activates the part.
     func reloadCurrent() async {
         await switchSong()

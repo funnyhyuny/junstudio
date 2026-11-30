@@ -6,6 +6,7 @@ struct JunKeysApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @State private var state = AppState()
     @State private var dev = DevHarness()
+    @State private var stress: StressTest?
 
     var body: some Scene {
         WindowGroup {
@@ -13,7 +14,19 @@ struct JunKeysApp: App {
                 .frame(minWidth: 1280, minHeight: 800)
                 .task {
                     delegate.state = state
+                    stress = StressTest(state: state)
                     await state.start()
+                    // Headless check: `open JunKeys.app --args -stressSeconds 300 -stressMute YES -stressQuit YES`
+                    let d = UserDefaults.standard
+                    let seconds = d.double(forKey: "stressSeconds")
+                    if seconds > 0, let stress {
+                        if d.bool(forKey: "stressMute") { state.setMasterOptions(volume: 0) }
+                        stress.run(duration: seconds)
+                        if d.bool(forKey: "stressQuit") {
+                            while stress.running { try? await Task.sleep(for: .seconds(1)) }
+                            NSApp.terminate(nil)
+                        }
+                    }
                 }
                 .preferredColorScheme(.dark)
         }
@@ -32,7 +45,7 @@ struct JunKeysApp: App {
                 Button("셋리스트") { state.openPanel(.setlist) }.keyboardShortcut("l", modifiers: .command).disabled(state.locked)
                 Button("패널 닫기") { state.openPanel(nil) }.keyboardShortcut(.escape, modifiers: [])
             }
-            if DevHarness.enabled { DevCommands(harness: dev) }
+            if DevHarness.enabled, let stress { DevCommands(harness: dev, stress: stress) }
         }
     }
 }

@@ -81,6 +81,7 @@ import SwiftUI
 
 struct DevCommands: Commands {
     let harness: DevHarness
+    let stress: StressTest
     @State private var showLoad = false
 
     var body: some Commands {
@@ -92,6 +93,10 @@ struct DevCommands: Commands {
             Button("Dump State to Desktop") { harness.dumpState() }
             Button("Restore State from File…") { harness.restoreState() }
             Button("Show Latency") { harness.showLatency() }
+            Divider()
+            Button("Run Stress Test (2h)") { stress.run(duration: 7200) }
+            Button("Run Stress Test (5 min)") { stress.run(duration: 300) }
+            Button("Stop Stress Test") { stress.stop() }
         }
     }
 }
