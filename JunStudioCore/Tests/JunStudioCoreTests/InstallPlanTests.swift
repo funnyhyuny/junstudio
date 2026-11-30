@@ -30,6 +30,18 @@ import Testing
         #expect(InstallPlan.duplicates(running: target, build: 7, others: others).isEmpty)
     }
 
+    @Test func neverTrashesBackupsTrashOrLocalBuilds() {
+        let others: [InstallPlan.Copy] = [
+            .init(path: "/Users/a/Library/Application Support/JunStudio/AppBackup/JunStudio.app", build: 6),
+            .init(path: "/Users/a/.Trash/JunStudio.app", build: 6),
+            .init(path: "/Users/a/Library/Mobile Documents/.Trash/JunStudio.app", build: 6),
+            .init(path: "/Users/a/proj/build/Debug/JunStudio.app", build: 6),
+            .init(path: "/Users/a/Desktop/Personal project/for준서/build/Build/Products/Debug/JunStudio 2.app", build: 6),
+            .init(path: "/Users/a/Desktop/JunStudio.app", build: 1),
+        ]
+        #expect(InstallPlan.duplicates(running: target, build: 9, others: others).isEmpty)
+    }
+
     @Test func moveReplacesOnlyOlderOrSameInstalledCopy() {
         #expect(InstallPlan.moveAction(runningBuild: 7, installedBuild: nil) == .install)
         #expect(InstallPlan.moveAction(runningBuild: 7, installedBuild: 5) == .replace)

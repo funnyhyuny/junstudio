@@ -19,13 +19,18 @@ public enum InstallPlan {
         return installed > runningBuild ? .openInstalled : .replace
     }
 
-    /// Other copies to send to the Trash: not newer than the running one, and not
-    /// macOS translocation mounts or developer build products.
+    /// Other copies to send to the Trash: not newer than the running one, CI-built (build > 1),
+    /// and not in a place the app or the developer owns (translocation mounts, build folders,
+    /// ~/Library such as the updater's AppBackup, or any Trash).
     public static func duplicates(running: String, build: Int, others: [Copy]) -> [String] {
         others.filter { c in
-            c.path != running && c.path != target && c.build <= build
-                && !c.path.contains("/AppTranslocation/")
-                && !c.path.contains("/Build/Products/")
+            c.path != running && c.path != target && c.build > 1 && c.build <= build && !isProtected(c.path)
         }.map(\.path)
+    }
+
+    static func isProtected(_ path: String) -> Bool {
+        let p = path.lowercased()
+        let parts = p.split(separator: "/")
+        return parts.contains { ["build", "deriveddata", ".trash", "apptranslocation", "library"].contains(String($0)) }
     }
 }
