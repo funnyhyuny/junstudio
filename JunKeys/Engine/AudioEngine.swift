@@ -84,7 +84,7 @@ final class TempoClock: Sendable {
     let mode: EngineMode
     let engine = AVAudioEngine()
     nonisolated let meters = Meters()
-    let clock = TempoClock()
+    nonisolated let clock = TempoClock()
 
     let keysBus = AVAudioMixerNode()
     let padsBus = AVAudioMixerNode()
