@@ -1,0 +1,59 @@
+name: JunKeys
+options:
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  JunKeysCore:
+    path: JunKeysCore
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  JunKeys:
+    type: application
+    platform: macOS
+    sources: [JunKeys]
+    dependencies:
+      - package: JunKeysCore
+    info:
+      path: JunKeys/Info.plist
+      properties:
+        CFBundleDisplayName: JunKeys
+        LSMinimumSystemVersion: "15.0"
+        LSApplicationCategoryType: public.app-category.music
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.junkeys.JunKeys
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: JunKeys/JunKeys.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+  JunKeysTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [JunKeysTests]
+    dependencies:
+      - target: JunKeys
+      - package: JunKeysCore
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/JunKeys.app/Contents/MacOS/JunKeys
+        BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  JunKeys:
+    build:
+      targets:
+        JunKeys: all
+        JunKeysTests: [test]
+    test:
+      targets: [JunKeysTests]
