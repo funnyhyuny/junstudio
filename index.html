@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pad Studio</title>
+<style>
+:root{--bg:#111316;--panel:#1a1d22;--panel2:#23272e;--line:#2f343c;--text:#e8eaed;--dim:#9aa0a8;--accent:#f5a524}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:15px;margin:0;letter-spacing:.06em}
+#status{margin-left:auto;color:var(--dim);font-size:12px;text-align:right}
+main{display:grid;grid-template-columns:200px 1fr;min-height:0}
+aside{border-right:1px solid var(--line);overflow:auto;padding:8px}
+.cat{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin:14px 10px 4px}
+.patch{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:8px 10px;border-radius:6px;cursor:pointer;font:inherit}
+.patch:hover{background:var(--panel2)}
+.patch[aria-pressed=true]{background:var(--accent);color:#111;font-weight:600}
+.stage{overflow:auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+.title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.title-row h2{margin:0;font-size:24px}
+#pdesc{color:var(--dim)}
+#dirty{font-size:11px;color:#111;background:var(--accent);border-radius:4px;padding:1px 6px;visibility:hidden}
+.actions{margin-left:auto;display:flex;gap:8px}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+.btn:hover{border-color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.panel h3{margin:0 0 12px;font-size:12px;color:var(--dim);font-weight:600;letter-spacing:.08em}
+.knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:18px 12px}
+.knob-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;user-select:none;-webkit-user-select:none}
+.ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 225deg,var(--accent) calc(var(--pct,0)*270deg),var(--line) 0 270deg,transparent 0)}
+.knob{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#40454f,#1b1e23);box-shadow:0 2px 6px #000a,inset 0 1px 0 #ffffff18;position:relative;cursor:ns-resize;touch-action:none}
+.knob:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
+.ind{position:absolute;inset:0}
+.ind::before{content:"";position:absolute;left:50%;top:5px;width:3px;height:16px;margin-left:-1.5px;background:var(--accent);border-radius:2px}
+.kval{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.kname{font-size:12px;color:var(--dim)}
+.drone{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
+.drone button{padding:12px 0;font-weight:600}
+.drone button[aria-pressed=true]{background:var(--accent);color:#111;border-color:var(--accent)}
+footer{border-top:1px solid var(--line);background:var(--panel);padding:10px 16px 14px}
+.kb-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--dim);font-size:12px}
+.kb-bar .btn{padding:3px 10px}
+.kb-scroll{overflow-x:auto}
+#kb{position:relative;display:flex;height:130px;min-width:600px;touch-action:none;user-select:none;-webkit-user-select:none}
+.key{cursor:pointer}
+.white{flex:1;background:linear-gradient(#f4f4f4,#dcdcdc);border:1px solid #888;border-radius:0 0 5px 5px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:10px;color:#666}
+.black{position:absolute;top:0;height:62%;background:linear-gradient(#333,#111);border-radius:0 0 4px 4px;z-index:1}
+.white.on{background:linear-gradient(#ffd27a,var(--accent))}
+.black.on{background:linear-gradient(#ffb43c,#b8761a)}
+@media (max-width:700px){
+  main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  aside{display:flex;gap:4px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .cat{display:none}
+  .patch{white-space:nowrap;width:auto}
+  .stage{padding:16px}
+  .drone{grid-template-columns:repeat(6,1fr)}
+  .actions{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>PAD STUDIO</h1>
+  <div id="status">화면을 한 번 누르면 소리가 켜져요</div>
+</header>
+<main>
+  <aside id="patches" aria-label="패치 목록"></aside>
+  <section class="stage">
+    <div class="title-row">
+      <h2 id="pname"></h2><span id="dirty">수정됨</span>
+      <span id="pdesc"></span>
+      <div class="actions">
+        <button class="btn" id="save">저장</button>
+        <button class="btn" id="reset">원래대로</button>
+        <button class="btn" id="panic">모든 소리 끄기</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>사운드 조절 · 위아래로 드래그 / 휠 / 방향키 · 더블클릭은 저장값으로</h3>
+      <div class="knobs" id="knobs"></div>
+    </div>
+    <div class="panel">
+      <h3>패드 드론 · 키를 누르면 그 키로 패드가 계속 깔려요 (다시 누르면 꺼짐)</h3>
+      <div class="drone" id="drone"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="kb-bar">
+    <button class="btn" id="octDown" aria-label="옥타브 내리기">−</button>
+    <span id="octLabel"></span>
+    <button class="btn" id="octUp" aria-label="옥타브 올리기">+</button>
+    <span>· 키보드 A W S E D F T G Y H U J K O L P ; · Z/X 옥타브 · 스페이스 = 서스테인</span>
+  </div>
+  <div class="kb-scroll"><div id="kb"></div></div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const clamp = v => Math.min(1, Math.max(0, v));
+const NOTE = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+
+// 노브 값은 전부 0~1. 실제 단위로 바꾸는 함수들
+const cutHz = v => 200 * Math.pow(90, v);          // 200 Hz ~ 18 kHz
+const qOf = v => 0.5 + v * 14;
+const atkSec = v => 0.003 + v * v * 6;
+const relSec = v => 0.05 + v * v * 8;
+const sec = s => s < 1 ? Math.round(s * 1000) + ' ms' : s.toFixed(1) + ' s';
+const pct = v => Math.round(v * 100) + '%';
+const PARAMS = [
+  ['volume', '볼륨', pct],
+  ['cutoff', '필터', v => { const h = cutHz(v); return h < 1000 ? Math.round(h) + ' Hz' : (h / 1000).toFixed(1) + ' kHz'; }],
+  ['res', '레조넌스', pct],
+  ['attack', '어택', v => sec(atkSec(v))],
+  ['release', '릴리즈', v => sec(relSec(v))],
+  ['chorus', '코러스', pct],
+  ['motion', '모션', pct],
+  ['delay', '딜레이', pct],
+  ['reverb', '리버브', pct],
+  ['shimmer', '쉬머', pct],
+];
+
+// osc: [파형, 옥타브, 디튠(cent), 음량] · dec/sus: 디케이 초, 서스테인 비율
+const PATCHES = [
+  { cat: '패드', name: 'Warm Pad', desc: '따뜻하고 두꺼운 기본 패드',
+    osc: [['sawtooth', 0, -7, .5], ['sawtooth', 0, 7, .5], ['triangle', -1, 0, .4]], dec: 1, sus: 1,
+    p: { volume: .8, cutoff: .42, res: .1, attack: .55, release: .6, chorus: .5, motion: .25, delay: .15, reverb: .6, shimmer: .1 } },
+  { cat: '패드', name: 'Shimmer Pad', desc: '반짝이는 고음이 리버브에 퍼지는 패드',
+    osc: [['triangle', 0, -5, .6], ['triangle', 0, 5, .6], ['sine', 1, 0, .2]], dec: 1, sus: 1,
+    p: { volume: .8, cutoff: .6, res: .05, attack: .6, release: .7, chorus: .4, motion: .15, delay: .25, reverb: .8, shimmer: .7 } },
+  { cat: '패드', name: 'Analog Swell', desc: '천천히 부풀며 움직이는 아날로그 패드',
+    osc: [['sawtooth', 0, -12, .45], ['sawtooth', 0, 0, .45], ['sawtooth', 0, 12, .45]], dec: 1, sus: 1,
+    p: { volume: .75, cutoff: .35, res: .3, attack: .75, release: .65, chorus: .6, motion: .6, delay: .1, reverb: .55, shimmer: 0 } },
+  { cat: '패드', name: 'Soft Air', desc: '공기처럼 얇고 부드러운 패드',
+    osc: [['sine', 0, 0, .7], ['triangle', 1, 4, .2]], dec: 1, sus: 1,
+    p: { volume: .85, cutoff: .6, res: 0, attack: .65, release: .75, chorus: .3, motion: .2, delay: .2, reverb: .75, shimmer: .3 } },
+  { cat: '건반', name: 'Electric Keys', desc: '둥근 일렉 피아노 톤',
+    osc: [['sine', 0, 0, .7], ['sine', 1, 3, .25], ['triangle', 2, 0, .06]], dec: 1.8, sus: .25,
+    p: { volume: .8, cutoff: .7, res: 0, attack: .02, release: .25, chorus: .45, motion: 0, delay: .15, reverb: .35, shimmer: 0 } },
+  { cat: '건반', name: 'Felt Piano', desc: '먹먹하고 조용한 펠트 피아노 느낌',
+    osc: [['triangle', 0, 0, .7], ['sine', 1, 0, .15]], dec: 1.2, sus: .12,
+    p: { volume: .85, cutoff: .5, res: 0, attack: .03, release: .3, chorus: .1, motion: 0, delay: .1, reverb: .5, shimmer: 0 } },
+  { cat: '신스', name: 'Pluck', desc: '짧게 튕기는 소리 + 딜레이',
+    osc: [['sawtooth', 0, -5, .5], ['square', 0, 5, .25]], dec: .35, sus: 0,
+    p: { volume: .75, cutoff: .55, res: .25, attack: .01, release: .3, chorus: .3, motion: 0, delay: .45, reverb: .45, shimmer: .1 } },
+  { cat: '신스', name: 'Bright Lead', desc: '앞으로 튀어나오는 리드',
+    osc: [['sawtooth', 0, -4, .5], ['sawtooth', 0, 4, .5], ['square', -1, 0, .25]], dec: .2, sus: .8,
+    p: { volume: .7, cutoff: .75, res: .2, attack: .02, release: .2, chorus: .2, motion: 0, delay: .3, reverb: .35, shimmer: 0 } },
+  { cat: '베이스', name: 'Sub Bass', desc: '바닥을 채우는 서브 베이스',
+    osc: [['sine', -1, 0, .9], ['triangle', -1, 0, .2]], dec: 1, sus: 1,
+    p: { volume: .85, cutoff: .3, res: 0, attack: .03, release: .2, chorus: 0, motion: 0, delay: 0, reverb: 0, shimmer: 0 } },
+  { cat: '베이스', name: 'Synth Bass', desc: '단단한 신스 베이스',
+    osc: [['sawtooth', -1, 0, .6], ['square', -2, 0, .35]], dec: .4, sus: .6,
+    p: { volume: .75, cutoff: .3, res: .35, attack: .01, release: .15, chorus: 0, motion: 0, delay: 0, reverb: .1, shimmer: 0 } },
+];
+
+// ── 저장 (이 브라우저에만) ──
+const STORE = 'padstudio.saved.v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch {}
+const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch {} };
+const base = P => ({ ...P.p, ...(saved[P.name] || {}) });
+
+let current = PATCHES[0], state = base(current);
+
+// ── 오디오 그래프 ──
+let ctx, synthBus, shimmerBus, chorusWet, filter, lfoGain, master, revSend, delSend, fb;
+function impulse(len) {
+  const r = ctx.sampleRate, n = r * len, b = ctx.createBuffer(2, n, r);
+  for (let c = 0; c < 2; c++) {
+    const d = b.getChannelData(c);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  }
+  return b;
+}
+function ensureAudio() {
+  if (ctx) { if (ctx.state === 'suspended') ctx.resume().then(showStatus); return true; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { $('#status').textContent = '이 브라우저는 Web Audio를 지원하지 않아요'; return false; }
+  ctx = new AC();
+  ctx.onstatechange = showStatus;
+  synthBus = ctx.createGain();
+  shimmerBus = ctx.createGain();
+  const mix = ctx.createGain();
+  synthBus.connect(mix);
+  // 코러스: 좌우로 흔들리는 짧은 딜레이 2개
+  chorusWet = ctx.createGain();
+  for (const [time, rate, pan] of [[0.012, 0.27, -0.8], [0.019, 0.41, 0.8]]) {
+    const d = ctx.createDelay(0.05); d.delayTime.value = time;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = rate;
+    const depth = ctx.createGain(); depth.gain.value = 0.003;
+    lfo.connect(depth).connect(d.delayTime); lfo.start();
+    const p = ctx.createStereoPanner(); p.pan.value = pan;
+    synthBus.connect(d).connect(p).connect(chorusWet);
+  }
+  chorusWet.connect(mix);
+  filter = ctx.createBiquadFilter(); filter.type = 'lowpass';
+  mix.connect(filter);
+  // 모션: 필터를 천천히 열고 닫는 LFO
+  const lfo = ctx.createOscillator(); lfo.frequency.value = 0.12;
+  lfoGain = ctx.createGain(); lfo.connect(lfoGain).connect(filter.frequency); lfo.start();
+  master = ctx.createGain();
+  const comp = ctx.createDynamicsCompressor();
+  master.connect(comp).connect(ctx.destination);
+  filter.connect(master);
+  // 리버브 (쉬머는 리버브로만 들어가서 고음이 공간에 퍼짐)
+  const reverb = ctx.createConvolver(); reverb.buffer = impulse(6);
+  revSend = ctx.createGain();
+  filter.connect(revSend).connect(reverb);
+  shimmerBus.connect(reverb);
+  reverb.connect(master);
+  // 딜레이 (점점 어두워지는 피드백)
+  const delay = ctx.createDelay(2); delay.delayTime.value = 0.48;
+  fb = ctx.createGain(); delSend = ctx.createGain();
+  const dlp = ctx.createBiquadFilter(); dlp.frequency.value = 3500;
+  filter.connect(delSend).connect(delay);
+  delay.connect(dlp).connect(fb).connect(delay);
+  dlp.connect(master); dlp.connect(revSend);
+  apply();
+  showStatus();
+  return true;
+}
+function apply() {
+  if (!ctx) return;
+  const t = ctx.currentTime, k = 0.05, s = state, hz = cutHz(s.cutoff);
+  master.gain.setTargetAtTime(s.volume, t, k);
+  filter.frequency.setTargetAtTime(hz, t, k);
+  filter.Q.setTargetAtTime(qOf(s.res), t, k);
+  lfoGain.gain.setTargetAtTime(hz * 0.6 * s.motion, t, k);
+  chorusWet.gain.setTargetAtTime(s.chorus * 0.9, t, k);
+  revSend.gain.setTargetAtTime(s.reverb * 1.2, t, k);
+  delSend.gain.setTargetAtTime(s.delay * 0.7, t, k);
+  fb.gain.setTargetAtTime(0.25 + s.delay * 0.45, t, k);
+  shimmerBus.gain.setTargetAtTime(s.shimmer * 0.8, t, k);
+}
+
+// ── 보이스 ──
+function makeVoice(midi, vel) {
+  const t = ctx.currentTime, P = current, f = 440 * 2 ** ((midi - 69) / 12);
+  const atk = atkSec(state.attack), peak = 0.18 * vel;
+  const env = ctx.createGain(), senv = ctx.createGain();
+  env.connect(synthBus); senv.connect(shimmerBus);
+  const oscs = [];
+  const add = (type, freq, det, gain, dest) => {
+    const o = ctx.createOscillator(); o.type = type; o.frequency.value = freq; o.detune.value = det;
+    const g = ctx.createGain(); g.gain.value = gain;
+    o.connect(g).connect(dest); o.start(t); oscs.push(o);
+  };
+  for (const [type, oct, det, gain] of P.osc) add(type, f * 2 ** oct, det, gain, env);
+  add('sine', f * 2, 0, .6, senv); add('sine', f * 4, 0, .25, senv);
+  for (const g of [env, senv]) {
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(peak, t + atk);
+    if (P.sus < 1) g.gain.setTargetAtTime(peak * P.sus, t + atk, P.dec / 3);
+  }
+  oscs[0].onended = () => { env.disconnect(); senv.disconnect(); };
+  return { oscs, gains: [env, senv], done: false };
+}
+function endVoice(v, fast) {
+  if (v.done) return;
+  v.done = true;
+  const t = ctx.currentTime, r = fast ? 0.02 : relSec(state.release);
+  for (const g of v.gains) {
+    if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(t);
+    else { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); }
+    g.gain.setTargetAtTime(0, t, r / 5);
+  }
+  for (const o of v.oscs) o.stop(t + r + 0.05);
+}
+
+const held = new Map(), sustained = new Set();
+let pedalDown = false;
+function noteOn(m, vel = 0.8) {
+  if (!ensureAudio()) return;
+  if (held.has(m)) endVoice(held.get(m), true);
+  sustained.delete(m);
+  held.set(m, makeVoice(m, vel));
+  light(m, true);
+}
+function noteOff(m) {
+  if (!held.has(m)) return;
+  if (pedalDown) { sustained.add(m); return; }
+  endVoice(held.get(m)); held.delete(m); light(m, false);
+}
+function pedal(down) {
+  pedalDown = down;
+  if (!down) { const list = [...sustained]; sustained.clear(); list.forEach(noteOff); }
+}
+
+// ── 드론 ──
+let drone = null;
+function startDrone(k) {
+  if (!ensureAudio()) return;
+  stopDrone();
+  let root = 48 + k; if (root > 53) root -= 12;
+  drone = { key: k, voices: [root - 12, root, root + 7, root + 12].map((m, i) => makeVoice(m, i ? .4 : .5)) };
+  renderDrone();
+}
+function stopDrone() {
+  if (drone) { drone.voices.forEach(v => endVoice(v)); drone = null; }
+  renderDrone();
+}
+function renderDrone() {
+  document.querySelectorAll('#drone button').forEach((b, i) => b.setAttribute('aria-pressed', drone?.key === i));
+}
+
+// ── 화면 ──
+function showStatus() {
+  const midi = midiNames.length ? 'MIDI: ' + midiNames.join(', ') : 'MIDI 장치 없음';
+  const audio = !ctx || ctx.state !== 'running' ? '화면을 한 번 누르면 소리가 켜져요 · ' : '';
+  $('#status').textContent = audio + midi;
+}
+function renderPatchList() {
+  const box = $('#patches'); box.innerHTML = '';
+  let cat;
+  for (const P of PATCHES) {
+    if (P.cat !== cat) { cat = P.cat; const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); }
+    const b = document.createElement('button');
+    b.className = 'patch'; b.textContent = P.name + (saved[P.name] ? ' •' : '');
+    b.setAttribute('aria-pressed', P === current);
+    b.onclick = () => selectPatch(P);
+    box.append(b);
+  }
+}
+const knobEls = {};
+function buildKnobs() {
+  for (const [id, label, fmt] of PARAMS) {
+    const wrap = document.createElement('div'); wrap.className = 'knob-wrap';
+    wrap.innerHTML = `<div class="ring"><div class="knob" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div></div><div class="kval"></div><div class="kname">${label}</div>`;
+    const knob = wrap.querySelector('.knob');
+    knobEls[id] = { ring: wrap.querySelector('.ring'), knob, ind: wrap.querySelector('.ind'), val: wrap.querySelector('.kval'), fmt };
+    let y0, v0;
+    knob.onpointerdown = e => { knob.setPointerCapture(e.pointerId); y0 = e.clientY; v0 = state[id]; knob.focus(); };
+    knob.onpointermove = e => { if (knob.hasPointerCapture(e.pointerId)) setParam(id, v0 + (y0 - e.clientY) / (e.shiftKey ? 600 : 150)); };
+    knob.onwheel = e => { e.preventDefault(); setParam(id, state[id] - e.deltaY * 0.001); };
+    knob.ondblclick = () => setParam(id, base(current)[id]);
+    knob.onkeydown = e => {
+      const step = e.shiftKey ? 0.1 : 0.02;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') setParam(id, state[id] + step);
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') setParam(id, state[id] - step);
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    };
+    $('#knobs').append(wrap);
+  }
+}
+function renderKnob(id) {
+  const k = knobEls[id], v = state[id], text = k.fmt(v);
+  k.ring.style.setProperty('--pct', v);
+  k.ind.style.transform = `rotate(${-135 + 270 * v}deg)`;
+  k.val.textContent = text;
+  k.knob.setAttribute('aria-valuenow', Math.round(v * 100));
+  k.knob.setAttribute('aria-valuetext', text);
+}
+function setParam(id, v) { state[id] = clamp(v); renderKnob(id); apply(); updateDirty(); }
+function updateDirty() {
+  const b = base(current);
+  $('#dirty').style.visibility = PARAMS.some(([id]) => Math.abs(b[id] - state[id]) > 0.001) ? 'visible' : 'hidden';
+}
+function selectPatch(P) {
+  current = P; state = base(P);
+  $('#pname').textContent = P.name; $('#pdesc').textContent = P.desc;
+  renderPatchList();
+  PARAMS.forEach(([id]) => renderKnob(id));
+  apply(); updateDirty();
+  if (drone) startDrone(drone.key);
+}
+
+// ── 건반 ──
+let octave = 3;
+const BLACK = [1, 3, 6, 8, 10];
+function buildKeyboard() {
+  const kb = $('#kb'); kb.innerHTML = '';
+  const start = octave * 12 + 12, end = start + 24;
+  let W = 0; for (let m = start; m <= end; m++) if (!BLACK.includes(m % 12)) W++;
+  let wi = 0;
+  for (let m = start; m <= end; m++) {
+    const k = document.createElement('div'); k.dataset.midi = m;
+    if (BLACK.includes(m % 12)) {
+      k.className = 'key black';
+      const bw = 60 / W;
+      k.style.left = `calc(${wi / W * 100}% - ${bw / 2}%)`; k.style.width = bw + '%';
+    } else {
+      k.className = 'key white'; wi++;
+      if (m % 12 === 0) k.textContent = 'C' + (m / 12 - 1);
+    }
+    if (held.has(m)) k.classList.add('on');
+    kb.append(k);
+  }
+  $('#octLabel').textContent = `C${octave} ~ C${octave + 2}`;
+}
+function light(m, on) { document.querySelector(`#kb [data-midi="${m}"]`)?.classList.toggle('on', on); }
+const pointerNote = new Map();
+$('#kb').onpointerdown = e => {
+  const m = +e.target.dataset?.midi; if (!m) return;
+  pointerNote.set(e.pointerId, m); noteOn(m, 0.8);
+};
+const kbUp = e => { if (pointerNote.has(e.pointerId)) { noteOff(pointerNote.get(e.pointerId)); pointerNote.delete(e.pointerId); } };
+window.addEventListener('pointerup', kbUp);
+window.addEventListener('pointercancel', kbUp);
+function setOctave(o) { octave = Math.min(6, Math.max(1, o)); buildKeyboard(); }
+
+// 한글 입력 상태에서도 되도록 e.code 사용
+const CODES = ['KeyA','KeyW','KeyS','KeyE','KeyD','KeyF','KeyT','KeyG','KeyY','KeyH','KeyU','KeyJ','KeyK','KeyO','KeyL','KeyP','Semicolon'];
+const keyNote = new Map();
+window.addEventListener('keydown', e => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === 'KeyZ') return setOctave(octave - 1);
+  if (e.code === 'KeyX') return setOctave(octave + 1);
+  if (e.code === 'Space') { e.preventDefault(); return pedal(true); }
+  const i = CODES.indexOf(e.code); if (i < 0) return;
+  const m = octave * 12 + 12 + i; keyNote.set(e.code, m); noteOn(m, 0.8);
+});
+window.addEventListener('keyup', e => {
+  if (e.code === 'Space') return pedal(false);
+  if (keyNote.has(e.code)) { noteOff(keyNote.get(e.code)); keyNote.delete(e.code); }
+});
+
+// ── MIDI ──
+let midiNames = [];
+function onMidi({ data: [st, d1, d2] }) {
+  const c = st & 0xf0;
+  if (c === 0x90 && d2 > 0) noteOn(d1, d2 / 127);
+  else if (c === 0x80 || (c === 0x90 && d2 === 0)) noteOff(d1);
+  else if (c === 0xB0 && d1 === 64) pedal(d2 >= 64);
+  else if (c === 0xB0 && d1 === 1) setParam('cutoff', d2 / 127);  // 모드 휠 = 필터
+}
+navigator.requestMIDIAccess?.().then(acc => {
+  const hook = () => {
+    midiNames = [];
+    for (const i of acc.inputs.values()) { i.onmidimessage = onMidi; midiNames.push(i.name); }
+    showStatus();
+  };
+  hook(); acc.onstatechange = hook;
+}).catch(() => {});
+
+// ── 버튼 ──
+$('#save').onclick = () => { saved[current.name] = { ...state }; persist(); renderPatchList(); updateDirty(); };
+$('#reset').onclick = () => { delete saved[current.name]; persist(); selectPatch(current); };
+$('#panic').onclick = () => {
+  stopDrone();
+  if (ctx) for (const v of held.values()) endVoice(v, true);
+  held.clear(); sustained.clear(); pedalDown = false;
+  document.querySelectorAll('#kb .on').forEach(k => k.classList.remove('on'));
+};
+$('#octDown').onclick = () => setOctave(octave - 1);
+$('#octUp').onclick = () => setOctave(octave + 1);
+NOTE.forEach((n, i) => {
+  const b = document.createElement('button'); b.className = 'btn'; b.textContent = n;
+  b.onclick = () => drone?.key === i ? stopDrone() : startDrone(i);
+  $('#drone').append(b);
+});
+document.addEventListener('pointerdown', ensureAudio, { once: true });
+
+buildKnobs();
+buildKeyboard();
+selectPatch(current);
+showStatus();
+</script>
+</body>
+</html>

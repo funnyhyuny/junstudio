@@ -1,0 +1,31 @@
+{
+  "name": "dev-strings",
+  "category": "strings",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "samp",
+        "manufacturer": "appl"
+      },
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6,
+      "reverbSend": 0.4,
+      "delaySend": 0.1,
+      "buttons": [
+        "OCTAVE",
+        "AIR",
+        "LOW CUT"
+      ]
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "2": 0.4,
+    "3": 0.5
+  }
+}
