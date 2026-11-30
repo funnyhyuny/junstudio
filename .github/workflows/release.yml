@@ -27,7 +27,7 @@ jobs:
         run: brew install xcodegen
 
       - name: Core tests
-        run: swift test --package-path JunKeysCore
+        run: swift test --package-path JunStudioCore
 
       - name: Build and package
         env:
@@ -39,7 +39,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BUILD: ${{ github.run_number }}
         run: |
-          VERSION=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' JunKeysCore/Sources/JunKeysCore/JunKeysCore.swift)
+          VERSION=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' JunStudioCore/Sources/JunStudioCore/JunStudioCore.swift)
           cp "dist/JunStudio-$VERSION.zip" JunStudio.zip
           # Notes = first line of each pushed commit (read from the event file, not interpolated into the script).
           jq -r '(.commits // [])[] | "- " + (.message | split("\n")[0])' "$GITHUB_EVENT_PATH" > notes.md

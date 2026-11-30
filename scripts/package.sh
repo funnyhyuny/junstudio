@@ -5,9 +5,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BUILD="${BUILD_NUMBER:-1}"
-VERSION=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' JunKeysCore/Sources/JunKeysCore/JunKeysCore.swift)
+VERSION=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' JunStudioCore/Sources/JunStudioCore/JunStudioCore.swift)
 xcodegen generate -q
-xcodebuild -project JunKeys.xcodeproj -scheme JunKeys -configuration Release -destination 'platform=macOS,arch=arm64' \
+xcodebuild -project JunStudio.xcodeproj -scheme JunStudio -configuration Release -destination 'platform=macOS,arch=arm64' \
   -derivedDataPath build MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" build -quiet
 BUILT=build/Build/Products/Release/JunStudio.app
 # Sign outside synced folders (iCloud/File Provider re-adds extended attributes that codesign rejects).
@@ -16,7 +16,7 @@ trap 'rm -rf "$STAGE"' EXIT
 ditto --noextattr --norsrc "$BUILT" "$STAGE/JunStudio.app"
 APP="$STAGE/JunStudio.app"
 xattr -cr "$APP"
-codesign --force --deep --options runtime --entitlements JunKeys/JunKeys.entitlements -s - "$APP"
+codesign --force --deep --options runtime --entitlements JunStudio/JunStudio.entitlements -s - "$APP"
 codesign --verify --deep --strict "$APP"
 mkdir -p dist
 rm -f "dist/JunStudio-$VERSION.zip"

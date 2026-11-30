@@ -6,8 +6,8 @@ cd "$(dirname "$0")/.."
 xcodegen generate -q >/dev/null
 rm -rf build/apptest.xcresult
 only=()
-[ $# -ge 1 ] && only=(-only-testing:"JunKeysTests/$1")
-xcodebuild -project JunKeys.xcodeproj -scheme JunKeys -destination 'platform=macOS,arch=arm64' \
+[ $# -ge 1 ] && only=(-only-testing:"JunStudioTests/$1")
+xcodebuild -project JunStudio.xcodeproj -scheme JunStudio -destination 'platform=macOS,arch=arm64' \
   -derivedDataPath build -resultBundlePath build/apptest.xcresult test ${only[@]+"${only[@]}"} -quiet > build/apptest.log 2>&1
 code=$?
 grep -E "error:" build/apptest.log | grep -v "failed with exit code 0" | head -20

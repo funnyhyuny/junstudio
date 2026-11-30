@@ -8,3 +8,5 @@ DerivedData/
 
 # Reference screenshots of other products stay local only
 docs/Screenshot*
+# iCloud conflict copies moved out of the source tree
+_icloud-duplicates/

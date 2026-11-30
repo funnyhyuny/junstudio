@@ -1,5 +1,5 @@
 // Draws the JunStudio app mark (a knob with an LED ring, from the live screen's macro knobs) and writes
-// JunKeys/Resources/Assets.xcassets/AppIcon.appiconset. Run: swift scripts/make-app-icon.swift
+// JunStudio/Resources/Assets.xcassets/AppIcon.appiconset. Run: swift scripts/make-app-icon.swift
 import AppKit
 
 func c(_ hex: UInt32, _ a: CGFloat = 1) -> CGColor {
@@ -67,7 +67,7 @@ func render(_ px: Int) -> Data {
 }
 
 let root = URL(fileURLWithPath: CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : ".")
-let set = root.appendingPathComponent("JunKeys/Resources/Assets.xcassets/AppIcon.appiconset")
+let set = root.appendingPathComponent("JunStudio/Resources/Assets.xcassets/AppIcon.appiconset")
 try FileManager.default.createDirectory(at: set, withIntermediateDirectories: true)
 var images: [String] = []
 for pt in [16, 32, 128, 256, 512] {

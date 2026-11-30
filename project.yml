@@ -1,11 +1,11 @@
-name: JunKeys
+name: JunStudio
 options:
   deploymentTarget:
     macOS: "15.0"
   createIntermediateGroups: true
 packages:
-  JunKeysCore:
-    path: JunKeysCore
+  JunStudioCore:
+    path: JunStudioCore
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -14,23 +14,23 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
-  JunKeys:
+  JunStudio:
     type: application
     platform: macOS
     sources:
-      - path: JunKeys
+      - path: JunStudio
         excludes: [Resources/Patches, Resources/Patches/**, Resources/Drones, Resources/Drones/**]
-      - path: JunKeys/Resources/Patches
+      - path: JunStudio/Resources/Patches
         type: folder
         buildPhase: resources
-      - path: JunKeys/Resources/Drones
+      - path: JunStudio/Resources/Drones
         type: folder
         buildPhase: resources
         optional: true
     dependencies:
-      - package: JunKeysCore
+      - package: JunStudioCore
     info:
-      path: JunKeys/Info.plist
+      path: JunStudio/Info.plist
       properties:
         CFBundleDisplayName: JunStudio
         CFBundleName: JunStudio
@@ -41,22 +41,22 @@ targets:
     settings:
       base:
         PRODUCT_NAME: JunStudio
-        PRODUCT_MODULE_NAME: JunKeys
+        PRODUCT_MODULE_NAME: JunStudio
         PRODUCT_BUNDLE_IDENTIFIER: app.junstudio.JunStudio
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_STYLE: Manual
         DEVELOPMENT_TEAM: ""
         ENABLE_HARDENED_RUNTIME: YES
-        CODE_SIGN_ENTITLEMENTS: JunKeys/JunKeys.entitlements
+        CODE_SIGN_ENTITLEMENTS: JunStudio/JunStudio.entitlements
         GENERATE_INFOPLIST_FILE: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-  JunKeysTests:
+  JunStudioTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [JunKeysTests]
+    sources: [JunStudioTests]
     dependencies:
-      - target: JunKeys
-      - package: JunKeysCore
+      - target: JunStudio
+      - package: JunStudioCore
     settings:
       base:
         CODE_SIGN_IDENTITY: "-"
@@ -65,10 +65,10 @@ targets:
         TEST_HOST: $(BUILT_PRODUCTS_DIR)/JunStudio.app/Contents/MacOS/JunStudio
         BUNDLE_LOADER: $(TEST_HOST)
 schemes:
-  JunKeys:
+  JunStudio:
     build:
       targets:
-        JunKeys: all
-        JunKeysTests: [test]
+        JunStudio: all
+        JunStudioTests: [test]
     test:
-      targets: [JunKeysTests]
+      targets: [JunStudioTests]
