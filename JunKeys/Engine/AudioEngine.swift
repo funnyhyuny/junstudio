@@ -112,7 +112,8 @@ final class TempoClock: Sendable {
 
     private(set) var format: AVAudioFormat!
     private nonisolated let senders = Mutex<[Int: MIDISender]>([:])
-    private var rigs: [Int: SongRig] = [:]
+    private var rigs: [String: SongRig] = [:]
+    private var loading: [String: Task<SongRig, Never>] = [:]
     private var slots: [Int: LayerSlot] = [:]
     private(set) var active: [LayerSlot] = []
     private var activePatch: Patch?
@@ -218,9 +219,25 @@ final class TempoClock: Sendable {
 
     // MARK: Rigs
 
+    /// Rig cache key: rigs depend only on the patch names of a song's parts,
+    /// so reordering or retitling songs keeps their loaded plugins.
+    static func rigKey(_ song: Song) -> String { song.parts.map(\.patch).joined(separator: "\u{1F}") }
+
     /// Instantiates every layer of every part (shared per patch name). Slots start asleep.
+    /// Concurrent requests for the same rig share one load.
     func loadRig(song: Song, index: Int, library: PatchLibrary) async -> SongRig {
-        if let r = rigs[index] { return r }
+        let key = Self.rigKey(song)
+        if let r = rigs[key] { return SongRig(songIndex: index, slots: r.slots) }
+        if let t = loading[key] { return SongRig(songIndex: index, slots: await t.value.slots) }
+        let task = Task { await self.buildRig(song: song, index: index, library: library) }
+        loading[key] = task
+        let rig = await task.value
+        rigs[key] = rig
+        loading[key] = nil
+        return rig
+    }
+
+    private func buildRig(song: Song, index: Int, library: PatchLibrary) async -> SongRig {
         var byPatch: [String: [LayerSlot]] = [:]
         var parts: [[LayerSlot]] = []
         for part in song.parts {
@@ -232,19 +249,18 @@ final class TempoClock: Sendable {
             byPatch[part.patch] = made
             parts.append(made)
         }
-        let rig = SongRig(songIndex: index, slots: parts)
-        rigs[index] = rig
-        return rig
+        return SongRig(songIndex: index, slots: parts)
     }
 
-    /// Frees rigs for songs not in `keep` (the active rig is always kept).
-    func release(except keep: Set<Int>) {
+    /// Frees rigs not needed by `keeping` (the active rig is always kept).
+    func release(keeping songs: [Song]) {
+        let keep = Set(songs.map(Self.rigKey))
         let activeIDs = Set(active.map(\.id))
-        for (index, rig) in rigs where !keep.contains(index) {
+        for (key, rig) in rigs where !keep.contains(key) {
             let ids = Set(rig.slots.flatMap { $0.map(\.id) })
             guard ids.isDisjoint(with: activeIDs) else { continue }
             for id in ids { if let s = slots[id] { destroy(s) } }
-            rigs[index] = nil
+            rigs[key] = nil
         }
     }
 

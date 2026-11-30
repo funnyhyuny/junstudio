@@ -1,0 +1,14 @@
+import Foundation
+
+/// Fader position 0...1 → dB. 0 = off (-160), 0.75 = 0 dB, 1 = +6 dB; -60…0 dB linear below 0.75.
+public func faderDb(position p: Double) -> Double {
+    if p <= 0 { return -160 }
+    if p <= 0.75 { return -60 + p / 0.75 * 60 }
+    return (min(p, 1) - 0.75) / 0.25 * 6
+}
+
+public func faderPosition(db: Double) -> Double {
+    if db <= -60 { return 0 }
+    if db <= 0 { return (db + 60) / 60 * 0.75 }
+    return 0.75 + min(db, 6) / 6 * 0.25
+}

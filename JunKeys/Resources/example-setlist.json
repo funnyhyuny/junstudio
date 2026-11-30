@@ -1,0 +1,66 @@
+{
+  "name": "예시 셋리스트",
+  "songs": [
+    {
+      "title": "예시 1 · 느린 곡",
+      "key": "D",
+      "tempo": 64,
+      "parts": [
+        {
+          "name": "Verse",
+          "patch": "dev-pad",
+          "overrides": {}
+        },
+        {
+          "name": "Chorus",
+          "patch": "dev-piano",
+          "overrides": {}
+        }
+      ]
+    },
+    {
+      "title": "예시 2 · 중간 곡",
+      "key": "G",
+      "tempo": 72,
+      "parts": [
+        {
+          "name": "Verse",
+          "patch": "dev-piano",
+          "overrides": {}
+        },
+        {
+          "name": "Chorus",
+          "patch": "dev-strings",
+          "overrides": {}
+        },
+        {
+          "name": "Bridge",
+          "patch": "dev-pad",
+          "overrides": {}
+        }
+      ]
+    },
+    {
+      "title": "예시 3 · 빠른 곡",
+      "key": "A",
+      "tempo": 120,
+      "parts": [
+        {
+          "name": "Intro",
+          "patch": "dev-pad",
+          "overrides": {}
+        },
+        {
+          "name": "Verse",
+          "patch": "dev-piano",
+          "overrides": {}
+        },
+        {
+          "name": "Chorus",
+          "patch": "dev-strings",
+          "overrides": {}
+        }
+      ]
+    }
+  ]
+}
