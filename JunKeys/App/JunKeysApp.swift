@@ -16,7 +16,7 @@ struct JunKeysApp: App {
                     delegate.state = state
                     stress = StressTest(state: state)
                     await state.start()
-                    // Headless check: `open JunKeys.app --args -stressSeconds 300 -stressMute YES -stressQuit YES`
+                    // Headless check: `open JunStudio.app --args -stressSeconds 300 -stressMute YES -stressQuit YES`
                     let d = UserDefaults.standard
                     let seconds = d.double(forKey: "stressSeconds")
                     if seconds > 0, let stress {
@@ -62,7 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             guard state?.locked == true else { return .terminateNow }
             let alert = NSAlert()
             alert.messageText = "예배 잠금 중이에요"
-            alert.informativeText = "정말 JunKeys를 종료할까요? 소리가 멈춥니다."
+            alert.informativeText = "정말 JunStudio를 종료할까요? 소리가 멈춥니다."
             alert.addButton(withTitle: "계속 연주")
             alert.addButton(withTitle: "종료")
             return alert.runModal() == .alertSecondButtonReturn ? .terminateNow : .terminateCancel

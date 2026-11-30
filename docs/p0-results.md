@@ -31,4 +31,4 @@
 | 2시간 | 개발 Mac, Vital·LABS 패치 | 켬 | 대기 (사용자) |
 | 2시간 | 준서 Mac | 켬 | 대기 (P5a) |
 
-실행: `open -W -n JunKeys.app --args -stressSeconds 7200 -stressQuit YES` 또는 개발 메뉴 `Run Stress Test (2h)`. 로그: `~/Library/Application Support/JunKeys/Logs/stress-*.csv`.
+실행: `open -W -n JunStudio.app --args -stressSeconds 7200 -stressQuit YES` 또는 개발 메뉴 `Run Stress Test (2h)`. 로그: `~/Library/Application Support/JunStudio/Logs/stress-*.csv`.

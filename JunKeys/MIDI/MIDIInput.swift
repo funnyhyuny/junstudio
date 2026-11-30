@@ -17,13 +17,13 @@ final class MIDIInput: Sendable {
     init(handler: @escaping @Sendable (MIDIEvent) -> Void) throws {
         var c = MIDIClientRef()
         let box = Mutex<MIDIInput?>(nil)
-        var st = MIDIClientCreateWithBlock("JunKeys" as CFString, &c) { note in
+        var st = MIDIClientCreateWithBlock("JunStudio" as CFString, &c) { note in
             guard note.pointee.messageID == .msgSetupChanged else { return }
             box.withLock { $0 }.map { $0.connectAllSources(); $0.onSetupChanged?() }
         }
         guard st == noErr else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(st)) }
         var p = MIDIPortRef()
-        st = MIDIInputPortCreateWithProtocol(c, "JunKeys In" as CFString, ._1_0, &p) { list, _ in
+        st = MIDIInputPortCreateWithProtocol(c, "JunStudio In" as CFString, ._1_0, &p) { list, _ in
             for packet in list.unsafeSequence() {
                 for e in MIDIEvent.events(ump: packet.words()) { handler(e) }
             }

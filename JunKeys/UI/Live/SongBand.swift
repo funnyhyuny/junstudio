@@ -26,6 +26,7 @@ struct SongBand: View {
             StatusLights(state: state)
             if !state.problems.isEmpty { ProblemBadge(state: state) }
             if !state.locked {
+                UpdateButton(updater: state.updater)
                 IconButton(system: "list.bullet.rectangle", label: "셋리스트 (⌘L)") { state.openPanel(.setlist) }
                 IconButton(system: "gearshape", label: "설정 (⌘,)") { state.openPanel(.settings) }
             }

@@ -497,14 +497,14 @@ final class TempoClock: Sendable {
     // MARK: Offline rendering (tests)
 
     func renderOffline(seconds: Double) throws -> AVAudioPCMBuffer {
-        guard case let .offline(sr, maxFrames) = mode else { throw NSError(domain: "JunKeys", code: 1) }
+        guard case let .offline(sr, maxFrames) = mode else { throw NSError(domain: "JunStudio", code: 1) }
         let total = AVAudioFrameCount(seconds * sr)
         let out = AVAudioPCMBuffer(pcmFormat: engine.manualRenderingFormat, frameCapacity: total)!
         let chunk = AVAudioPCMBuffer(pcmFormat: engine.manualRenderingFormat, frameCapacity: maxFrames)!
         while out.frameLength < total {
             let n = min(maxFrames, total - out.frameLength)
             let st = try engine.renderOffline(n, to: chunk)
-            guard st == .success else { throw NSError(domain: "JunKeys", code: 2) }
+            guard st == .success else { throw NSError(domain: "JunStudio", code: 2) }
             for c in 0..<Int(out.format.channelCount) {
                 (out.floatChannelData![c] + Int(out.frameLength)).update(from: chunk.floatChannelData![c], count: Int(chunk.frameLength))
             }

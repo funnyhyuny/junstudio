@@ -1,0 +1,45 @@
+# Every push to main builds JunStudio and publishes it to the public releases repo,
+# where the app's update button finds it (spec 5.7.2).
+# Needs repo secret RELEASES_TOKEN: fine-grained token with Contents read/write on funnyhyuny/junkeys-releases only.
+# github.run_number is the build number, so do not rename this workflow (the number would restart at 1).
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Core tests
+        run: swift test --package-path JunKeysCore
+
+      - name: Build and package
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: scripts/package.sh
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          BUILD: ${{ github.run_number }}
+        run: |
+          VERSION=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' JunKeysCore/Sources/JunKeysCore/JunKeysCore.swift)
+          cp "dist/JunStudio-$VERSION.zip" JunStudio.zip
+          # Notes = first line of each pushed commit (read from the event file, not interpolated into the script).
+          jq -r '.commits[] | "- " + (.message | split("\n")[0])' "$GITHUB_EVENT_PATH" > notes.md
+          gh release create "v$VERSION-b$BUILD" JunStudio.zip \
+            --repo funnyhyuny/junkeys-releases \
+            --title "JunStudio $VERSION (build $BUILD)" \
+            --notes-file notes.md

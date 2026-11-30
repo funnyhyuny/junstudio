@@ -1,6 +1,6 @@
 import Foundation
 
-/// JSON files under `~/Library/Application Support/JunKeys/` (spec 5.4.1).
+/// JSON files under `~/Library/Application Support/JunStudio/` (spec 5.4.1).
 /// Writes are atomic; setlist saves keep the newest 10 backups.
 public struct DataStore: Sendable {
     public let root: URL
@@ -9,7 +9,7 @@ public struct DataStore: Sendable {
     public init(root: URL) { self.root = root }
 
     public static var defaultRoot: URL {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("JunKeys")
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("JunStudio")
     }
 
     var backups: URL { root.appendingPathComponent("Backups") }
