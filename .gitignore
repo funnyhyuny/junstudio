@@ -13,3 +13,7 @@ _icloud-duplicates/
 
 # Piano sound banks are fetched at build time (scripts/fetch-pianos.sh)
 JunStudio/Resources/Pianos/*.sf2
+
+# iCloud Desktop sync conflict copies ("name 2.json", "name 3.swift")
+* [0-9].*
+* [0-9][0-9].*
