@@ -29,6 +29,8 @@ struct JunKeysApp: App {
                     }
                 }
                 .preferredColorScheme(.dark)
+                // Spec 5.6.6: closing the window is blocked while locked (close button and ⌘W).
+                .windowDismissBehavior(state.locked ? .disabled : .enabled)
         }
         .windowStyle(.hiddenTitleBar)
         .commands {

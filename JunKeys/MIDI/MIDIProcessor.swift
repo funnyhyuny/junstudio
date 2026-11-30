@@ -66,6 +66,9 @@ final class MIDIProcessor: Sendable {
         return out
     }
 
+    /// Replaces the router layers; carries a held sustain pedal into the new slots.
+    func setLayers(_ layers: [RouteLayer]) { engine.send(router.withLock { $0.setLayers(layers) }) }
+
     /// While set, Note On velocities go to `sink` instead of the layers (touch calibration).
     func captureVelocities(_ sink: (@Sendable (UInt8) -> Void)?) { velocitySink.withLock { $0 = sink } }
 
@@ -157,9 +160,16 @@ enum ControlAction: Equatable {
             guard value > 0 else { return nil }
             mode = .absolute
         case .cc:
-            if learnSource != source { detector = LearnDetector(); learnSource = source }
-            guard let m = detector.feed(value) else { return nil }
-            mode = m
+            switch target {
+            case .nextPart, .prevPart, .nextSong, .prevSong:
+                // Footswitches send only 127/0: bind on the first press.
+                guard value >= 64 else { return nil }
+                mode = .absolute
+            default:
+                if learnSource != source { detector = LearnDetector(); learnSource = source }
+                guard let m = detector.feed(value) else { return nil }
+                mode = m
+            }
         }
         let b = ControlBinding(source: source, target: target, mode: mode)
         bindings.removeAll { $0.source == source || $0.target == target }

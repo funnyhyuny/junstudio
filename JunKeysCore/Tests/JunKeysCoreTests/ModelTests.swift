@@ -71,4 +71,11 @@ import Testing
         #expect(try fourCC("Vita") == 0x5669_7461)
         #expect(throws: ModelError.self) { try fourCC("abc") }
     }
+
+    @Test func partOverrideButtonsNormalizedToThree() throws {
+        let json = #"{ "buttons": { "0": [true], "1": [true, false, true, true] } }"#
+        let o = try JSONDecoder().decode(PartOverrides.self, from: Data(json.utf8))
+        #expect(o.buttons[0] == [true, false, false])
+        #expect(o.buttons[1] == [true, false, true])
+    }
 }

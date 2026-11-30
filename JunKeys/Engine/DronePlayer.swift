@@ -30,6 +30,8 @@ import JunKeysCore
     private let autoFade: Bool
     private var state = DroneState()
     private var shimmerBus: AVAudioNodeBus?
+    private var wantedKey: PitchClass?
+    private var fadeStartOld: Float = 1
 
     private(set) var available = false
     private(set) var fading: (from: PitchClass?, to: PitchClass?)?
@@ -113,15 +115,31 @@ import JunKeysCore
     }
 
     /// Plays `key` (nil = OFF). A different key or INTERVALS step crossfades over 2 seconds.
+    /// Other drone controls (volume, cutoff, shimmer, sets) apply immediately and never restart a fade.
+    /// While the engine is stopped only the wanted key is remembered (see `resumeAfterEngineRestart`).
     func play(key: PitchClass?, state: DroneState) {
         guard available else { return }
-        let intervals = Intervals(knob: state.intervals)
-        let oldKey = decks[.a]?[current].key
+        wantedKey = key
         apply(state)
-        if key == oldKey && intervals == currentIntervals && (key == nil || fading == nil) { return }
-        finishFade()
+        guard engine.isRunning else { return }
+        let intervals = Intervals(knob: state.intervals)
+        let heading = fading.map { $0.to } ?? decks[.a]?[current].key
+        if key == heading && intervals == currentIntervals { return }
+
+        // Pick the deck that fades out: if a fade is running, keep the louder deck and drop the quieter one.
+        let keep: Int
+        if fading != nil {
+            let cur = decks[.a]![current].mixer.outputVolume, old = decks[.a]![1 - current].mixer.outputVolume
+            keep = cur >= old ? current : 1 - current
+            stopDeck(1 - keep)
+            fadeStartOld = max(cur, old)
+        } else {
+            keep = current
+            fadeStartOld = decks[.a]?[current].key == nil ? 0 : 1
+        }
+        let oldKey = decks[.a]?[keep].key
+        let next = 1 - keep
         currentIntervals = intervals
-        let next = 1 - current
         if let key {
             for set in [DroneSet.a, .b] {
                 let d = decks[set]![next]
@@ -134,9 +152,37 @@ import JunKeysCore
         current = next
         if autoFade {
             timer?.invalidate()
-            timer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
+            let t = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
                 MainActor.assumeIsolated { self?.advanceFade(seconds: 1.0 / 30) }
             }
+            RunLoop.main.add(t, forMode: .common)
+            timer = t
+        }
+    }
+
+    /// After the engine restarts (device change, buffer change) player nodes must be started again.
+    func resumeAfterEngineRestart() {
+        guard available, engine.isRunning else { return }
+        timer?.invalidate()
+        timer = nil
+        fading = nil
+        stopDeck(0)
+        stopDeck(1)
+        currentIntervals = Intervals(knob: state.intervals)
+        guard let key = wantedKey else { return }
+        for set in [DroneSet.a, .b] {
+            let d = decks[set]![current]
+            start(d, key: key, set: set, intervals: currentIntervals)
+            d.mixer.outputVolume = 1
+        }
+    }
+
+    private func stopDeck(_ i: Int) {
+        for set in [DroneSet.a, .b] {
+            guard let d = decks[set]?[i] else { continue }
+            d.players.forEach { $0.stop() }
+            d.key = nil
+            d.mixer.outputVolume = 0
         }
     }
 
@@ -160,7 +206,7 @@ import JunKeysCore
         for set in [DroneSet.a, .b] {
             guard let ds = decks[set] else { continue }
             ds[current].mixer.outputVolume = newKey == nil ? 0 : Float(fadeProgress)
-            ds[1 - current].mixer.outputVolume = Float(1 - fadeProgress)
+            ds[1 - current].mixer.outputVolume = fadeStartOld * Float(1 - fadeProgress)
         }
         if fadeProgress >= 1 { finishFade() }
     }

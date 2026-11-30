@@ -128,15 +128,13 @@ final class TempoClock: Sendable {
     // MARK: Start
 
     func start(settings: AppSettings) throws {
+        audioSettings = settings
         if case let .offline(sr, maxFrames) = mode {
             let f = AVAudioFormat(standardFormatWithSampleRate: sr, channels: 2)!
             try engine.enableManualRenderingMode(.offline, format: f, maximumFrameCount: maxFrames)
             format = f
         } else {
-            if let uid = settings.outputDeviceUID, let dev = DeviceInfo.outputs().first(where: { $0.uid == uid }) {
-                try? engine.outputNode.auAudioUnit.setDeviceID(dev.id)
-            }
-            if let out = DeviceInfo.defaultOutput() { try? DeviceInfo.setBufferFrames(UInt32(settings.bufferFrames), out) }
+            pinOutputDevice()
             let sr = engine.outputNode.outputFormat(forBus: 0).sampleRate
             format = AVAudioFormat(standardFormatWithSampleRate: sr > 0 ? sr : settings.sampleRate, channels: 2)!
         }
@@ -145,21 +143,43 @@ final class TempoClock: Sendable {
         try engine.start()
     }
 
-    /// Applies output device and buffer size from settings (realtime only), then restarts.
-    func applyAudio(settings: AppSettings) throws {
-        guard case .realtime = mode else { return }
-        engine.stop()
-        if let uid = settings.outputDeviceUID, let dev = DeviceInfo.outputs().first(where: { $0.uid == uid }) {
-            try? engine.outputNode.auAudioUnit.setDeviceID(dev.id)
-        }
-        if let out = DeviceInfo.defaultOutput() { try? DeviceInfo.setBufferFrames(UInt32(settings.bufferFrames), out) }
-        engine.prepare()
-        try engine.start()
+    /// Settings in effect for device choice and buffer size.
+    private(set) var audioSettings = AppSettings()
+
+    /// The chosen output device if it is present, otherwise the system default (spec 5.6.5).
+    static func chooseOutput(preferredUID: String?, available: [(id: AudioDeviceID, uid: String)], fallback: AudioDeviceID?) -> AudioDeviceID? {
+        if let uid = preferredUID, let d = available.first(where: { $0.uid == uid }) { return d.id }
+        return fallback
     }
 
-    /// After an output device or configuration change.
+    /// Points the output node at the chosen device (or the default when it is gone) and sets its buffer size.
+    private func pinOutputDevice() {
+        let all = DeviceInfo.outputs().map { (id: $0.id, uid: $0.uid) }
+        guard let id = Self.chooseOutput(preferredUID: audioSettings.outputDeviceUID, available: all, fallback: DeviceInfo.defaultOutput()) else { return }
+        try? engine.outputNode.auAudioUnit.setDeviceID(id)
+        try? DeviceInfo.setBufferFrames(UInt32(audioSettings.bufferFrames), id)
+    }
+
+    /// Output device the engine is actually using.
+    var currentOutputDevice: AudioDeviceID? {
+        guard case .realtime = mode else { return nil }
+        let id = engine.outputNode.auAudioUnit.deviceID
+        return id == 0 ? nil : id
+    }
+
+    var isRunning: Bool { engine.isRunning }
+
+    /// Applies output device and buffer size from settings (realtime only), then restarts.
+    func applyAudio(settings: AppSettings) throws {
+        audioSettings = settings
+        try restart()
+    }
+
+    /// After an output device or configuration change: re-pin (falling back to the default output) and start.
     func restart() throws {
+        guard case .realtime = mode else { return }
         engine.stop()
+        pinOutputDevice()
         engine.prepare()
         try engine.start()
     }

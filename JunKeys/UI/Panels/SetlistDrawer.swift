@@ -54,13 +54,23 @@ private struct SongRow: View {
     let song: Song
     let expanded: Bool
     let toggle: () -> Void
+    @State private var title = ""
+
+    private func commitTitle() {
+        guard title != song.title, !title.isEmpty else { return }
+        state.updateSong(index) { $0.title = title }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Button(action: toggle) { Image(systemName: expanded ? "chevron.down" : "chevron.right") }.buttonStyle(.plain)
                 Text("\(index + 1)").font(Theme.value).foregroundStyle(Theme.textMuted)
-                TextField("곡 제목", text: Binding(get: { song.title }, set: { v in state.updateSong(index) { $0.title = v } }))
+                // Saved on Return / focus loss, not per keystroke (each save makes a backup).
+                TextField("곡 제목", text: $title, onEditingChanged: { editing in if !editing { commitTitle() } })
+                    .onSubmit(commitTitle)
+                    .onAppear { title = song.title }
+                    .onChange(of: song.title) { _, t in title = t }
                     .textFieldStyle(.plain).font(.system(size: 15, weight: index == state.cursor.song ? .bold : .regular))
                 Spacer()
                 Text("Key \(song.key.name) · \(Int(song.tempo))").font(Theme.value).foregroundStyle(Theme.textMuted)
@@ -82,7 +92,7 @@ private struct SongRow: View {
                 ForEach(Array(song.parts.enumerated()), id: \.offset) { p, part in
                     HStack {
                         Circle().fill(state.library[part.patch].map { Theme.color($0.category) } ?? Theme.danger).frame(width: 8, height: 8)
-                        TextField("파트", text: Binding(get: { part.name }, set: { v in state.renamePart(song: index, part: p, to: v) }))
+                        PartNameField(name: part.name) { state.renamePart(song: index, part: p, to: $0) }
                             .frame(width: 120)
                         Picker("", selection: Binding(get: { part.patch }, set: { v in Task { await state.setPartPatch(song: index, part: p, patch: v) } })) {
                             if state.library[part.patch] == nil { Text("패치 없음: \(part.patch)").tag(part.patch) }
@@ -96,5 +106,19 @@ private struct SongRow: View {
             }
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// Part name saved on Return / focus loss.
+private struct PartNameField: View {
+    let name: String
+    let commit: (String) -> Void
+    @State private var text = ""
+
+    var body: some View {
+        TextField("파트", text: $text, onEditingChanged: { if !$0, text != name, !text.isEmpty { commit(text) } })
+            .onSubmit { if text != name, !text.isEmpty { commit(text) } }
+            .onAppear { text = name }
+            .onChange(of: name) { _, n in text = n }
     }
 }

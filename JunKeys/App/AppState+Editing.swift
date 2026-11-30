@@ -93,29 +93,42 @@ extension AppState {
         let target = setList.clamp(c)
         let songChanged = target.song != cursor.song
         cursor = target
-        if songChanged { transpose = 0; await switchSong() }
+        if songChanged {
+            transpose = 0
+            guard await switchSong() else { return }
+        }
         activatePart()
         saveSession()
     }
 
     /// Reloads the current song's rig (its patch list changed) and re-activates the part.
     func reloadCurrent() async {
-        await switchSong()
+        guard await switchSong() else { return }
         activatePart()
     }
 
     // MARK: Settings
 
+    /// Applies the fields the settings sheet edits. MIDI Learn bindings and the touch curve
+    /// are saved by their own actions and are never overwritten by the sheet's draft.
     func applySettings(_ new: AppSettings) async {
         guard !locked else { return }
         let audioChanged = new.bufferFrames != settings.bufferFrames || new.sampleRate != settings.sampleRate
             || new.outputDeviceUID != settings.outputDeviceUID
-        settings = new
+        settings.outputDeviceUID = new.outputDeviceUID
+        settings.bufferFrames = new.bufferFrames
+        settings.sampleRate = new.sampleRate
+        settings.bandLowCutHz = new.bandLowCutHz
+        settings.keyboardKeys = new.keyboardKeys
+        settings.droneTrigger = new.droneTrigger
         saveSettings()
         setMasterOptions()
         if audioChanged {
-            do { try engine.applyAudio(settings: new) } catch { problems.append("오디오 설정을 적용하지 못했어요") }
-            refreshOutput(initial: true)
+            do {
+                try engine.applyAudio(settings: settings)
+                drones?.resumeAfterEngineRestart()
+            } catch { report("오디오 설정을 적용하지 못했어요") }
+            refreshOutput()
         }
     }
 

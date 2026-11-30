@@ -45,13 +45,13 @@ import Observation
     @ObservationIgnored private let bundle: Bundle
     @ObservationIgnored private(set) var processor: MIDIProcessor!
     @ObservationIgnored private var midiInput: MIDIInput?
-    @ObservationIgnored private var drones: DronePlayer?
+    @ObservationIgnored var drones: DronePlayer?
     @ObservationIgnored private let power = PowerAssertion()
     @ObservationIgnored private var rig: SongRig?
     @ObservationIgnored private var timers: [Timer] = []
     @ObservationIgnored private var tapTimes: [TimeInterval] = []
     @ObservationIgnored private var hudTask: Task<Void, Never>?
-    @ObservationIgnored private var expectedOutputUID: String?
+    @ObservationIgnored private var rigSongKey: String?
     @ObservationIgnored private var configObserver: NSObjectProtocol?
     @ObservationIgnored private var started = false
     @ObservationIgnored var isStarted: Bool { started }
@@ -75,14 +75,14 @@ import Observation
         started = true
         let (s, sRecovered) = store.loadRecovering(AppSettings.self, name: "settings")
         settings = s ?? AppSettings()
-        if sRecovered { problems.append("설정 파일이 손상되어 복구했어요") }
+        if sRecovered { report("설정 파일이 손상되어 복구했어요") }
 
         let bundled = bundle.url(forResource: "Patches", withExtension: nil) ?? store.root.appendingPathComponent("none")
         library = PatchLibrary(bundled: bundled, user: store.root.appendingPathComponent("Patches"))
-        problems += library.problems
+        library.problems.forEach(report)
 
         let (list, recovered) = store.loadRecovering(SetList.self, name: "setlist")
-        if recovered { problems.append(list == nil ? "셋리스트 파일이 손상되어 예시로 시작해요" : "셋리스트 파일이 손상되어 백업에서 복구했어요") }
+        if recovered { report(list == nil ? "셋리스트 파일이 손상되어 예시로 시작해요" : "셋리스트 파일이 손상되어 백업에서 복구했어요") }
         if let list {
             setList = list
         } else if let url = bundle.url(forResource: "example-setlist", withExtension: "json"),
@@ -102,7 +102,7 @@ import Observation
         }
 
         do { try engine.start(settings: settings) } catch {
-            problems.append("오디오를 시작하지 못했어요: \(error.localizedDescription)")
+            report("오디오를 시작하지 못했어요: \(error.localizedDescription)")
             outputMissing = true
         }
         engine.setMaster(volume: masterVolume, mono: mono, band: band, bandHz: settings.bandLowCutHz, dim: dim)
@@ -118,7 +118,7 @@ import Observation
         let d = DronePlayer(engine: engine.engine, output: engine.droneInput, shimmer: engine.shimmerInput, folder: droneFolder, autoFade: isRealtime)
         droneAvailable = d.load()
         drones = d
-        if !droneAvailable { problems.append("드론 파일이 없어요") }
+        if !droneAvailable { report("드론 파일이 없어요") }
 
         await switchSong()
         activatePart(restoringKnobs: session?.knobs)
@@ -149,18 +149,20 @@ import Observation
 
     private func startRealtimeServices() {
         midiInput = try? MIDIInput { [processor] e in processor?.handle(e) }
-        if midiInput == nil { problems.append("MIDI 입력을 열지 못했어요") }
+        if midiInput == nil { report("MIDI 입력을 열지 못했어요") }
         refreshOutput(initial: true)
         configObserver = NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine.engine, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.handleConfigurationChange() }
         }
-        let fast = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
+        let fast = Timer(timeInterval: 0.1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tickFast() }
         }
-        let slow = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+        let slow = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tickSlow() }
         }
+        // .common keeps meters, sleep and MIDI light running while menus or alerts are open.
         timers = [fast, slow]
+        timers.forEach { RunLoop.main.add($0, forMode: .common) }
     }
 
     private func tickFast() {
@@ -178,44 +180,57 @@ import Observation
 
     // MARK: Output device (Review Focus 4)
 
-    func refreshOutput(initial: Bool) {
-        guard let out = DeviceInfo.defaultOutput() else {
-            outputMissing = true
-            outputName = "출력 장치 없음"
-            return
-        }
-        let uid = DeviceInfo.uid(out)
-        if initial { expectedOutputUID = settings.outputDeviceUID ?? uid }
-        outputName = DeviceInfo.name(out)
-        outputMissing = uid != expectedOutputUID
+    /// Red band only when the chosen device is gone, or there is no output at all (spec 5.6.3 ①).
+    nonisolated static func outputMissing(preferredUID: String?, availableUIDs: [String], hasOutput: Bool) -> Bool {
+        if !hasOutput { return true }
+        if let uid = preferredUID { return !availableUIDs.contains(uid) }
+        return false
+    }
+
+    func refreshOutput(initial: Bool = false) {
+        let devices = DeviceInfo.outputs()
+        let current = engine.currentOutputDevice ?? DeviceInfo.defaultOutput()
+        outputMissing = Self.outputMissing(preferredUID: settings.outputDeviceUID, availableUIDs: devices.map(\.uid),
+                                           hasOutput: current != nil)
+        outputName = outputMissing ? "출력 장치 없음" : current.map(DeviceInfo.name) ?? ""
     }
 
     func handleConfigurationChange() {
-        refreshOutput(initial: false)
-        guard DeviceInfo.defaultOutput() != nil else { return }
-        do { try engine.restart() } catch { problems.append("오디오를 다시 시작하지 못했어요") }
-        if drone.key != nil { drones?.play(key: drone.key, state: drone) }
+        do {
+            try engine.restart()
+            drones?.resumeAfterEngineRestart()
+        } catch {
+            report("오디오를 다시 시작하지 못했어요")
+        }
+        refreshOutput()
     }
 
     // MARK: Song and part
 
-    func switchSong() async {
-        guard let song = currentSong else { rig = nil; return }
-        rig = await engine.loadRig(song: song, index: cursor.song, library: library)
+    /// Loads the current song's rig. Returns false when a newer navigation changed the song meanwhile.
+    @discardableResult func switchSong() async -> Bool {
+        guard let song = currentSong else { rig = nil; rigSongKey = nil; return true }
+        let index = cursor.song, key = AudioEngine.rigKey(song)
+        let loaded = await engine.loadRig(song: song, index: index, library: library)
+        guard cursor.song == index, let now = currentSong, AudioEngine.rigKey(now) == key else { return false }
+        rig = loaded
+        rigSongKey = key
         processor.armBeatOrigin()
         let next = setList.songs.indices.contains(cursor.song + 1) ? setList.songs[cursor.song + 1] : nil
         engine.release(keeping: [song] + (next.map { [$0] } ?? []))
         if let next {
-            let index = cursor.song + 1, lib = library
-            Task { _ = await self.engine.loadRig(song: next, index: index, library: lib) }
+            let lib = library
+            Task { _ = await self.engine.loadRig(song: next, index: index + 1, library: lib) }
         }
+        return true
     }
 
     func activatePart(restoringKnobs restored: [Double]? = nil) {
         upcoming = setList.upcoming(after: cursor)
-        guard let song = currentSong, let part = currentPart, let rig else { return }
+        // Skip while the current song's rig is still loading; switchSong's caller activates afterwards.
+        guard let song = currentSong, let part = currentPart, let rig, rigSongKey == AudioEngine.rigKey(song) else { return }
         let patch = library[part.patch] ?? Patch(name: part.patch, category: .pad, layers: [])
-        if library[part.patch] == nil, !part.patch.isEmpty { problems.append("패치 없음: \(part.patch)") }
+        if library[part.patch] == nil, !part.patch.isEmpty { report("패치 없음: \(part.patch)") }
         let layers = engine.activate(part: cursor.part, rig: rig, patch: patch, overrides: part.overrides, globalTranspose: transpose)
         knobs = restored?.count == 8 ? restored! : (1...8).map { part.overrides.knobs[$0] ?? patch.knobDefault($0) }
         for k in 1...8 { engine.setMacro(k, knobs[k - 1]) }
@@ -227,7 +242,7 @@ import Observation
                       defaultDb: s.spec.volumeDb, keyRange: s.spec.keyRange, isBackup: s.isBackup)
         }
         engine.setTempo(song.tempo)
-        processor.update { $0.layers = layers }
+        processor.setLayers(layers)
         mapper.resetPickups()
         pickupDots = mapper.pickupDots
     }
@@ -239,7 +254,7 @@ import Observation
         cursor = next
         if songChanged {
             transpose = 0
-            await switchSong()
+            guard await switchSong() else { return }
         }
         activatePart()
         if songChanged, drone.key != nil, let song = currentSong { playDrone(soundingKey(song: song, transpose: transpose)) }
@@ -265,8 +280,7 @@ import Observation
         guard buttons.indices.contains(layer), engine.buttonEnabled(layer: layer, index: index) else { return }
         buttons[layer][index].toggle()
         engine.setButton(layer: layer, index: index, on: buttons[layer][index])
-        let layers = engine.routeLayers(globalTranspose: transpose)
-        processor.update { $0.layers = layers }
+        processor.setLayers(engine.routeLayers(globalTranspose: transpose))
     }
 
     var midiSourceNames: [String] { midiInput?.sourceNames ?? [] }
@@ -275,8 +289,7 @@ import Observation
 
     func setTranspose(_ n: Int) {
         transpose = max(-12, min(12, n))
-        let layers = engine.routeLayers(globalTranspose: transpose)
-        processor.update { $0.layers = layers }
+        processor.setLayers(engine.routeLayers(globalTranspose: transpose))
         if drone.key != nil, let song = currentSong { playDrone(soundingKey(song: song, transpose: transpose)) }
         saveSession()
     }
@@ -326,6 +339,7 @@ import Observation
 
     func openPanel(_ p: Panel?) {
         guard !locked || p == nil else { return }
+        if p == nil, learningTarget != nil { cancelLearning() }
         panel = panel == p ? nil : p
     }
 
@@ -365,6 +379,13 @@ import Observation
         guard !locked else { return }
         mapper.learning = t
         learningTarget = t
+        processor.update { $0.learning = true }
+    }
+
+    func cancelLearning() {
+        mapper.learning = nil
+        learningTarget = nil
+        processor.update { $0.learning = false }
     }
 
     func handleControl(_ source: ControlSource, _ value: UInt8) {
@@ -379,9 +400,8 @@ import Observation
         case .learned?:
             learningTarget = nil
             settings.bindings = mapper.bindings
+            processor.update { $0.learning = false }
             saveSettings()
-            let bound = mapper.boundSources
-            processor.update { $0.boundSources = bound }
         case nil: break
         }
     }
@@ -396,9 +416,16 @@ import Observation
     func saveSetList() { try? store.save(setList, name: "setlist", backup: true) }
 
     func saveSettings() {
-        try? store.save(settings, name: "settings", backup: false)
+        try? store.save(settings, name: "settings", backup: true)
         configureControls()
     }
+
+    /// Adds a user-visible problem once (shown in the song band).
+    func report(_ message: String) {
+        if !problems.contains(message) { problems.append(message) }
+    }
+
+    func dismissProblems() { problems = [] }
 
     private func showHUD(_ text: String, seconds: Double) {
         hud = text

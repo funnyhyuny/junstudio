@@ -20,6 +20,9 @@ public struct MIDIRouter: Sendable {
     public var droneTrigger: ClosedRange<UInt8>?
     public var velocity = VelocityMap()
     public var boundSources: Set<ControlSource> = []
+    /// MIDI Learn in progress: every CC and note goes out as `.control`, nothing reaches the layers.
+    public var learning = false
+    private var sustainDown = false
     private var tracker = HeldNoteTracker()
     private var seenSlots: Set<Int> = []
 
@@ -27,7 +30,26 @@ public struct MIDIRouter: Sendable {
 
     public var busySlots: Set<Int> { tracker.busySlots }
 
+    /// Replaces the current layers. If sustain is held, the new slots get CC 64 down too,
+    /// so notes played on the new part keep sustaining (returned for sending).
+    public mutating func setLayers(_ new: [RouteLayer]) -> [RouteTarget] {
+        layers = new
+        guard sustainDown else { return [] }
+        let fresh = new.map(\.slot).filter { !tracker.sustainedSlots.contains($0) }
+        tracker.sustainedSlots.formUnion(fresh)
+        seenSlots.formUnion(fresh)
+        return fresh.map { .layer(slot: $0, event: .cc(channel: 0, number: 64, value: 127)) }
+    }
+
     public mutating func process(_ e: MIDIEvent) -> [RouteTarget] {
+        if learning {
+            switch e {
+            case let .noteOn(ch, n, v): return [.control(.note(channel: ch, number: n), value: v)]
+            case let .noteOff(ch, n): return [.control(.note(channel: ch, number: n), value: 0)]
+            case let .cc(ch, num, v): return [.control(.cc(channel: ch, number: num), value: v)]
+            default: return []
+            }
+        }
         switch e {
         case let .noteOn(ch, note, vel):
             if boundSources.contains(.note(channel: ch, number: note)) { return [.control(.note(channel: ch, number: note), value: vel)] }
@@ -52,6 +74,7 @@ public struct MIDIRouter: Sendable {
             let current = Set(layers.map(\.slot))
             var targets = current
             if num == 64 {
+                sustainDown = value >= 64
                 if value >= 64 {
                     tracker.sustainedSlots.formUnion(current)
                 } else {
@@ -74,6 +97,7 @@ public struct MIDIRouter: Sendable {
     public mutating func panic() -> [RouteTarget] {
         let slots = seenSlots.union(layers.map(\.slot)).union(tracker.busySlots).sorted()
         tracker.clear()
+        sustainDown = false
         return slots.flatMap { s in
             [RouteTarget.layer(slot: s, event: .cc(channel: 0, number: 123, value: 0)),
              .layer(slot: s, event: .cc(channel: 0, number: 64, value: 0))]

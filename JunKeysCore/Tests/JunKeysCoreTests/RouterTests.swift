@@ -88,4 +88,26 @@ import Testing
         }
         #expect(r.busySlots.isEmpty)
     }
+
+    @Test func learningRoutesEverythingAsControl() {
+        var r = router([.init(slot: 0, keyRange: 0...127, transpose: 0)])
+        r.learning = true
+        #expect(r.process(.cc(channel: 0, number: 67, value: 127)) == [.control(.cc(channel: 0, number: 67), value: 127)])
+        #expect(r.process(.noteOn(channel: 0, note: 60, velocity: 100)) == [.control(.note(channel: 0, number: 60), value: 100)])
+        #expect(r.process(.noteOff(channel: 0, note: 60)) == [.control(.note(channel: 0, number: 60), value: 0)])
+        #expect(r.busySlots.isEmpty)
+    }
+
+    @Test func sustainCarriesIntoNewPart() {
+        var r = router([.init(slot: 0, keyRange: 0...127, transpose: 0)])
+        _ = r.process(.cc(channel: 0, number: 64, value: 127))
+        let sent = r.setLayers([.init(slot: 1, keyRange: 0...127, transpose: 0)])
+        #expect(sent == [.layer(slot: 1, event: .cc(channel: 0, number: 64, value: 127))])
+        #expect(slots(r.process(.cc(channel: 0, number: 64, value: 0))) == [0, 1])
+    }
+
+    @Test func setLayersWithoutSustainSendsNothing() {
+        var r = router([.init(slot: 0, keyRange: 0...127, transpose: 0)])
+        #expect(r.setLayers([.init(slot: 1, keyRange: 0...127, transpose: 0)]).isEmpty)
+    }
 }

@@ -10,7 +10,9 @@ public struct PartOverrides: Codable, Equatable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         knobs = try c.decodeIfPresent([Int: Double].self, forKey: .knobs) ?? [:]
         layerVolumeDb = try c.decodeIfPresent([Int: Double].self, forKey: .layerVolumeDb) ?? [:]
-        buttons = try c.decodeIfPresent([Int: [Bool]].self, forKey: .buttons) ?? [:]
+        // Always 3 buttons per layer, even in hand-edited files.
+        buttons = (try c.decodeIfPresent([Int: [Bool]].self, forKey: .buttons) ?? [:])
+            .mapValues { Array(($0 + [false, false, false]).prefix(3)) }
     }
 }
 

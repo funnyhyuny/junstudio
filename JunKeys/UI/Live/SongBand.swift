@@ -24,6 +24,7 @@ struct SongBand: View {
             }
             Spacer(minLength: 8)
             StatusLights(state: state)
+            if !state.problems.isEmpty { ProblemBadge(state: state) }
             if !state.locked {
                 IconButton(system: "list.bullet.rectangle", label: "셋리스트 (⌘L)") { state.openPanel(.setlist) }
                 IconButton(system: "gearshape", label: "설정 (⌘,)") { state.openPanel(.settings) }
@@ -137,6 +138,34 @@ struct StatusLights: View {
                 .font(.system(size: 12, weight: state.outputMissing ? .bold : .regular))
                 .foregroundStyle(state.outputMissing ? Theme.danger : Theme.textMuted)
                 .lineLimit(1).frame(maxWidth: 150, alignment: .leading)
+        }
+    }
+}
+
+/// Problems (recovered files, missing patches, audio/MIDI failures). Icon only while locked (spec 5.7).
+struct ProblemBadge: View {
+    @Bindable var state: AppState
+    @State private var showing = false
+
+    var body: some View {
+        Button { showing.toggle() } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "exclamationmark.triangle.fill")
+                if !state.locked { Text("\(state.problems.count)").font(Theme.value) }
+            }
+            .foregroundStyle(Theme.warn)
+            .padding(.horizontal, 8).frame(height: 32)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Theme.panelRaised))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("알림 \(state.problems.count)개")
+        .popover(isPresented: $showing) {
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(state.problems, id: \.self) { Text("• " + $0).fixedSize(horizontal: false, vertical: true) }
+                if !state.locked { Button("모두 지우기") { state.dismissProblems(); showing = false } }
+            }
+            .padding(14)
+            .frame(width: 340)
         }
     }
 }

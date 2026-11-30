@@ -20,6 +20,8 @@ struct Knob: View {
     @State private var flash = false
     @State private var blink = false
     @State private var scrollMonitor: Any?
+    /// Latest value for the scroll monitor; the monitor closure outlives one body evaluation.
+    @State private var live = LiveValue()
 
     static let size: CGFloat = 64
     private static let startAngle = 135.0, sweep = 270.0
@@ -55,6 +57,7 @@ struct Knob: View {
             }
             blink = false
         }
+        .onChange(of: value) { _, v in live.value = v }
         .onDisappear(perform: removeScroll)
     }
 
@@ -71,10 +74,13 @@ struct Knob: View {
 
     private func installScroll() {
         guard scrollMonitor == nil else { return }
-        let current = { value }
+        let live = self.live
+        live.value = value
         scrollMonitor = NSEvent.addLocalMonitorForEvents(matching: .scrollWheel) { e in
             let fine = e.modifierFlags.contains(.option)
-            onChange(knobValue(start: current(), dragDeltaY: e.scrollingDeltaY * (e.hasPreciseScrollingDeltas ? 1 : 8), fine: fine))
+            let v = knobValue(start: live.value, dragDeltaY: e.scrollingDeltaY * (e.hasPreciseScrollingDeltas ? 1 : 8), fine: fine)
+            live.value = v
+            onChange(v)
             return nil
         }
     }
@@ -113,3 +119,5 @@ struct Knob: View {
         }
     }
 }
+
+@MainActor final class LiveValue { var value = 0.0 }
