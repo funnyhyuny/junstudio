@@ -57,6 +57,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor var state: AppState?
 
     func applicationWillFinishLaunching(_ notification: Notification) {
+        // A live instrument must never be quit by macOS to reclaim memory (automatic/sudden termination).
+        ProcessInfo.processInfo.automaticTerminationSupportEnabled = false
+        ProcessInfo.processInfo.disableSuddenTermination()
         MainActor.assumeIsolated { SingleInstall.enforce() }
     }
 
