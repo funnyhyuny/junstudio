@@ -19,6 +19,7 @@ public func knobValue(start: Double, dragDeltaY: Double, fine: Bool) -> Double {
 }
 
 /// Scale for the fixed 1440×900 live layout inside a window (spec 5.6.9).
-public func scaleToFit(window: CGSize, base: CGSize = CGSize(width: 1440, height: 900)) -> CGFloat {
-    min(window.width / base.width, window.height / base.height)
+/// Plain Doubles: a CGSize signature crashed the Release compiler (cross-module optimisation).
+public func scaleToFit(width: Double, height: Double, baseWidth: Double = 1440, baseHeight: Double = 900) -> Double {
+    min(width / baseWidth, height / baseHeight)
 }

@@ -11,7 +11,7 @@ struct LiveView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let scale = scaleToFit(window: geo.size)
+            let scale = scaleToFit(width: geo.size.width, height: geo.size.height)
             content
                 .frame(width: Self.base.width, height: Self.base.height)
                 .scaleEffect(scale)

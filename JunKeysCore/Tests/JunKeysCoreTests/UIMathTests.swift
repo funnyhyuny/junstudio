@@ -18,8 +18,8 @@ import Testing
     }
 
     @Test func scaleToFitUsesSmallerRatio() {
-        #expect(abs(scaleToFit(window: CGSize(width: 1470, height: 956)) - 956.0 / 900) > 0.01)
-        #expect(abs(scaleToFit(window: CGSize(width: 1470, height: 956)) - 1470.0 / 1440) < 1e-9)
-        #expect(scaleToFit(window: CGSize(width: 1280, height: 800)) == 800.0 / 900)
+        #expect(abs(scaleToFit(width: 1470, height: 956) - 956.0 / 900) > 0.01)
+        #expect(abs(scaleToFit(width: 1470, height: 956) - 1470.0 / 1440) < 1e-9)
+        #expect(scaleToFit(width: 1280, height: 800) == 800.0 / 900)
     }
 }

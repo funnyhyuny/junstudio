@@ -33,6 +33,8 @@ targets:
       path: JunKeys/Info.plist
       properties:
         CFBundleDisplayName: JunKeys
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSMinimumSystemVersion: "15.0"
         LSApplicationCategoryType: public.app-category.music
     settings:
