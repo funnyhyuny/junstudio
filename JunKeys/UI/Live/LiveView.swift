@@ -18,6 +18,9 @@ struct LiveView: View {
                 .frame(width: geo.size.width, height: geo.size.height)
         }
         .background(Theme.bg)
+        .sheet(isPresented: Binding(get: { state.panel == .settings }, set: { if !$0 { state.openPanel(nil) } })) {
+            SettingsSheet(state: state)
+        }
         .onChange(of: state.cursor) {
             guard !reduceMotion else { return }
             withAnimation(.easeOut(duration: 0.15)) { bandFlash = true }
@@ -44,6 +47,14 @@ struct LiveView: View {
             }
             .padding(.horizontal, Theme.gap)
             .frame(width: Self.base.width, height: Self.base.height, alignment: .top)
+
+            if state.panel == .setlist {
+                HStack(spacing: 0) {
+                    Spacer()
+                    SetlistDrawer(state: state).frame(width: Self.base.width * 0.4)
+                }
+                .transition(reduceMotion ? .identity : .move(edge: .trailing))
+            }
 
             if let hud = state.hud {
                 Text(hud)

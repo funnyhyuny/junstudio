@@ -34,6 +34,7 @@ import Observation
     var learningTarget: ControlTarget?
     var droneAvailable = false
     var layerInfos: [LayerInfo] = []
+    var calibrationHits: [UInt8] = []
     var panel: Panel?
 
     // MARK: Dependencies
@@ -53,6 +54,7 @@ import Observation
     @ObservationIgnored private var expectedOutputUID: String?
     @ObservationIgnored private var configObserver: NSObjectProtocol?
     @ObservationIgnored private var started = false
+    @ObservationIgnored var isStarted: Bool { started }
 
     private var isRealtime: Bool { if case .realtime = engine.mode { true } else { false } }
 
@@ -126,7 +128,7 @@ import Observation
         if isRealtime { startRealtimeServices() }
     }
 
-    private func configureControls() {
+    func configureControls() {
         mapper.bindings = settings.bindings
         mapper.screenValue = { [unowned self] t in
             switch t {
@@ -176,7 +178,7 @@ import Observation
 
     // MARK: Output device (Review Focus 4)
 
-    private func refreshOutput(initial: Bool) {
+    func refreshOutput(initial: Bool) {
         guard let out = DeviceInfo.defaultOutput() else {
             outputMissing = true
             outputName = "출력 장치 없음"
@@ -197,7 +199,7 @@ import Observation
 
     // MARK: Song and part
 
-    private func switchSong() async {
+    func switchSong() async {
         guard let song = currentSong else { rig = nil; return }
         rig = await engine.loadRig(song: song, index: cursor.song, library: library)
         processor.armBeatOrigin()
@@ -209,7 +211,7 @@ import Observation
         }
     }
 
-    private func activatePart(restoringKnobs restored: [Double]? = nil) {
+    func activatePart(restoringKnobs restored: [Double]? = nil) {
         upcoming = setList.upcoming(after: cursor)
         guard let song = currentSong, let part = currentPart, let rig else { return }
         let patch = library[part.patch] ?? Patch(name: part.patch, category: .pad, layers: [])
@@ -266,6 +268,8 @@ import Observation
         let layers = engine.routeLayers(globalTranspose: transpose)
         processor.update { $0.layers = layers }
     }
+
+    var midiSourceNames: [String] { midiInput?.sourceNames ?? [] }
 
     var firstPadLayer: Int? { engine.active.firstIndex { $0.category == .pad } }
 

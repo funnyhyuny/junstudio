@@ -145,6 +145,18 @@ final class TempoClock: Sendable {
         try engine.start()
     }
 
+    /// Applies output device and buffer size from settings (realtime only), then restarts.
+    func applyAudio(settings: AppSettings) throws {
+        guard case .realtime = mode else { return }
+        engine.stop()
+        if let uid = settings.outputDeviceUID, let dev = DeviceInfo.outputs().first(where: { $0.uid == uid }) {
+            try? engine.outputNode.auAudioUnit.setDeviceID(dev.id)
+        }
+        if let out = DeviceInfo.defaultOutput() { try? DeviceInfo.setBufferFrames(UInt32(settings.bufferFrames), out) }
+        engine.prepare()
+        try engine.start()
+    }
+
     /// After an output device or configuration change.
     func restart() throws {
         engine.stop()

@@ -10,6 +10,7 @@ final class MIDIProcessor: Sendable {
     /// Last input time (ns, CLOCK_UPTIME_RAW) for the MIDI indicator.
     let activity = Atomic<UInt64>(0)
     /// Input notes currently held (bits 0...63 and 64...127) for the keyboard strip.
+    private let velocitySink = Mutex<(@Sendable (UInt8) -> Void)?>(nil)
     private let heldLow = Atomic<UInt64>(0)
     private let heldHigh = Atomic<UInt64>(0)
     private let engine: AudioEngine
@@ -25,6 +26,10 @@ final class MIDIProcessor: Sendable {
 
     func handle(_ e: MIDIEvent) {
         guard e != .other else { return }
+        if case let .noteOn(_, _, v) = e, let sink = velocitySink.withLock({ $0 }) {
+            sink(v)
+            return
+        }
         activity.store(clock_gettime_nsec_np(CLOCK_UPTIME_RAW), ordering: .relaxed)
         switch e {
         case let .noteOn(_, n, _): setHeld(n, true)
@@ -60,6 +65,9 @@ final class MIDIProcessor: Sendable {
         for n in 0..<128 where (words[n / 64] >> UInt64(n % 64)) & 1 == 1 { out.insert(UInt8(n)) }
         return out
     }
+
+    /// While set, Note On velocities go to `sink` instead of the layers (touch calibration).
+    func captureVelocities(_ sink: (@Sendable (UInt8) -> Void)?) { velocitySink.withLock { $0 = sink } }
 
     func update(_ change: (inout MIDIRouter) -> Void) { router.withLock { change(&$0) } }
 
