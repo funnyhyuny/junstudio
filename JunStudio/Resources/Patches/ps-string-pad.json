@@ -1,0 +1,41 @@
+{
+  "name": "String Pad",
+  "category": "strings",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+AAAAAAAAAjP+ZmZmZmZmYjP9zMzMzMzM0jP8MzMzMzMzMjP+GZmZmZmZojP6mZmZmZmZpaU3RyaW5nIFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJc=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.55,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "strings"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.05,
+      "max": 0.85
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.05,
+    "8": 0.5
+  }
+}

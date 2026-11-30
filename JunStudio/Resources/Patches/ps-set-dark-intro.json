@@ -1,0 +1,70 @@
+{
+  "name": "Dark Intro",
+  "category": "drone",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0KDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+mZmZmZmZojP9MzMzMzMzMjP8wo9cKPXCkjP9ZmZmZmZmYjP8mZmZmZmZpaRGFyayBEcm9uZQgNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAjg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.7,
+      "delaySend": 0.08,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "drone",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.35,
+          "on": 0.7
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP6mZmZmZmZojP9MzMzMzMzMjP+GZmZmZmZojAAAAAAAAAAAjP+AAAAAAAABcQW1iaWVudCBLZXlzCA0UGygvNj1ETFZfaHF6gwAAAAAAAAEBAAAAAAAAABAAAAAAAAAAAAAAAAAAAACQ",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -4.4,
+      "reverbSend": 0.85,
+      "delaySend": 0.4,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.44
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.0,
+    "8": 0.5
+  }
+}

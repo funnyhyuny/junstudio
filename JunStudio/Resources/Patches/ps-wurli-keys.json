@@ -1,0 +1,32 @@
+{
+  "name": "Wurli Keys",
+  "category": "ep",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjP9ZmZmZmZmYjP9zMzMzMzM0jAAAAAAAAAAAjP9AAAAAAAAAjP8MzMzMzMzNaV3VybGkgS2V5cwgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJc=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.3,
+      "delaySend": 0.08,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep"
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}

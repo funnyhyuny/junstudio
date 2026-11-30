@@ -1,0 +1,32 @@
+{
+  "name": "Bright Piano",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP6mZmZmZmZojP+ZmZmZmZmYjAAAAAAAAAAAjP9MzMzMzMzNcQnJpZ2h0IFBpYW5vCA0UGygvNj1ETFZfaHF6gwAAAAAAAAEBAAAAAAAAABAAAAAAAAAAAAAAAAAAAACQ",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.35,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ],
+      "category": "piano"
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}

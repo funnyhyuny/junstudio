@@ -1,0 +1,41 @@
+{
+  "name": "Synth Brass",
+  "category": "synth-lead",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP764UeuFHrgjP9MzMzMzMzMjP9mZmZmZmZojAAAAAAAAAAAjP9AAAAAAAABbU3ludGggQnJhc3MIDRQbKC82PURMVl9ocXqDAAAAAAAAAQEAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAI8=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -3.1,
+      "reverbSend": 0.35,
+      "delaySend": 0.08,
+      "buttons": [
+        "OCTAVE",
+        "GLIDE",
+        "DELAY"
+      ],
+      "category": "synth-lead"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.8
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.0,
+    "8": 0.5
+  }
+}

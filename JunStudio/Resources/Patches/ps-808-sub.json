@@ -1,0 +1,41 @@
+{
+  "name": "808 Sub",
+  "category": "synth-bass",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDDlZwYXJhbXNWcHJlc2V01gQFBgcICQoLDAsNC1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjAAAAAAAAAAAjP9ZmZmZmZmYjP9mZmZmZmZpXODA4IFN1YggNFBsoLzY9RExWX2hxegAAAAAAAAEBAAAAAAAAAA8AAAAAAAAAAAAAAAAAAACC",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.4,
+      "reverbSend": 0.0,
+      "delaySend": 0.0,
+      "buttons": [
+        "OCTAVE",
+        "DRIVE",
+        "MONO"
+      ],
+      "category": "synth-bass"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.7
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.0,
+    "8": 0.5
+  }
+}
