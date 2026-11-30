@@ -6,6 +6,8 @@ import JunStudioCore
 /// Simplification: sounds come from the library (no plug-in picker or plug-in window yet).
 struct PatchDesigner: View {
     @Bindable var state: AppState
+    /// Patch to start from (browser `수정`); nil = the current part's patch.
+    var start: String?
     var close: () -> Void
 
     struct SoundChoice: Hashable {
@@ -17,12 +19,13 @@ struct PatchDesigner: View {
     @State private var name = ""
     @State private var rows: [PatchCatalog.DraftLayer] = []
     @State private var message: String?
+    @State private var saved: String?
 
     private var choices: [SoundChoice] {
         state.library.all.flatMap { p in
             p.layers.indices.map { i in
                 SoundChoice(patch: p.name, layer: i,
-                            label: p.layers.count == 1 ? p.name : "\(p.name) › \(i + 1). \(p.category(ofLayer: i).koName)")
+                            label: p.layers.count == 1 ? p.name : "\(p.name) › \(i + 1). \(p.layers[i].name ?? p.category(ofLayer: i).koName)")
             }
         }
     }
@@ -47,6 +50,10 @@ struct PatchDesigner: View {
                 Text("최대 6개").font(Theme.koLabel).foregroundStyle(Theme.textMuted)
                 Spacer()
                 if let message { Text(message).font(Theme.koLabel).foregroundStyle(Theme.textMuted) }
+                if let saved {
+                    Button("이 파트에 적용") { Task { await state.applyPatch(saved); close() } }
+                        .disabled(state.currentPart == nil)
+                }
                 Button("다른 이름으로 저장") { save() }
                     .keyboardShortcut("s", modifiers: .command)
                     .disabled(rows.isEmpty || name.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -55,7 +62,7 @@ struct PatchDesigner: View {
         .padding(20)
         .frame(minWidth: 820, minHeight: 560)
         .background(Theme.bg)
-        .onAppear { if rows.isEmpty { startFromCurrent() } }
+        .onAppear { if rows.isEmpty { startFrom(start.flatMap { state.library[$0] } ?? state.currentPatch) } }
     }
 
     private func layerRow(_ i: Int) -> some View {
@@ -102,10 +109,13 @@ struct PatchDesigner: View {
         }
     }
 
-    private func startFromCurrent() {
-        guard let p = state.currentPatch else { return }
+    private func startFromCurrent() { startFrom(state.currentPatch) }
+
+    private func startFrom(_ p: Patch?) {
+        guard let p else { return }
         rows = p.layers.indices.map { PatchCatalog.DraftLayer(source: p, sourceLayer: $0) }
         name = p.name + " 내 버전"
+        saved = nil
     }
 
     private func addRow() {
@@ -119,8 +129,10 @@ struct PatchDesigner: View {
             let p = try PatchCatalog.build(name: name, layers: rows)
             if let error = state.saveDesignedPatch(p) {
                 message = error
+                saved = nil
             } else {
-                message = "'\(p.name)' 저장했어요. 패치 브라우저(⌘B)에서 고를 수 있어요."
+                message = "'\(p.name)' 저장했어요. 패치 브라우저(⌘B)에서도 고를 수 있어요."
+                saved = p.name
             }
         } catch {
             message = "레이어를 1~6개 넣고 이름을 적어 주세요"

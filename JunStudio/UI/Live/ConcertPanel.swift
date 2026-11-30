@@ -54,6 +54,8 @@ struct ConcertPanel: View {
             if !state.locked {
                 UpdateButton(updater: state.updater)
                 IconButton(system: "list.bullet.rectangle", label: "셋리스트 (⌘L)") { state.openPanel(.setlist) }
+                IconButton(system: "square.grid.2x2", label: "패치 브라우저 (⌘B)") { state.openPanel(.browser) }
+                IconButton(system: "slider.horizontal.3", label: "패치 디자이너 (⌘D)") { state.designerStart = nil; state.openPanel(.designer) }
                 IconButton(system: "gearshape", label: "설정 (⌘,)") { state.openPanel(.settings) }
             }
         }

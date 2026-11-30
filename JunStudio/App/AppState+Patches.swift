@@ -31,6 +31,13 @@ extension AppState {
     /// Keeps the previewed patch in the set list.
     func keepPreview() { saveSetList() }
 
+    /// Puts `name` on the current part, saves the set list and plays it (designer "이 파트에 적용").
+    func applyPatch(_ name: String) async {
+        guard let origin = previewOrigin(), setPart(Part(name: origin.part.name, patch: name), at: origin.cursor) else { return }
+        saveSetList()
+        if await switchSong() { activatePart() }
+    }
+
     private func setPart(_ p: Part, at c: SetCursor) -> Bool {
         guard setList.songs.indices.contains(c.song), setList.songs[c.song].parts.indices.contains(c.part) else { return false }
         if setList.songs[c.song].parts[c.part] == p { return false }

@@ -2,10 +2,12 @@ import SwiftUI
 import JunStudioCore
 
 /// Patch browser (⌘B, spec 5.6.7): category tabs + search. Clicking a patch plays it on the current part
-/// right away; `이 파트에 적용` keeps it. Closing without applying puts the original sound back.
+/// right away; `이 파트에 적용` keeps it; `수정` opens the designer on it. Closing without applying puts the original sound back.
 struct PatchBrowser: View {
     @Bindable var state: AppState
     var close: () -> Void
+    /// Opens the patch designer starting from the named patch.
+    var edit: (String) -> Void
 
     @State private var category: SoundCategory?
     @State private var query = ""
@@ -21,7 +23,7 @@ struct PatchBrowser: View {
                 Text("패치 브라우저").font(Theme.label).foregroundStyle(Theme.text)
                 Spacer()
                 Text("\(results.count)개").font(Theme.value).foregroundStyle(Theme.textMuted)
-                Button { finish() } label: { Image(systemName: "xmark") }
+                Button { close() } label: { Image(systemName: "xmark") }
                     .buttonStyle(.plain).foregroundStyle(Theme.textMuted).keyboardShortcut(.cancelAction)
             }
             ScrollView(.horizontal, showsIndicators: false) {
@@ -39,6 +41,11 @@ struct PatchBrowser: View {
                 Text(applied ? "적용했어요" : "누르면 바로 들어볼 수 있어요. 닫으면 원래 소리로 돌아가요.")
                     .font(Theme.koLabel).foregroundStyle(Theme.textMuted)
                 Spacer()
+                Button("수정") {
+                    guard let name = previewing ?? state.currentPart?.patch else { return }
+                    edit(name)
+                }
+                .disabled(previewing == nil && state.currentPart == nil)
                 Button("이 파트에 적용") {
                     state.keepPreview()
                     applied = true
@@ -52,6 +59,8 @@ struct PatchBrowser: View {
         .background(RoundedRectangle(cornerRadius: 12).fill(Theme.panelRaised))
         .overlay(RoundedRectangle(cornerRadius: 12).stroke(Theme.border))
         .onAppear { origin = state.previewOrigin() }
+        // However the browser closes (×, Esc, icon, 수정), put the original part back unless it was applied.
+        .onDisappear { if let origin { Task { await state.endPreview(origin) } } }
     }
 
     private func tab(_ title: String, _ c: SoundCategory?) -> some View {
@@ -87,11 +96,5 @@ struct PatchBrowser: View {
         }
         .buttonStyle(.plain)
         .listRowBackground(current ? Theme.color(p.category).opacity(0.18) : Color.clear)
-    }
-
-    /// Puts the origin part back; a no-op when the part already holds it (nothing previewed, or just applied).
-    private func finish() {
-        if let origin { Task { await state.endPreview(origin) } }
-        close()
     }
 }

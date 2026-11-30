@@ -36,6 +36,8 @@ import Observation
     var layerInfos: [LayerInfo] = []
     var calibrationHits: [UInt8] = []
     var panel: Panel?
+    /// Patch the designer starts from (browser 수정); nil = the current part's patch.
+    var designerStart: String?
 
     // MARK: Dependencies
 
@@ -453,4 +455,4 @@ struct LayerInfo: Equatable {
     let isBackup: Bool
 }
 
-enum Panel: Equatable { case setlist, settings }
+enum Panel: Equatable { case setlist, settings, browser, designer }

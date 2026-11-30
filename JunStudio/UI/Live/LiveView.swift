@@ -22,12 +22,23 @@ struct LiveView: View {
                         SetlistDrawer(state: state)
                             .frame(width: min(geo.size.width, max(576, geo.size.width * 0.4)))
                             .transition(reduceMotion ? .identity : .move(edge: .trailing))
+                    } else if state.panel == .browser {
+                        PatchBrowser(state: state, close: { state.openPanel(nil) }, edit: { name in
+                            state.designerStart = name
+                            state.openPanel(.designer)
+                        })
+                        .frame(width: min(geo.size.width, max(576, geo.size.width * 0.4)))
+                        .padding(Theme.gap)
+                        .transition(reduceMotion ? .identity : .move(edge: .trailing))
                     }
                 }
         }
         .background(Theme.bg)
         .sheet(isPresented: Binding(get: { state.panel == .settings }, set: { if !$0 { state.openPanel(nil) } })) {
             SettingsSheet(state: state)
+        }
+        .sheet(isPresented: Binding(get: { state.panel == .designer }, set: { if !$0 { state.openPanel(nil) } })) {
+            PatchDesigner(state: state, start: state.designerStart, close: { state.openPanel(nil) })
         }
     }
 

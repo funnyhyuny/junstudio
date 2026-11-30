@@ -45,6 +45,8 @@ struct JunStudioApp: App {
                 Divider()
                 Button("PANIC (모든 음 끄기)") { state.panic() }.keyboardShortcut(".", modifiers: .command)
                 Button("셋리스트") { state.openPanel(.setlist) }.keyboardShortcut("l", modifiers: .command).disabled(state.locked)
+                Button("패치 브라우저") { state.openPanel(.browser) }.keyboardShortcut("b", modifiers: .command).disabled(state.locked)
+                Button("패치 디자이너") { state.designerStart = nil; state.openPanel(.designer) }.keyboardShortcut("d", modifiers: .command).disabled(state.locked)
                 Button("패널 닫기") { state.openPanel(nil) }.keyboardShortcut(.escape, modifiers: [])
             }
             if DevHarness.enabled, let stress { DevCommands(harness: dev, stress: stress) }
