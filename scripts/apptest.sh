@@ -10,7 +10,7 @@ only=()
 xcodebuild -project JunKeys.xcodeproj -scheme JunKeys -destination 'platform=macOS,arch=arm64' \
   -derivedDataPath build -resultBundlePath build/apptest.xcresult test ${only[@]+"${only[@]}"} -quiet > build/apptest.log 2>&1
 code=$?
-grep -E "error:" build/apptest.log | head -20
+grep -E "error:" build/apptest.log | grep -v "failed with exit code 0" | head -20
 xcrun xcresulttool get test-results summary --path build/apptest.xcresult 2>/dev/null \
   | python3 -c 'import json,sys; d=json.load(sys.stdin); print("result:", d.get("result"), "passed:", d.get("passedTests"), "failed:", d.get("failedTests")); [print("FAIL:", f.get("testName"), f.get("failureText","")[:300]) for f in d.get("testFailures",[])]'
 exit $code
