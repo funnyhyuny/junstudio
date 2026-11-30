@@ -1,12 +1,13 @@
 import JunStudioCore
 import SwiftUI
 
-/// ③ Six fixed layer channels (spec 5.6.3 ③). Empty rows are dimmed and marked EMPTY.
+/// ③ Six fixed layer channels in one panel (spec 5.6.3 ③): LAYER n on top, three buttons on the left,
+/// LED meter and fader on the right, sound name at the bottom. Empty layers keep their place, dimmed.
 struct LayerStrips: View {
     @Bindable var state: AppState
 
     var body: some View {
-        HStack(spacing: Theme.gap) {
+        HStack(spacing: 0) {
             ForEach(0..<6, id: \.self) { i in
                 if state.layerInfos.indices.contains(i) {
                     LayerChannel(state: state, index: i, info: state.layerInfos[i])
@@ -15,20 +16,62 @@ struct LayerStrips: View {
                 }
             }
         }
+        .stagePanel()
+    }
+}
+
+/// Shared strip frame: coloured title, button column, meter + fader, coloured name at the bottom.
+struct StripFrame<Buttons: View, Meter: View, Slider: View>: View {
+    let title: String
+    let name: String
+    let color: Color
+    var badge: String?
+    @ViewBuilder var buttons: Buttons
+    @ViewBuilder var meter: Meter
+    @ViewBuilder var fader: Slider
+
+    var body: some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 4) {
+                Text(title.uppercased()).font(.system(size: 12, weight: .medium)).foregroundStyle(color)
+                Spacer(minLength: 0)
+                if let badge {
+                    Text(badge).font(.system(size: 9, weight: .bold)).foregroundStyle(Theme.bg)
+                        .padding(.horizontal, 4).padding(.vertical, 1).background(Capsule().fill(Theme.warn))
+                        .accessibilityLabel("비상 소리 사용 중")
+                }
+            }
+            HStack(alignment: .center, spacing: 6) {
+                VStack(spacing: 0) { buttons }
+                    .frame(maxHeight: .infinity)
+                meter
+                fader
+            }
+            .frame(maxHeight: .infinity)
+            Text(name.uppercased()).font(.system(size: 12, weight: .medium)).foregroundStyle(color)
+                .lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .padding(.horizontal, 8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 struct EmptyChannel: View {
     let index: Int
     var body: some View {
-        RegionPanel(title: "L\(index + 1)") {
-            Spacer()
-            Text("EMPTY").font(Theme.label).tracking(1).foregroundStyle(Theme.textDim).frame(maxWidth: .infinity)
-            Text("비어 있음").font(Theme.koLabel).foregroundStyle(Theme.textDim).frame(maxWidth: .infinity)
-            Spacer()
+        StripFrame(title: "Layer \(index + 1)", name: "—", color: Theme.textDim) {
+            ForEach(0..<3, id: \.self) { b in
+                if b > 0 { Spacer() }
+                ButtonFace(on: false, color: Theme.textDim).padding(.bottom, 16)
+            }
+        } meter: {
+            LedMeter(levelDb: -120).frame(maxHeight: .infinity)
+        } fader: {
+            Fader(db: -120, defaultDb: -120, color: Theme.textDim, height: 290, label: "비어 있음") { _ in }.disabled(true)
         }
-        .opacity(0.35)
-        .accessibilityElement(children: .combine)
+        .opacity(0.4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("레이어 \(index + 1) 비어 있음")
     }
 }
 
@@ -39,40 +82,23 @@ struct LayerChannel: View {
 
     var body: some View {
         let color = Theme.color(info.category)
-        RegionPanel {
-            HStack(spacing: 6) {
-                RoundedRectangle(cornerRadius: 3).fill(color).frame(width: 10, height: 22)
-                VStack(alignment: .leading, spacing: 0) {
-                    Text("L\(index + 1)").font(Theme.value).foregroundStyle(Theme.textMuted)
-                    Text(info.name).font(.system(size: 14, weight: .semibold)).foregroundStyle(color).lineLimit(1)
-                }
-                Spacer(minLength: 0)
-                if info.isBackup {
-                    Text("BACKUP").font(.system(size: 10, weight: .bold)).foregroundStyle(Theme.bg)
-                        .padding(.horizontal, 5).padding(.vertical, 2).background(Capsule().fill(Theme.warn))
-                        .accessibilityLabel("비상 소리 사용 중")
+        let db = state.layerVolumes.indices.contains(index) ? state.layerVolumes[index] : info.defaultDb
+        StripFrame(title: "Layer \(index + 1)", name: info.name, color: color, badge: info.isBackup ? "BACKUP" : nil) {
+            ForEach(0..<3, id: \.self) { b in
+                if b > 0 { Spacer() }
+                ToggleKey(title: info.buttonTitles[b], on: state.buttons.indices.contains(index) && state.buttons[index][b],
+                          color: color, enabled: info.buttonEnabled[b]) {
+                    state.toggleButton(layer: index, index: b)
                 }
             }
-            HStack(alignment: .top, spacing: 8) {
-                VStack(spacing: 8) {
-                    ForEach(0..<3, id: \.self) { b in
-                        ToggleKey(title: info.buttonTitles[b], on: state.buttons.indices.contains(index) && state.buttons[index][b],
-                                  color: color, enabled: info.buttonEnabled[b], width: 84) {
-                            state.toggleButton(layer: index, index: b)
-                        }
-                    }
-                }
-                Spacer(minLength: 0)
-                Fader(db: state.layerVolumes.indices.contains(index) ? state.layerVolumes[index] : info.defaultDb,
-                      defaultDb: info.defaultDb, color: color, height: 300, label: "L\(index + 1) \(info.name) 볼륨") {
-                    state.setLayerVolume(index, $0)
-                }
-                TimelineView(.periodic(from: .now, by: 1.0 / 30)) { _ in
-                    LedMeter(levelDb: state.engine.meters.level(info.slotID)).frame(height: 300)
-                }
+        } meter: {
+            TimelineView(.periodic(from: .now, by: 1.0 / 30)) { _ in
+                LedMeter(levelDb: state.engine.meters.level(info.slotID), color: color).frame(maxHeight: .infinity)
             }
-            Text(String(format: "%.1f dB", state.layerVolumes.indices.contains(index) ? state.layerVolumes[index] : info.defaultDb))
-                .font(Theme.value).foregroundStyle(Theme.textMuted).frame(maxWidth: .infinity, alignment: .trailing)
+        } fader: {
+            Fader(db: db, defaultDb: info.defaultDb, color: color, height: 290, label: "레이어 \(index + 1) \(info.name) 볼륨") {
+                state.setLayerVolume(index, $0)
+            }
         }
     }
 }

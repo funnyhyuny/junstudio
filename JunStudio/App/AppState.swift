@@ -239,7 +239,7 @@ import Observation
         layerVolumes = engine.active.map(\.volumeDb)
         buttons = engine.active.map(\.buttons)
         layerInfos = engine.active.enumerated().map { i, s in
-            LayerInfo(slotID: s.id, name: s.patchName.replacingOccurrences(of: "dev-", with: "Dev "), category: s.category,
+            LayerInfo(slotID: s.id, name: (s.spec.name ?? s.patchName).replacingOccurrences(of: "dev-", with: "Dev "), category: s.category,
                       buttonTitles: s.spec.buttons, buttonEnabled: (0..<3).map { engine.buttonEnabled(layer: i, index: $0) },
                       defaultDb: s.spec.volumeDb, keyRange: s.spec.keyRange, isBackup: s.isBackup)
         }
@@ -249,8 +249,11 @@ import Observation
         pickupDots = mapper.pickupDots
     }
 
-    func navigate(_ cmd: NavCommand) async {
-        let next = setList.move(cursor, cmd)
+    func navigate(_ cmd: NavCommand) async { await go(to: setList.move(cursor, cmd)) }
+
+    /// Moves to a song/part (NEXT/PREV or a click in the preset list).
+    func go(to target: SetCursor) async {
+        let next = setList.clamp(target)
         guard next != cursor else { return }
         let songChanged = next.song != cursor.song
         cursor = next

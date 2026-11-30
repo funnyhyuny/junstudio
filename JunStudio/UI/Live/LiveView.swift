@@ -5,7 +5,6 @@ import SwiftUI
 struct LiveView: View {
     @Bindable var state: AppState
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var bandFlash = false
 
     static let base = CGSize(width: 1440, height: 900)
 
@@ -30,31 +29,26 @@ struct LiveView: View {
         .sheet(isPresented: Binding(get: { state.panel == .settings }, set: { if !$0 { state.openPanel(nil) } })) {
             SettingsSheet(state: state)
         }
-        .onChange(of: state.cursor) {
-            guard !reduceMotion else { return }
-            withAnimation(.easeOut(duration: 0.15)) { bandFlash = true }
-            withAnimation(.easeInOut(duration: 0.4).delay(0.15)) { bandFlash = false }
-        }
     }
 
     private var content: some View {
         ZStack {
+            // Same four rows as the reference template: knobs, strips, concert + drone tools, keyboard.
             VStack(spacing: Theme.gap) {
-                SongBand(state: state, flash: bandFlash).frame(height: 64)
-                MacroRow(state: state).frame(height: 120)
+                MacroRow(state: state).frame(height: 126)
                 HStack(spacing: Theme.gap) {
                     LayerStrips(state: state)
-                    DroneMasterStrip(state: state).frame(width: 260)
+                    DroneMasterStrip(state: state).frame(width: 340)
                 }
-                .frame(height: 420)
+                .frame(height: 370)
                 HStack(spacing: Theme.gap) {
-                    PartList(state: state).frame(width: 340)
+                    ConcertPanel(state: state).frame(width: 690)
                     DroneTools(state: state)
                 }
-                .frame(height: 200)
-                KeyboardStrip(state: state).frame(height: 56)
+                .frame(height: 220)
+                KeyboardStrip(state: state).frame(height: 132)
             }
-            .padding(.horizontal, Theme.gap)
+            .padding(Theme.gap)
             .frame(width: Self.base.width, height: Self.base.height, alignment: .top)
 
             if let hud = state.hud {
@@ -71,25 +65,13 @@ struct LiveView: View {
     }
 }
 
-/// A dark region panel with the standard border.
-struct RegionPanel<Content: View>: View {
-    var title: String?
-    var koTitle: String?
-    @ViewBuilder var content: Content
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if let title {
-                HStack(spacing: 6) {
-                    Text(title).font(Theme.label).tracking(0.5).foregroundStyle(Theme.textMuted)
-                    if let koTitle { Text(koTitle).font(Theme.koLabel).foregroundStyle(Theme.textDim) }
-                }
-            }
-            content
-        }
-        .padding(10)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Theme.panel))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Theme.border))
+extension View {
+    /// Dark region panel with a black hairline border, like a hardware front panel.
+    func stagePanel(padding: CGFloat = 10) -> some View {
+        self.padding(padding)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(RoundedRectangle(cornerRadius: Theme.radius).fill(Theme.panel))
+            .overlay(RoundedRectangle(cornerRadius: Theme.radius).stroke(.black, lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: Theme.radius).inset(by: 1).stroke(.white.opacity(0.04), lineWidth: 1))
     }
 }

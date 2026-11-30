@@ -40,17 +40,19 @@ public struct LayerSpec: Codable, Equatable, Sendable {
     public var buttons: [String]
     public var buttonParams: [Int: ButtonParam]
     public var category: SoundCategory?
+    /// Sound name shown on this layer's strip (layered patches); nil shows the patch name.
+    public var name: String?
 
     public init(component: AUComponentID, state: Data? = nil, keyRange: ClosedRange<UInt8> = 0...127,
                 transpose: Int = 0, volumeDb: Double = 0, reverbSend: Double = 0, delaySend: Double = 0,
-                buttons: [String], buttonParams: [Int: ButtonParam] = [:], category: SoundCategory? = nil) {
+                buttons: [String], buttonParams: [Int: ButtonParam] = [:], category: SoundCategory? = nil, name: String? = nil) {
         self.component = component; self.state = state; self.keyRange = keyRange; self.transpose = transpose
         self.volumeDb = volumeDb; self.reverbSend = reverbSend; self.delaySend = delaySend
-        self.buttons = buttons; self.buttonParams = buttonParams; self.category = category
+        self.buttons = buttons; self.buttonParams = buttonParams; self.category = category; self.name = name
     }
 
     enum CodingKeys: String, CodingKey {
-        case component, state, keyRange, transpose, volumeDb, reverbSend, delaySend, buttons, buttonParams, category
+        case component, state, keyRange, transpose, volumeDb, reverbSend, delaySend, buttons, buttonParams, category, name
     }
 
     public init(from decoder: Decoder) throws {
@@ -69,6 +71,7 @@ public struct LayerSpec: Codable, Equatable, Sendable {
         buttons = try c.decode([String].self, forKey: .buttons)
         buttonParams = try c.decodeIfPresent([Int: ButtonParam].self, forKey: .buttonParams) ?? [:]
         category = try c.decodeIfPresent(SoundCategory.self, forKey: .category)
+        name = try c.decodeIfPresent(String.self, forKey: .name)
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -83,6 +86,7 @@ public struct LayerSpec: Codable, Equatable, Sendable {
         try c.encode(buttons, forKey: .buttons)
         if !buttonParams.isEmpty { try c.encode(buttonParams, forKey: .buttonParams) }
         try c.encodeIfPresent(category, forKey: .category)
+        try c.encodeIfPresent(name, forKey: .name)
     }
 }
 

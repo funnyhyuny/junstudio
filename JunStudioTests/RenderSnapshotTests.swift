@@ -40,6 +40,7 @@ import JunStudioCore
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("jk-live-\(UUID().uuidString)")
         let state = AppState(dataRoot: root, engineMode: .offline(sampleRate: 48000, maxFrames: 4096))
         await state.start()
+        await state.go(to: SetCursor(song: 1, part: 1)) // Full Band Keys: 5 layers
         state.setTranspose(2)
         state.playDrone(.a)
         #expect(Self.write(LiveView(state: state).frame(width: 1470, height: 956), "jk-live", scale: 1))

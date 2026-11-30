@@ -2,7 +2,7 @@ import AppKit
 import JunStudioCore
 import SwiftUI
 
-/// Macro knob (spec 5.6.3 ②): 64 pt, 270° LED ring, drag/⌥ fine/scroll/double-click reset,
+/// Knob (spec 5.6.3 ②): 270° ring of LED dots, drag/⌥ fine/scroll/double-click reset,
 /// pickup ghost dot with dashed ring, MIDI Learn context menu.
 struct Knob: View {
     let label: String
@@ -13,6 +13,10 @@ struct Knob: View {
     var pickupDot: Double?
     var learning = false
     var ccLabel: String?
+    var size: CGFloat = 64
+    var showValue = true
+    /// Replaces the percentage under the label.
+    var valueText: String?
     var onChange: (Double) -> Void
     var onLearn: (() -> Void)?
 
@@ -23,24 +27,25 @@ struct Knob: View {
     /// Latest value for the scroll monitor; the monitor closure outlives one body evaluation.
     @State private var live = LiveValue()
 
-    static let size: CGFloat = 64
     private static let startAngle = 135.0, sweep = 270.0
 
     var body: some View {
         VStack(spacing: 6) {
             Canvas { ctx, size in draw(ctx, size) }
-                .frame(width: Self.size, height: Self.size)
+                .frame(width: size, height: size)
                 .contentShape(Circle())
                 .gesture(drag)
                 .onTapGesture(count: 2) { onChange(defaultValue) }
                 .onHover { hovering in hovering ? installScroll() : removeScroll() }
                 .contextMenu { if let onLearn { Button("MIDI Learn", action: onLearn) } }
             DualLabel(en: label, ko: koLabel, cc: ccLabel)
-            Text("\(Int((value * 100).rounded()))%").font(Theme.value).foregroundStyle(Theme.text)
+            if showValue {
+                Text(valueText ?? "\(Int((value * 100).rounded()))%").font(Theme.value).foregroundStyle(Theme.textMuted)
+            }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(label) \(koLabel)")
-        .accessibilityValue("\(Int((value * 100).rounded())) 퍼센트")
+        .accessibilityValue(valueText ?? "\(Int((value * 100).rounded())) 퍼센트")
         .accessibilityAdjustableAction { dir in
             onChange(min(max(value + (dir == .increment ? 0.05 : -0.05), 0), 1))
         }
@@ -94,28 +99,44 @@ struct Knob: View {
 
     private func draw(_ ctx: GraphicsContext, _ size: CGSize) {
         let c = CGPoint(x: size.width / 2, y: size.height / 2)
-        let r = size.width / 2 - 4
+        let r = size.width / 2 - 3
+        let dot = max(2.5, size.width / 22)
         let pending = pickupDot != nil
-        let ringStyle = StrokeStyle(lineWidth: 4, lineCap: .round, dash: pending ? [3, 4] : [])
-        var track = Path()
-        track.addArc(center: c, radius: r, startAngle: angle(0), endAngle: angle(1), clockwise: false)
-        ctx.stroke(track, with: .color(Theme.border), style: ringStyle)
-        var lit = Path()
-        lit.addArc(center: c, radius: r, startAngle: angle(0), endAngle: angle(value), clockwise: false)
         let ringColor = flash ? Theme.text : (learning && blink ? Theme.text : color)
-        ctx.stroke(lit, with: .color(ringColor), style: ringStyle)
-        let body = Path(ellipseIn: CGRect(x: c.x - r + 8, y: c.y - r + 8, width: 2 * (r - 8), height: 2 * (r - 8)))
-        ctx.fill(body, with: .color(Theme.panelRaised))
-        ctx.stroke(body, with: .color(Theme.border), lineWidth: 1)
+        // LED dots along the 270° arc; lit up to the value.
+        let count = 21
+        for i in 0..<count {
+            let t = Double(i) / Double(count - 1)
+            let a = angle(t).radians
+            let p = CGPoint(x: c.x + cos(a) * r, y: c.y + sin(a) * r)
+            let rect = CGRect(x: p.x - dot / 2, y: p.y - dot / 2, width: dot, height: dot)
+            let on = t <= value + 0.001
+            if on {
+                var glow = ctx
+                glow.addFilter(.shadow(color: ringColor.opacity(0.8), radius: dot))
+                glow.fill(Path(ellipseIn: rect), with: .color(ringColor.opacity(pending ? 0.4 : 1)))
+            } else {
+                ctx.fill(Path(ellipseIn: rect), with: .color(Theme.unlit))
+            }
+        }
+        // Knob body: dark cap with a soft top highlight.
+        let br = r - dot - 4
+        let bodyRect = CGRect(x: c.x - br, y: c.y - br, width: 2 * br, height: 2 * br)
+        var shadowed = ctx
+        shadowed.addFilter(.shadow(color: .black.opacity(0.7), radius: 3, y: 2))
+        shadowed.fill(Path(ellipseIn: bodyRect), with: .linearGradient(
+            Gradient(colors: [Color(hex: 0x3A3A3D), Color(hex: 0x111112)]),
+            startPoint: CGPoint(x: c.x, y: bodyRect.minY), endPoint: CGPoint(x: c.x, y: bodyRect.maxY)))
+        ctx.stroke(Path(ellipseIn: bodyRect), with: .color(.black), lineWidth: 1)
         var pointer = Path()
         let a = angle(value).radians
-        pointer.move(to: CGPoint(x: c.x + cos(a) * (r - 22), y: c.y + sin(a) * (r - 22)))
-        pointer.addLine(to: CGPoint(x: c.x + cos(a) * (r - 10), y: c.y + sin(a) * (r - 10)))
-        ctx.stroke(pointer, with: .color(Theme.text), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
-        if let dot = pickupDot {
-            let da = angle(min(max(dot, 0), 1)).radians
+        pointer.move(to: CGPoint(x: c.x + cos(a) * br * 0.35, y: c.y + sin(a) * br * 0.35))
+        pointer.addLine(to: CGPoint(x: c.x + cos(a) * br * 0.9, y: c.y + sin(a) * br * 0.9))
+        ctx.stroke(pointer, with: .color(ringColor), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+        if let pd = pickupDot {
+            let da = angle(min(max(pd, 0), 1)).radians
             let p = CGPoint(x: c.x + cos(da) * r, y: c.y + sin(da) * r)
-            ctx.fill(Path(ellipseIn: CGRect(x: p.x - 3.5, y: p.y - 3.5, width: 7, height: 7)), with: .color(color.opacity(0.45)))
+            ctx.stroke(Path(ellipseIn: CGRect(x: p.x - dot, y: p.y - dot, width: 2 * dot, height: 2 * dot)), with: .color(Theme.text), lineWidth: 1)
         }
     }
 }
