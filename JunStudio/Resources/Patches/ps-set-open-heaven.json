@@ -1,0 +1,106 @@
+{
+  "name": "Open Heaven",
+  "category": "pad",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+ZmZmZmZmYjP9MzMzMzMzMjP+GZmZmZmZojP7mZmZmZmZojP+szMzMzMzMjAAAAAAAAAABdQ2F0aGVkcmFsIFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJo=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 1.0,
+      "delaySend": 0.16,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.1,
+          "on": 0.7
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLCgwNDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+MzMzMzMzMjP9mZmZmZmZojP8MzMzMzMzMjP+ZmZmZmZmYjP6mZmZmZmZpbU2hpbW1lciBQYWQIDRQbKC82PURMVl9ocXqDAAAAAAAAAQEAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAI8=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.9,
+      "reverbSend": 0.8,
+      "delaySend": 0.2,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.15,
+          "on": 0.7
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP8mZmZmZmZojP+gAAAAAAAAjAAAAAAAAAAAjP+AAAAAAAABZQmVsbCBLZXlzCA0UGygvNj1ETFZfaHF6gwAAAAAAAAEBAAAAAAAAABAAAAAAAAAAAAAAAAAAAACN",
+      "keyRange": [
+        72,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -8.0,
+      "reverbSend": 0.6,
+      "delaySend": 0.24,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.15,
+      "max": 0.95
+    },
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.2,
+      "max": 1.0
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.7,
+    "8": 0.5
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Shimmer Pad",
+  "category": "pad",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLCgwNDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+MzMzMzMzMjP9mZmZmZmZojP8MzMzMzMzMjP+ZmZmZmZmYjP6mZmZmZmZpbU2hpbW1lciBQYWQIDRQbKC82PURMVl9ocXqDAAAAAAAAAQEAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAI8=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.8,
+      "delaySend": 0.2,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.15,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.2,
+      "max": 1.0
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.7,
+    "8": 0.5
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Soft Lead",
+  "category": "synth-lead",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP664UeuFHrgjP9mZmZmZmZojP+GZmZmZmZojAAAAAAAAAAAjP9ZmZmZmZmYjP7mZmZmZmZpZU29mdCBMZWFkCA0UGygvNj1ETFZfaHF6g4wAAAAAAAABAQAAAAAAAAARAAAAAAAAAAAAAAAAAAAAlg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.5,
+      "delaySend": 0.32,
+      "buttons": [
+        "OCTAVE",
+        "GLIDE",
+        "DELAY"
+      ],
+      "category": "synth-lead"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.15,
+      "max": 0.95
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.0,
+    "8": 0.5
+  }
+}

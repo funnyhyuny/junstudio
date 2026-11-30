@@ -1,0 +1,70 @@
+{
+  "name": "Bell Choir",
+  "category": "ep",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP8mZmZmZmZojP+gAAAAAAAAjAAAAAAAAAAAjP+AAAAAAAABZQmVsbCBLZXlzCA0UGygvNj1ETFZfaHF6gwAAAAAAAAEBAAAAAAAAABAAAAAAAAAAAAAAAAAAAACN",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.6,
+      "delaySend": 0.24,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0LDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+AAAAAAAAAjP+MzMzMzMzMjP9R64UeuFHsjP9MzMzMzMzMjP9zMzMzMzM1ZQ2hvaXIgUGFkCA0UGygvNj1ETFZfaHF6gwAAAAAAAAEBAAAAAAAAABAAAAAAAAAAAAAAAAAAAACN",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -4.4,
+      "reverbSend": 0.7,
+      "delaySend": 0.08,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.3,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.64
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.15,
+    "8": 0.5
+  }
+}

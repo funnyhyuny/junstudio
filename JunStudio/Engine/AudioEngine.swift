@@ -123,7 +123,10 @@ final class TempoClock: Sendable {
     private var renderToken: Int?
     private var built = false
 
-    init(mode: EngineMode) { self.mode = mode }
+    init(mode: EngineMode) {
+        self.mode = mode
+        PadSynth.register()
+    }
 
     // MARK: Start
 

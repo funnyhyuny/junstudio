@@ -1,0 +1,70 @@
+{
+  "name": "Felt & Air",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP564UeuFHrgjP7mZmZmZmZojP+AAAAAAAAAjAAAAAAAAAAAjP9MzMzMzMzNaRmVsdCBQaWFubwgNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAjg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.4,
+      "reverbSend": 0.5,
+      "delaySend": 0.08,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ],
+      "category": "piano"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+TMzMzMzM0jP9MzMzMzMzMjP+MzMzMzMzMjP8mZmZmZmZojP+gAAAAAAAAjAAAAAAAAAABYU29mdCBBaXIIDRQbKC82PURMVl9ocXqDjAAAAAAAAAEBAAAAAAAAABEAAAAAAAAAAAAAAAAAAACV",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -4.4,
+      "reverbSend": 0.75,
+      "delaySend": 0.16,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.2,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.2,
+      "max": 1.0
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.3,
+    "8": 0.5
+  }
+}

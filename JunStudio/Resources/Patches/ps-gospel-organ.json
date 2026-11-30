@@ -1,0 +1,39 @@
+{
+  "name": "Gospel Organ",
+  "category": "organ",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP+AAAAAAAAAjP+mZmZmZmZojP6mZmZmZmZojP7mZmZmZmZojAAAAAAAAAABcR29zcGVsIE9yZ2FuCA0UGygvNj1ETFZfaHF6g4wAAAAAAAABAQAAAAAAAAARAAAAAAAAAAAAAAAAAAAAmQ==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -3.1,
+      "reverbSend": 0.25,
+      "delaySend": 0.0,
+      "buttons": [
+        "LESLIE FAST",
+        "DRIVE",
+        "PERC"
+      ],
+      "category": "organ",
+      "buttonParams": {
+        "0": {
+          "parameter": 4,
+          "off": 0.5,
+          "on": 1.0
+        }
+      }
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}

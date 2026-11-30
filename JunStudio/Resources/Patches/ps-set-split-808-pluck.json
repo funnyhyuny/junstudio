@@ -1,0 +1,106 @@
+{
+  "name": "Split - 808 | Pluck",
+  "category": "synth-bass",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDDlZwYXJhbXNWcHJlc2V01gQFBgcICQoLDAsNC1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjAAAAAAAAAAAjP9ZmZmZmZmYjP9mZmZmZmZpXODA4IFN1YggNFBsoLzY9RExWX2hxegAAAAAAAAEBAAAAAAAAAA8AAAAAAAAAAAAAAAAAAACC",
+      "keyRange": [
+        0,
+        59
+      ],
+      "transpose": 0,
+      "volumeDb": -1.4,
+      "reverbSend": 0.0,
+      "delaySend": 0.0,
+      "buttons": [
+        "OCTAVE",
+        "DRIVE",
+        "MONO"
+      ],
+      "category": "synth-bass"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0LDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP9MzMzMzMzMjP+GZmZmZmZojAAAAAAAAAAAjP9AAAAAAAABVUGx1Y2sIDRQbKC82PURMVl9ocXqDAAAAAAAAAQEAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAIk=",
+      "keyRange": [
+        60,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.45,
+      "delaySend": 0.36,
+      "buttons": [
+        "OCTAVE",
+        "GLIDE",
+        "DELAY"
+      ],
+      "category": "synth-lead"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+TMzMzMzM0jP9MzMzMzMzMjP+MzMzMzMzMjP8mZmZmZmZojP+gAAAAAAAAjAAAAAAAAAABYU29mdCBBaXIIDRQbKC82PURMVl9ocXqDjAAAAAAAAAEBAAAAAAAAABEAAAAAAAAAAAAAAAAAAACV",
+      "keyRange": [
+        60,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.9,
+      "reverbSend": 0.75,
+      "delaySend": 0.16,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.2,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.7
+    },
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.15,
+      "max": 0.95
+    },
+    {
+      "knob": 8,
+      "layer": 2,
+      "parameter": 0,
+      "min": 0.2,
+      "max": 1.0
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.3,
+    "8": 0.5
+  }
+}
