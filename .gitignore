@@ -5,3 +5,6 @@ dist/
 DerivedData/
 .DS_Store
 .swiftpm/
+
+# Reference screenshots of other products stay local only
+docs/Screenshot*
