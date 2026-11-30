@@ -65,10 +65,8 @@ import Observation
             guard (resp as? HTTPURLResponse)?.statusCode == 200 else { throw UpdateError("새 버전을 받지 못했어요") }
             let zip = work.appendingPathComponent(ReleaseInfo.assetName)
             try FileManager.default.moveItem(at: tmp, to: zip)
-            if let want = info.sha256 {
-                let got = SHA256.hash(data: try Data(contentsOf: zip, options: .mappedIfSafe)).map { String(format: "%02x", $0) }.joined()
-                guard got == want else { throw UpdateError("받은 파일이 손상됐어요. 다시 시도해 주세요") }
-            }
+            let got = SHA256.hash(data: try Data(contentsOf: zip, options: .mappedIfSafe)).map { String(format: "%02x", $0) }.joined()
+            guard got == info.sha256 else { throw UpdateError("받은 파일이 손상됐어요. 다시 시도해 주세요") }
 
             status = .installing
             try run("/usr/bin/ditto", ["-x", "-k", zip.path, work.path])
