@@ -16,6 +16,15 @@ struct LiveView: View {
                 .frame(width: Self.base.width, height: Self.base.height)
                 .scaleEffect(scale)
                 .frame(width: geo.size.width, height: geo.size.height)
+                // Keep AppKit-backed List/TextField controls in window coordinates.
+                // Scaling the drawer with the live rig can offset their mouse hit regions.
+                .overlay(alignment: .trailing) {
+                    if state.panel == .setlist {
+                        SetlistDrawer(state: state)
+                            .frame(width: min(geo.size.width, max(576, geo.size.width * 0.4)))
+                            .transition(reduceMotion ? .identity : .move(edge: .trailing))
+                    }
+                }
         }
         .background(Theme.bg)
         .sheet(isPresented: Binding(get: { state.panel == .settings }, set: { if !$0 { state.openPanel(nil) } })) {
@@ -47,14 +56,6 @@ struct LiveView: View {
             }
             .padding(.horizontal, Theme.gap)
             .frame(width: Self.base.width, height: Self.base.height, alignment: .top)
-
-            if state.panel == .setlist {
-                HStack(spacing: 0) {
-                    Spacer()
-                    SetlistDrawer(state: state).frame(width: Self.base.width * 0.4)
-                }
-                .transition(reduceMotion ? .identity : .move(edge: .trailing))
-            }
 
             if let hud = state.hud {
                 Text(hud)

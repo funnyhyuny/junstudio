@@ -42,6 +42,7 @@ import Observation
     @ObservationIgnored let store: DataStore
     @ObservationIgnored let engine: AudioEngine
     @ObservationIgnored let mapper = ControlMapper()
+    @ObservationIgnored let updater = Updater()
     @ObservationIgnored private let bundle: Bundle
     @ObservationIgnored private(set) var processor: MIDIProcessor!
     @ObservationIgnored private var midiInput: MIDIInput?
@@ -148,6 +149,7 @@ import Observation
     }
 
     private func startRealtimeServices() {
+        updater.startChecking()
         midiInput = try? MIDIInput { [processor] e in processor?.handle(e) }
         if midiInput == nil { report("MIDI 입력을 열지 못했어요") }
         refreshOutput(initial: true)

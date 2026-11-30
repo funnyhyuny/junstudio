@@ -9,7 +9,7 @@ final class PowerAssertion {
         guard !active else { return }
         active = IOPMAssertionCreateWithName(kIOPMAssertPreventUserIdleDisplaySleep as CFString,
                                              IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                                             "JunKeys 예배 잠금" as CFString, &id) == kIOReturnSuccess
+                                             "JunStudio 예배 잠금" as CFString, &id) == kIOReturnSuccess
     }
 
     func end() {

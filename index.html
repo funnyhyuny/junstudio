@@ -5,95 +5,130 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pad Studio</title>
 <style>
-:root{--bg:#111316;--panel:#1a1d22;--panel2:#23272e;--line:#2f343c;--text:#e8eaed;--dim:#9aa0a8;--accent:#f5a524}
+:root{--bg:#111316;--panel:#1a1d22;--panel2:#23272e;--line:#2f343c;--text:#e8eaed;--dim:#9aa0a8;--accent:#8fcf4a;--lcd:#7fb23c}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
-header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
-header h1{font-size:15px;margin:0;letter-spacing:.06em}
-#status{margin-left:auto;color:var(--dim);font-size:12px;text-align:right}
-main{display:grid;grid-template-columns:200px 1fr;min-height:0}
-aside{border-right:1px solid var(--line);overflow:auto;padding:8px}
-.cat{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.12em;margin:14px 10px 4px}
-.patch{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:8px 10px;border-radius:6px;cursor:pointer;font:inherit}
-.patch:hover{background:var(--panel2)}
-.patch[aria-pressed=true]{background:var(--accent);color:#111;font-weight:600}
-.stage{overflow:auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+button{font-family:inherit}
+
+/* ── 상단 랙 바 ── */
+.rack{display:flex;align-items:center;gap:18px;padding:12px 18px;background:linear-gradient(#2d3035,#16181b);border-bottom:1px solid #000;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{flex:none}
+.logo b{display:block;font-size:22px;font-weight:800;letter-spacing:.03em;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:.14em;color:#cfd3d8;text-align:center;margin-top:4px}
+.ctl{display:flex;flex-direction:column;align-items:center;gap:5px}
+.hw{width:72px;height:42px;border-radius:6px;border:1px solid #000;background:linear-gradient(#3b3f46,#1f2226);box-shadow:inset 0 1px 0 #ffffff1c,0 2px 4px #0009;color:#8d939b;font-size:11px;font-weight:700;cursor:pointer}
+.hw:active,.hw.flash{background:linear-gradient(#1f2226,#2f333a)}
+.hw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lbl{font-size:11px;color:#e4e6e9;letter-spacing:.06em;text-transform:uppercase}
+.val{font-size:12px;font-variant-numeric:tabular-nums;margin-top:-4px}
+.lcd{flex:1;min-width:280px;height:156px;overflow-y:auto;background:#060606;border:1px solid #000;border-radius:4px;padding:4px;box-shadow:inset 0 2px 8px #000}
+.row{display:block;width:100%;background:none;border:0;color:#f1f1f1;text-align:center;padding:2px 8px;font-size:15px;line-height:1.45;cursor:pointer;border-radius:2px}
+.row:hover{background:#1a1d17}
+.row[aria-selected=true]{background:linear-gradient(#8dbf4b,#6c9832);outline:1px solid #b9e27c;color:#fff}
+.navs{display:flex;gap:10px}
+
+/* ── 본문 ── */
+main{overflow:auto;padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--dim);padding:4px 12px;border-radius:999px;cursor:pointer;font-size:12px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#10140c;font-weight:700}
 .title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .title-row h2{margin:0;font-size:24px}
 #pdesc{color:var(--dim)}
-#dirty{font-size:11px;color:#111;background:var(--accent);border-radius:4px;padding:1px 6px;visibility:hidden}
+#dirty{font-size:11px;color:#10140c;background:var(--accent);border-radius:4px;padding:1px 6px;visibility:hidden}
 .actions{margin-left:auto;display:flex;gap:8px}
-.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:14px}
 .btn:hover{border-color:var(--accent)}
+.layers{display:flex;gap:6px;flex-wrap:wrap}
+.layers .btn{font-size:13px}
+.layers .btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#10140c;font-weight:700}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
-.panel h3{margin:0 0 12px;font-size:12px;color:var(--dim);font-weight:600;letter-spacing:.08em}
+.panel h3{margin:0 0 12px;font-size:12px;color:var(--dim);font-weight:600;letter-spacing:.06em}
 .knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:18px 12px}
-.knob-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;user-select:none;-webkit-user-select:none}
-.ring{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 225deg,var(--accent) calc(var(--pct,0)*270deg),var(--line) 0 270deg,transparent 0)}
-.knob{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#40454f,#1b1e23);box-shadow:0 2px 6px #000a,inset 0 1px 0 #ffffff18;position:relative;cursor:ns-resize;touch-action:none}
+.knob-wrap{--rs:72px;display:flex;flex-direction:column;align-items:center;gap:6px;user-select:none;-webkit-user-select:none}
+.knob-wrap.small{--rs:54px;gap:3px}
+.small .kname{order:-1;color:#e4e6e9;font-size:11px;letter-spacing:.06em}
+.ring{width:var(--rs);height:var(--rs);border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 225deg,var(--accent) calc(var(--pct,0)*270deg),var(--line) 0 270deg,transparent 0)}
+.knob{width:calc(var(--rs) - 12px);height:calc(var(--rs) - 12px);border-radius:50%;background:radial-gradient(circle at 50% 35%,#40454f,#14161a);box-shadow:0 2px 6px #000a,inset 0 1px 0 #ffffff18;position:relative;cursor:ns-resize;touch-action:none}
 .knob:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 .ind{position:absolute;inset:0}
-.ind::before{content:"";position:absolute;left:50%;top:5px;width:3px;height:16px;margin-left:-1.5px;background:var(--accent);border-radius:2px}
+.ind::before{content:"";position:absolute;left:50%;top:4px;width:3px;height:30%;margin-left:-1.5px;background:#e9ecef;border-radius:2px}
 .kval{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.small .kval{color:#e4e6e9}
 .kname{font-size:12px;color:var(--dim)}
 .drone{display:grid;grid-template-columns:repeat(12,1fr);gap:6px}
-.drone button{padding:12px 0;font-weight:600}
-.drone button[aria-pressed=true]{background:var(--accent);color:#111;border-color:var(--accent)}
+.drone .btn{padding:12px 0;font-weight:600}
+.drone .btn[aria-pressed=true]{background:var(--accent);color:#10140c;border-color:var(--accent)}
+
+/* ── 건반 ── */
 footer{border-top:1px solid var(--line);background:var(--panel);padding:10px 16px 14px}
-.kb-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--dim);font-size:12px}
+.kb-bar{display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--dim);font-size:12px;flex-wrap:wrap}
 .kb-bar .btn{padding:3px 10px}
+#status{margin-left:auto}
 .kb-scroll{overflow-x:auto}
-#kb{position:relative;display:flex;height:130px;min-width:600px;touch-action:none;user-select:none;-webkit-user-select:none}
+#kb{position:relative;display:flex;height:120px;min-width:600px;touch-action:none;user-select:none;-webkit-user-select:none}
 .key{cursor:pointer}
 .white{flex:1;background:linear-gradient(#f4f4f4,#dcdcdc);border:1px solid #888;border-radius:0 0 5px 5px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:10px;color:#666}
 .black{position:absolute;top:0;height:62%;background:linear-gradient(#333,#111);border-radius:0 0 4px 4px;z-index:1}
-.white.on{background:linear-gradient(#ffd27a,var(--accent))}
-.black.on{background:linear-gradient(#ffb43c,#b8761a)}
-@media (max-width:700px){
-  main{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  aside{display:flex;gap:4px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
-  .cat{display:none}
-  .patch{white-space:nowrap;width:auto}
-  .stage{padding:16px}
+.white.on{background:linear-gradient(#d6f2b0,var(--accent))}
+.black.on{background:linear-gradient(#a6dc66,#4f7a1f)}
+
+@media (max-width:760px){
+  .rack{gap:12px;padding:10px 12px}
+  .lcd{order:10;flex-basis:100%;height:132px}
+  .hw{width:60px}
+  main{padding:14px 16px}
   .drone{grid-template-columns:repeat(6,1fr)}
   .actions{margin-left:0}
 }
 </style>
 </head>
 <body>
-<header>
-  <h1>PAD STUDIO</h1>
-  <div id="status">화면을 한 번 누르면 소리가 켜져요</div>
+<header class="rack">
+  <div class="logo">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M7 21c4 0 4-8 8.5-8S20 27 24.5 27 29 17 33 17" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div><b>PAD STUDIO</b><small>WORSHIP SET V1.0</small></div>
+  </div>
+  <div class="ctl"><button class="hw" id="panic" aria-label="모든 소리 끄기 (Esc)"></button><span class="lbl">Panic</span></div>
+  <div class="ctl"><button class="hw" id="tap" aria-label="탭 템포: 박자에 맞춰 여러 번 누르기, 휠·방향키로 1씩 조절">TAP</button><span class="lbl">Tempo</span><span class="val" id="bpm">72.0</span></div>
+  <div class="ctl" id="transposeBox"></div>
+  <div class="lcd" id="lcd" role="listbox" aria-label="패치 목록"></div>
+  <div class="navs">
+    <div class="ctl"><button class="hw" id="prev" aria-label="이전 패치 (↑)"></button><span class="lbl">▲ Prev</span></div>
+    <div class="ctl"><button class="hw" id="next" aria-label="다음 패치 (↓)"></button><span class="lbl">▼ Next</span></div>
+  </div>
 </header>
+
 <main>
-  <aside id="patches" aria-label="패치 목록"></aside>
-  <section class="stage">
-    <div class="title-row">
-      <h2 id="pname"></h2><span id="dirty">수정됨</span>
-      <span id="pdesc"></span>
-      <div class="actions">
-        <button class="btn" id="save">저장</button>
-        <button class="btn" id="reset">원래대로</button>
-        <button class="btn" id="panic">모든 소리 끄기</button>
-      </div>
+  <div class="chips" id="chips" aria-label="분류"></div>
+  <div class="title-row">
+    <h2 id="pname"></h2><span id="dirty">수정됨</span>
+    <span id="pdesc"></span>
+    <div class="actions">
+      <button class="btn" id="save">저장</button>
+      <button class="btn" id="reset">원래대로</button>
     </div>
-    <div class="panel">
-      <h3>사운드 조절 · 위아래로 드래그 / 휠 / 방향키 · 더블클릭은 저장값으로</h3>
-      <div class="knobs" id="knobs"></div>
-    </div>
-    <div class="panel">
-      <h3>패드 드론 · 키를 누르면 그 키로 패드가 계속 깔려요 (다시 누르면 꺼짐)</h3>
-      <div class="drone" id="drone"></div>
-    </div>
-  </section>
+  </div>
+  <div class="layers" id="layers" aria-label="레이어"></div>
+  <div class="panel">
+    <h3 id="knobTitle">사운드 조절</h3>
+    <div class="knobs" id="knobs"></div>
+  </div>
+  <div class="panel">
+    <h3>패드 드론 · 키를 누르면 그 키로 패드가 계속 깔려요 (다시 누르면 꺼짐)</h3>
+    <div class="drone" id="drone"></div>
+  </div>
 </main>
+
 <footer>
   <div class="kb-bar">
     <button class="btn" id="octDown" aria-label="옥타브 내리기">−</button>
     <span id="octLabel"></span>
     <button class="btn" id="octUp" aria-label="옥타브 올리기">+</button>
-    <span>· 키보드 A W S E D F T G Y H U J K O L P ; · Z/X 옥타브 · 스페이스 = 서스테인</span>
+    <span>· 연주 A W S E D F T G Y H U J K O L P ; · Z/X 옥타브 · 스페이스 서스테인 · ↑↓ 패치 · Esc 패닉</span>
+    <span id="status"></span>
   </div>
   <div class="kb-scroll"><div id="kb"></div></div>
 </footer>
@@ -102,6 +137,7 @@ footer{border-top:1px solid var(--line);background:var(--panel);padding:10px 16p
 const $ = s => document.querySelector(s);
 const clamp = v => Math.min(1, Math.max(0, v));
 const NOTE = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const noteName = m => NOTE[m % 12] + (Math.floor(m / 12) - 1);
 
 // 노브 값은 전부 0~1. 실제 단위로 바꾸는 함수들
 const cutHz = v => 200 * Math.pow(90, v);          // 200 Hz ~ 18 kHz
@@ -124,7 +160,9 @@ const PARAMS = [
 ];
 
 // osc: [파형, 옥타브, 디튠(cent), 음량] · dec/sus: 디케이 초, 서스테인 비율
+// rate: 모션 속도(Hz) · rbeat: 모션을 템포에 맞춤(박 단위) · dbeat: 딜레이 길이(박 단위, 기본 0.75 = 점8분)
 const PATCHES = [
+  // ── 패드 ──
   { cat: '패드', name: 'Warm Pad', desc: '따뜻하고 두꺼운 기본 패드',
     osc: [['sawtooth', 0, -7, .5], ['sawtooth', 0, 7, .5], ['triangle', -1, 0, .4]], dec: 1, sus: 1,
     p: { volume: .8, cutoff: .42, res: .1, attack: .55, release: .6, chorus: .5, motion: .25, delay: .15, reverb: .6, shimmer: .1 } },
@@ -137,37 +175,159 @@ const PATCHES = [
   { cat: '패드', name: 'Soft Air', desc: '공기처럼 얇고 부드러운 패드',
     osc: [['sine', 0, 0, .7], ['triangle', 1, 4, .2]], dec: 1, sus: 1,
     p: { volume: .85, cutoff: .6, res: 0, attack: .65, release: .75, chorus: .3, motion: .2, delay: .2, reverb: .75, shimmer: .3 } },
+  { cat: '패드', name: 'Cathedral Pad', desc: '성당처럼 큰 공간이 울리는 패드',
+    osc: [['sine', 0, 0, .6], ['triangle', 1, 0, .25], ['sine', -1, 0, .3]], dec: 1, sus: 1,
+    p: { volume: .8, cutoff: .55, res: 0, attack: .7, release: .85, chorus: .3, motion: .1, delay: .2, reverb: 1, shimmer: .5 } },
+  { cat: '패드', name: 'String Pad', desc: '현악 앙상블처럼 넓게 깔리는 패드',
+    osc: [['sawtooth', 0, -10, .4], ['sawtooth', 0, 0, .4], ['sawtooth', 0, 10, .4], ['triangle', 1, 0, .1]], dec: 1, sus: 1,
+    p: { volume: .75, cutoff: .45, res: .05, attack: .5, release: .55, chorus: .7, motion: .15, delay: .05, reverb: .55, shimmer: .05 } },
+  { cat: '패드', name: 'Choir Pad', desc: '사람 목소리 "우~" 같은 패드',
+    osc: [['triangle', 0, -6, .6], ['triangle', 0, 6, .6], ['sine', 1, 0, .2]], dec: 1, sus: 1, rate: .25,
+    p: { volume: .85, cutoff: .32, res: .45, attack: .5, release: .6, chorus: .6, motion: .3, delay: .1, reverb: .7, shimmer: .15 } },
+  { cat: '패드', name: 'Glass Pad', desc: '유리처럼 맑고 높은 패드',
+    osc: [['square', 0, -3, .25], ['sine', 1, 3, .4], ['sine', 2, 0, .15]], dec: 1, sus: 1,
+    p: { volume: .75, cutoff: .65, res: .2, attack: .45, release: .7, chorus: .5, motion: .2, delay: .3, reverb: .75, shimmer: .4 } },
+  { cat: '패드', name: 'Pulse Pad', desc: '템포에 맞춰 한 박마다 일렁이는 리듬 패드',
+    osc: [['sawtooth', 0, -6, .5], ['sawtooth', 0, 6, .5]], dec: 1, sus: 1, rbeat: 1, dbeat: .5,
+    p: { volume: .75, cutoff: .35, res: .4, attack: .3, release: .5, chorus: .4, motion: .8, delay: .35, reverb: .5, shimmer: .1 } },
+  // ── 앰비언트 ──
+  { cat: '앰비언트', name: 'Prayer Ambient', desc: '기도·말씀 시간 배경으로 깔기 좋은 소리',
+    osc: [['sine', 0, 0, .6], ['triangle', -1, 0, .3], ['sine', 1, 5, .1]], dec: 1, sus: 1,
+    p: { volume: .75, cutoff: .38, res: 0, attack: .85, release: .9, chorus: .4, motion: .2, delay: .2, reverb: .9, shimmer: .35 } },
+  { cat: '앰비언트', name: 'Dark Drone', desc: '낮고 어두운 긴장감 드론',
+    osc: [['sawtooth', -1, 0, .45], ['sawtooth', -1, 8, .45], ['sine', -2, 0, .4]], dec: 1, sus: 1, rate: .07,
+    p: { volume: .75, cutoff: .22, res: .2, attack: .8, release: .8, chorus: .3, motion: .35, delay: .1, reverb: .7, shimmer: 0 } },
+  { cat: '앰비언트', name: 'Swell Riser', desc: '아주 천천히 커지는 곡 전환용 스웰',
+    osc: [['sawtooth', 0, -8, .4], ['sawtooth', 0, 8, .4], ['triangle', 1, 0, .2]], dec: 1, sus: 1, rate: .05,
+    p: { volume: .75, cutoff: .5, res: .15, attack: 1, release: .8, chorus: .5, motion: .4, delay: .2, reverb: .85, shimmer: .6 } },
+  { cat: '앰비언트', name: 'Ambient Keys', desc: '딜레이와 리버브가 길게 남는 피아노',
+    osc: [['triangle', 0, 0, .6], ['sine', 1, 0, .25]], dec: 3, sus: .1, dbeat: 1,
+    p: { volume: .8, cutoff: .55, res: 0, attack: .05, release: .5, chorus: .3, motion: 0, delay: .5, reverb: .85, shimmer: .5 } },
+  // ── 건반 ──
   { cat: '건반', name: 'Electric Keys', desc: '둥근 일렉 피아노 톤',
     osc: [['sine', 0, 0, .7], ['sine', 1, 3, .25], ['triangle', 2, 0, .06]], dec: 1.8, sus: .25,
     p: { volume: .8, cutoff: .7, res: 0, attack: .02, release: .25, chorus: .45, motion: 0, delay: .15, reverb: .35, shimmer: 0 } },
   { cat: '건반', name: 'Felt Piano', desc: '먹먹하고 조용한 펠트 피아노 느낌',
     osc: [['triangle', 0, 0, .7], ['sine', 1, 0, .15]], dec: 1.2, sus: .12,
     p: { volume: .85, cutoff: .5, res: 0, attack: .03, release: .3, chorus: .1, motion: 0, delay: .1, reverb: .5, shimmer: 0 } },
+  { cat: '건반', name: 'Bright Piano', desc: '밴드 사이로 뚫고 나오는 밝은 피아노',
+    osc: [['triangle', 0, 0, .6], ['sawtooth', 0, 2, .15], ['sine', 1, 0, .2], ['sine', 2, 0, .05]], dec: 2.2, sus: .1,
+    p: { volume: .8, cutoff: .7, res: 0, attack: .01, release: .3, chorus: .05, motion: 0, delay: .05, reverb: .35, shimmer: 0 } },
+  { cat: '건반', name: 'Wurli Keys', desc: '살짝 거칠고 따뜻한 일렉 건반',
+    osc: [['square', 0, 0, .35], ['sine', 0, 0, .5], ['sine', 1, 0, .15]], dec: 1.4, sus: .3,
+    p: { volume: .75, cutoff: .45, res: .15, attack: .02, release: .25, chorus: .35, motion: 0, delay: .1, reverb: .3, shimmer: 0 } },
+  { cat: '건반', name: 'Bell Keys', desc: '종소리처럼 맑게 울리는 건반',
+    osc: [['sine', 0, 0, .5], ['sine', 2, 0, .25], ['sine', 2, 386, .12]], dec: 2.5, sus: 0,
+    p: { volume: .8, cutoff: .75, res: 0, attack: .01, release: .5, chorus: .2, motion: 0, delay: .3, reverb: .6, shimmer: .3 } },
+  // ── 오르간 ──
+  { cat: '오르간', name: 'Gospel Organ', desc: '드로바를 끝까지 뺀 가스펠 오르간',
+    osc: [['sine', -1, 0, .45], ['sine', 0, 0, .5], ['sine', 0, 702, .3], ['sine', 1, 0, .35], ['sine', 2, 0, .15]], dec: 1, sus: 1, rate: 6,
+    p: { volume: .7, cutoff: .8, res: 0, attack: .01, release: .1, chorus: .5, motion: .05, delay: 0, reverb: .25, shimmer: 0 } },
+  { cat: '오르간', name: 'Soft Organ', desc: '찬양 반주용 부드러운 오르간',
+    osc: [['sine', 0, 0, .6], ['sine', 1, 0, .3], ['triangle', -1, 0, .25]], dec: 1, sus: 1,
+    p: { volume: .75, cutoff: .5, res: 0, attack: .15, release: .3, chorus: .4, motion: 0, delay: .05, reverb: .45, shimmer: 0 } },
+  // ── 신스 ──
   { cat: '신스', name: 'Pluck', desc: '짧게 튕기는 소리 + 딜레이',
     osc: [['sawtooth', 0, -5, .5], ['square', 0, 5, .25]], dec: .35, sus: 0,
     p: { volume: .75, cutoff: .55, res: .25, attack: .01, release: .3, chorus: .3, motion: 0, delay: .45, reverb: .45, shimmer: .1 } },
   { cat: '신스', name: 'Bright Lead', desc: '앞으로 튀어나오는 리드',
     osc: [['sawtooth', 0, -4, .5], ['sawtooth', 0, 4, .5], ['square', -1, 0, .25]], dec: .2, sus: .8,
     p: { volume: .7, cutoff: .75, res: .2, attack: .02, release: .2, chorus: .2, motion: 0, delay: .3, reverb: .35, shimmer: 0 } },
+  { cat: '신스', name: 'Supersaw', desc: '꽉 차고 넓은 슈퍼소우 (후렴·클라이맥스용)',
+    osc: [['sawtooth', 0, -25, .3], ['sawtooth', 0, -12, .3], ['sawtooth', 0, 0, .3], ['sawtooth', 0, 12, .3], ['sawtooth', 0, 25, .3]], dec: 1, sus: 1,
+    p: { volume: .7, cutoff: .7, res: .1, attack: .05, release: .35, chorus: .5, motion: 0, delay: .25, reverb: .5, shimmer: .2 } },
+  { cat: '신스', name: 'Synth Brass', desc: '힘 있게 밀어주는 신스 브라스',
+    osc: [['sawtooth', 0, -6, .5], ['sawtooth', 0, 6, .5], ['square', -1, 0, .2]], dec: .6, sus: .7,
+    p: { volume: .7, cutoff: .4, res: .25, attack: .12, release: .25, chorus: .3, motion: 0, delay: .1, reverb: .35, shimmer: 0 } },
+  { cat: '신스', name: 'Soft Lead', desc: '멜로디 라인용 부드러운 리드',
+    osc: [['triangle', 0, 0, .7], ['sine', 1, 0, .2]], dec: .3, sus: .9,
+    p: { volume: .8, cutoff: .55, res: .1, attack: .06, release: .35, chorus: .4, motion: 0, delay: .4, reverb: .5, shimmer: .1 } },
+  // ── 베이스 ──
   { cat: '베이스', name: 'Sub Bass', desc: '바닥을 채우는 서브 베이스',
     osc: [['sine', -1, 0, .9], ['triangle', -1, 0, .2]], dec: 1, sus: 1,
     p: { volume: .85, cutoff: .3, res: 0, attack: .03, release: .2, chorus: 0, motion: 0, delay: 0, reverb: 0, shimmer: 0 } },
   { cat: '베이스', name: 'Synth Bass', desc: '단단한 신스 베이스',
     osc: [['sawtooth', -1, 0, .6], ['square', -2, 0, .35]], dec: .4, sus: .6,
     p: { volume: .75, cutoff: .3, res: .35, attack: .01, release: .15, chorus: 0, motion: 0, delay: 0, reverb: .1, shimmer: 0 } },
+  { cat: '베이스', name: 'Analog Bass', desc: '둥글고 두꺼운 아날로그 베이스',
+    osc: [['sawtooth', -1, 0, .5], ['square', -1, -5, .3], ['sine', -2, 0, .4]], dec: .5, sus: .5,
+    p: { volume: .75, cutoff: .25, res: .5, attack: .01, release: .15, chorus: 0, motion: 0, delay: 0, reverb: .05, shimmer: 0 } },
+  { cat: '베이스', name: '808 Sub', desc: '길게 떨어지는 808 서브',
+    osc: [['sine', -1, 0, .9], ['triangle', -1, 0, .15]], dec: 1.5, sus: 0,
+    p: { volume: .85, cutoff: .35, res: 0, attack: .01, release: .4, chorus: 0, motion: 0, delay: 0, reverb: 0, shimmer: 0 } },
 ];
 
-// ── 저장 (이 브라우저에만) ──
+// 세트 = 여러 소리를 겹치거나(레이어) 건반 영역을 나눈(스플릿) 조합
+// layer: { s: 소리 이름, lo/hi: 건반 범위(MIDI, 60 = C4), over: 이 세트에서만 바꿀 노브 값 }
+const SPLIT = 60;
+const SETS = [
+  { name: 'Morning Light', desc: '밝은 피아노 + 따뜻한 패드 (가장 기본 조합)',
+    layers: [{ s: 'Bright Piano' }, { s: 'Warm Pad', over: { volume: .5 } }] },
+  { name: 'Piano & Strings', desc: '피아노 뒤로 현악 패드가 받쳐 주는 발라드용',
+    layers: [{ s: 'Bright Piano' }, { s: 'String Pad', over: { volume: .55 } }] },
+  { name: 'Felt & Air', desc: '조용한 펠트 피아노 + 얇은 공기 패드 (묵상·인도)',
+    layers: [{ s: 'Felt Piano' }, { s: 'Soft Air', over: { volume: .6 } }] },
+  { name: 'Keys & Shimmer', desc: '일렉 피아노에 쉬머 패드를 얹은 모던 사운드',
+    layers: [{ s: 'Electric Keys' }, { s: 'Shimmer Pad', over: { volume: .5 } }] },
+  { name: 'Open Heaven', desc: '큰 공간 패드 두 겹 + 높은 음역에만 종소리',
+    layers: [{ s: 'Cathedral Pad' }, { s: 'Shimmer Pad', over: { volume: .45 } }, { s: 'Bell Keys', lo: 72, over: { volume: .4 } }] },
+  { name: 'Prayer Room', desc: '기도 시간용 앰비언트 + 아주 작은 피아노',
+    layers: [{ s: 'Prayer Ambient' }, { s: 'Felt Piano', over: { volume: .5, reverb: .75 } }] },
+  { name: 'Atmosphere Wash', desc: '세 겹 패드로 공간을 꽉 채우는 소리',
+    layers: [{ s: 'Swell Riser', over: { attack: .75 } }, { s: 'Glass Pad', over: { volume: .45 } }, { s: 'Soft Air', over: { volume: .5 } }] },
+  { name: 'Ambient Lead Wash', desc: '부드러운 리드 멜로디 + 뒤에 깔리는 앰비언트',
+    layers: [{ s: 'Soft Lead' }, { s: 'Prayer Ambient', over: { volume: .5 } }] },
+  { name: 'Pluck & Pad', desc: '점8분 딜레이 플럭 + 따뜻한 패드',
+    layers: [{ s: 'Pluck' }, { s: 'Warm Pad', over: { volume: .45 } }] },
+  { name: 'Pulse Drive', desc: '템포 맞춘 펄스 패드 + 왼손 서브 베이스',
+    layers: [{ s: 'Pulse Pad', lo: SPLIT }, { s: 'Sub Bass', hi: SPLIT - 1 }] },
+  { name: 'Split · Bass | Piano', desc: '왼손 베이스, 오른손 피아노 (C4 기준)',
+    layers: [{ s: 'Sub Bass', hi: SPLIT - 1 }, { s: 'Bright Piano', lo: SPLIT }] },
+  { name: 'Split · Bass | Pad', desc: '왼손 아날로그 베이스, 오른손 패드',
+    layers: [{ s: 'Analog Bass', hi: SPLIT - 1 }, { s: 'Warm Pad', lo: SPLIT }] },
+  { name: 'Split · 808 | Pluck', desc: '왼손 808, 오른손 플럭 + 공기 패드',
+    layers: [{ s: '808 Sub', hi: SPLIT - 1 }, { s: 'Pluck', lo: SPLIT }, { s: 'Soft Air', lo: SPLIT, over: { volume: .45 } }] },
+  { name: 'Gospel Stack', desc: '가스펠 오르간 + 왼손에만 서브 베이스',
+    layers: [{ s: 'Gospel Organ' }, { s: 'Sub Bass', hi: SPLIT - 1, over: { volume: .6 } }] },
+  { name: 'Organ & Pad', desc: '부드러운 오르간 + 큰 공간 패드',
+    layers: [{ s: 'Soft Organ' }, { s: 'Cathedral Pad', over: { volume: .5 } }] },
+  { name: 'Anthem Build', desc: '후렴 클라이맥스: 슈퍼소우 + 스트링, 왼손 서브',
+    layers: [{ s: 'Supersaw', lo: SPLIT }, { s: 'String Pad', lo: SPLIT, over: { volume: .5 } }, { s: 'Sub Bass', hi: SPLIT - 1 }] },
+  { name: 'Brass Hits', desc: '신스 브라스 + 아래를 받치는 아날로그 베이스',
+    layers: [{ s: 'Synth Brass' }, { s: 'Analog Bass', over: { volume: .5 } }] },
+  { name: 'Bell Choir', desc: '종소리 건반 + 사람 목소리 패드',
+    layers: [{ s: 'Bell Keys' }, { s: 'Choir Pad', over: { volume: .6 } }] },
+  { name: 'Glass & Pulse', desc: '맑은 패드 + 템포 맞춘 펄스',
+    layers: [{ s: 'Glass Pad' }, { s: 'Pulse Pad', over: { volume: .45 } }], dbeat: .5 },
+  { name: 'Dark Intro', desc: '어두운 드론 위로 긴 잔향 피아노 (곡 도입부)',
+    layers: [{ s: 'Dark Drone' }, { s: 'Ambient Keys', over: { volume: .6 } }] },
+];
+
+const PATCH = Object.fromEntries(PATCHES.map(p => [p.name, p]));
+const PREFIX = { '세트': 'SET', '패드': 'PAD', '앰비언트': 'AMB', '건반': 'KEYS', '오르간': 'ORGAN', '신스': 'SYNTH', '베이스': 'BASS' };
+const CATS = ['전체', ...Object.keys(PREFIX)];
+const ENTRIES = [
+  ...SETS.map(s => ({ ...s, cat: '세트' })),
+  ...PATCHES.map(p => ({ name: p.name, cat: p.cat, desc: p.desc, layers: [{ s: p.name }] })),
+];
+const isPad = P => P.cat === '패드' || P.cat === '앰비언트';
+
+// ── 저장 (이 브라우저에만, 세트는 레이어별 값 배열) ──
 const STORE = 'padstudio.saved.v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch {}
 const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch {} };
-const base = P => ({ ...P.p, ...(saved[P.name] || {}) });
+function base(E) {
+  let sv = saved[E.name];
+  if (sv && !Array.isArray(sv)) sv = [sv];   // 예전 형식(단일 소리) 호환
+  return E.layers.map((L, i) => ({ ...PATCH[L.s].p, ...(L.over || {}), ...((sv && sv[i]) || {}) }));
+}
 
-let current = PATCHES[0], state = base(current);
+let current = ENTRIES[0], states = base(current), sel = 0;
+let bpm = 72, transpose = 0, filterCat = '전체';
 
-// ── 오디오 그래프 ──
-let ctx, synthBus, shimmerBus, chorusWet, filter, lfoGain, master, revSend, delSend, fb;
+// ── 오디오: 공용(리버브·딜레이·마스터) + 레이어마다 채널 스트립 ──
+let ctx, master, reverbIn, delayNode, fb, strips = [], hidden = null;
 function impulse(len) {
   const r = ctx.sampleRate, n = r * len, b = ctx.createBuffer(2, n, r);
   for (let c = 0; c < 2; c++) {
@@ -182,67 +342,100 @@ function ensureAudio() {
   if (!AC) { $('#status').textContent = '이 브라우저는 Web Audio를 지원하지 않아요'; return false; }
   ctx = new AC();
   ctx.onstatechange = showStatus;
-  synthBus = ctx.createGain();
-  shimmerBus = ctx.createGain();
-  const mix = ctx.createGain();
-  synthBus.connect(mix);
+  master = ctx.createGain(); master.gain.value = .9;
+  const comp = ctx.createDynamicsCompressor();
+  master.connect(comp).connect(ctx.destination);
+  reverbIn = ctx.createConvolver(); reverbIn.buffer = impulse(6);
+  reverbIn.connect(master);
+  // 템포에 맞춘 딜레이 (점점 어두워지는 피드백)
+  delayNode = ctx.createDelay(2); fb = ctx.createGain();
+  const dlp = ctx.createBiquadFilter(); dlp.frequency.value = 3500;
+  delayNode.connect(dlp).connect(fb).connect(delayNode);
+  dlp.connect(master);
+  const toRev = ctx.createGain(); toRev.gain.value = .3;
+  dlp.connect(toRev).connect(reverbIn);
+  rebuildStrips();
+  showStatus();
+  return true;
+}
+function makeStrip(L, st) {
+  const s = { P: PATCH[L.s], lo: L.lo ?? 0, hi: L.hi ?? 127, state: st, lfos: [] };
+  s.synthBus = ctx.createGain(); s.shimmerBus = ctx.createGain();
+  const mix = ctx.createGain(); s.synthBus.connect(mix);
   // 코러스: 좌우로 흔들리는 짧은 딜레이 2개
-  chorusWet = ctx.createGain();
+  s.chorusWet = ctx.createGain();
   for (const [time, rate, pan] of [[0.012, 0.27, -0.8], [0.019, 0.41, 0.8]]) {
     const d = ctx.createDelay(0.05); d.delayTime.value = time;
     const lfo = ctx.createOscillator(); lfo.frequency.value = rate;
     const depth = ctx.createGain(); depth.gain.value = 0.003;
-    lfo.connect(depth).connect(d.delayTime); lfo.start();
+    lfo.connect(depth).connect(d.delayTime); lfo.start(); s.lfos.push(lfo);
     const p = ctx.createStereoPanner(); p.pan.value = pan;
-    synthBus.connect(d).connect(p).connect(chorusWet);
+    s.synthBus.connect(d).connect(p).connect(s.chorusWet);
   }
-  chorusWet.connect(mix);
-  filter = ctx.createBiquadFilter(); filter.type = 'lowpass';
-  mix.connect(filter);
+  s.chorusWet.connect(mix);
+  s.filter = ctx.createBiquadFilter(); s.filter.type = 'lowpass';
+  mix.connect(s.filter);
   // 모션: 필터를 천천히 열고 닫는 LFO
-  const lfo = ctx.createOscillator(); lfo.frequency.value = 0.12;
-  lfoGain = ctx.createGain(); lfo.connect(lfoGain).connect(filter.frequency); lfo.start();
-  master = ctx.createGain();
-  const comp = ctx.createDynamicsCompressor();
-  master.connect(comp).connect(ctx.destination);
-  filter.connect(master);
-  // 리버브 (쉬머는 리버브로만 들어가서 고음이 공간에 퍼짐)
-  const reverb = ctx.createConvolver(); reverb.buffer = impulse(6);
-  revSend = ctx.createGain();
-  filter.connect(revSend).connect(reverb);
-  shimmerBus.connect(reverb);
-  reverb.connect(master);
-  // 딜레이 (점점 어두워지는 피드백)
-  const delay = ctx.createDelay(2); delay.delayTime.value = 0.48;
-  fb = ctx.createGain(); delSend = ctx.createGain();
-  const dlp = ctx.createBiquadFilter(); dlp.frequency.value = 3500;
-  filter.connect(delSend).connect(delay);
-  delay.connect(dlp).connect(fb).connect(delay);
-  dlp.connect(master); dlp.connect(revSend);
-  apply();
-  showStatus();
-  return true;
+  s.lfo = ctx.createOscillator(); s.lfoGain = ctx.createGain();
+  s.lfo.connect(s.lfoGain).connect(s.filter.frequency); s.lfo.start(); s.lfos.push(s.lfo);
+  s.out = ctx.createGain();
+  s.filter.connect(s.out).connect(master);
+  s.revSend = ctx.createGain(); s.out.connect(s.revSend).connect(reverbIn);
+  s.delSend = ctx.createGain(); s.out.connect(s.delSend).connect(delayNode);
+  s.shimmerBus.connect(reverbIn);   // 쉬머는 리버브로만 → 고음이 공간에 퍼짐
+  applyStrip(s);
+  return s;
 }
-function apply() {
+function applyStrip(s) {
+  const t = ctx.currentTime, k = 0.05, v = s.state, hz = cutHz(v.cutoff);
+  s.out.gain.setTargetAtTime(v.volume, t, k);
+  s.filter.frequency.setTargetAtTime(hz, t, k);
+  s.filter.Q.setTargetAtTime(qOf(v.res), t, k);
+  s.lfoGain.gain.setTargetAtTime(hz * 0.6 * v.motion, t, k);
+  s.lfo.frequency.setTargetAtTime(s.P.rbeat ? bpm / 60 / s.P.rbeat : (s.P.rate || 0.12), t, k);
+  s.chorusWet.gain.setTargetAtTime(v.chorus * 0.9, t, k);
+  s.revSend.gain.setTargetAtTime(v.reverb * 1.2, t, k);
+  s.delSend.gain.setTargetAtTime(v.delay * 0.7, t, k);
+  s.shimmerBus.gain.setTargetAtTime(v.shimmer * 0.8, t, k);
+}
+function applyGlobal() {
   if (!ctx) return;
-  const t = ctx.currentTime, k = 0.05, s = state, hz = cutHz(s.cutoff);
-  master.gain.setTargetAtTime(s.volume, t, k);
-  filter.frequency.setTargetAtTime(hz, t, k);
-  filter.Q.setTargetAtTime(qOf(s.res), t, k);
-  lfoGain.gain.setTargetAtTime(hz * 0.6 * s.motion, t, k);
-  chorusWet.gain.setTargetAtTime(s.chorus * 0.9, t, k);
-  revSend.gain.setTargetAtTime(s.reverb * 1.2, t, k);
-  delSend.gain.setTargetAtTime(s.delay * 0.7, t, k);
-  fb.gain.setTargetAtTime(0.25 + s.delay * 0.45, t, k);
-  shimmerBus.gain.setTargetAtTime(s.shimmer * 0.8, t, k);
+  const t = ctx.currentTime;
+  const beat = current.dbeat ?? PATCH[current.layers[0].s].dbeat ?? 0.75;
+  delayNode.delayTime.setTargetAtTime(Math.min(1.95, 60 / bpm * beat), t, 0.1);
+  fb.gain.setTargetAtTime(0.25 + Math.max(...states.map(s => s.delay)) * 0.45, t, 0.05);
+  strips.forEach(applyStrip);
+  if (hidden) applyStrip(hidden);
+}
+function disposeStrip(s) {
+  // 릴리즈·잔향이 끝난 뒤 정리 (최대 릴리즈 8초)
+  setTimeout(() => {
+    s.lfos.forEach(o => { try { o.stop(); } catch {} });
+    s.synthBus.disconnect(); s.shimmerBus.disconnect(); s.out.disconnect();
+  }, 12000);
+}
+function rebuildStrips() {
+  if (!ctx) return;
+  const old = hidden ? [...strips, hidden] : strips;
+  const droneKey = drone ? drone.key : null;
+  stopDrone();
+  for (const vs of held.values()) vs.forEach(v => endVoice(v));
+  held.clear(); sustained.clear();
+  document.querySelectorAll('#kb .on').forEach(k => k.classList.remove('on'));
+  strips = current.layers.map((L, i) => makeStrip(L, states[i]));
+  // 패드가 없는 세트에서 드론을 쓰면 기본 패드로
+  hidden = strips.some(s => isPad(s.P)) ? null : makeStrip({ s: 'Warm Pad' }, { ...PATCH['Warm Pad'].p });
+  old.forEach(disposeStrip);
+  applyGlobal();
+  if (droneKey !== null) startDrone(droneKey);
 }
 
 // ── 보이스 ──
-function makeVoice(midi, vel) {
-  const t = ctx.currentTime, P = current, f = 440 * 2 ** ((midi - 69) / 12);
-  const atk = atkSec(state.attack), peak = 0.18 * vel;
+function makeVoice(s, midi, vel) {
+  const t = ctx.currentTime, P = s.P, f = 440 * 2 ** ((midi - 69) / 12);
+  const atk = atkSec(s.state.attack), peak = 0.18 * vel;
   const env = ctx.createGain(), senv = ctx.createGain();
-  env.connect(synthBus); senv.connect(shimmerBus);
+  env.connect(s.synthBus); senv.connect(s.shimmerBus);
   const oscs = [];
   const add = (type, freq, det, gain, dest) => {
     const o = ctx.createOscillator(); o.type = type; o.frequency.value = freq; o.detune.value = det;
@@ -257,12 +450,12 @@ function makeVoice(midi, vel) {
     if (P.sus < 1) g.gain.setTargetAtTime(peak * P.sus, t + atk, P.dec / 3);
   }
   oscs[0].onended = () => { env.disconnect(); senv.disconnect(); };
-  return { oscs, gains: [env, senv], done: false };
+  return { s, oscs, gains: [env, senv], done: false };
 }
 function endVoice(v, fast) {
   if (v.done) return;
   v.done = true;
-  const t = ctx.currentTime, r = fast ? 0.02 : relSec(state.release);
+  const t = ctx.currentTime, r = fast ? 0.02 : relSec(v.s.state.release);
   for (const g of v.gains) {
     if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(t);
     else { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); }
@@ -271,32 +464,40 @@ function endVoice(v, fast) {
   for (const o of v.oscs) o.stop(t + r + 0.05);
 }
 
+// held: 누른 건반 → 레이어별 보이스 배열. 스플릿은 누른 건반 기준, 소리는 트랜스포즈 적용
 const held = new Map(), sustained = new Set();
 let pedalDown = false;
 function noteOn(m, vel = 0.8) {
   if (!ensureAudio()) return;
-  if (held.has(m)) endVoice(held.get(m), true);
+  if (held.has(m)) held.get(m).forEach(v => endVoice(v, true));
   sustained.delete(m);
-  held.set(m, makeVoice(m, vel));
+  held.set(m, strips.filter(s => m >= s.lo && m <= s.hi).map(s => makeVoice(s, m + transpose, vel)));
   light(m, true);
 }
 function noteOff(m) {
   if (!held.has(m)) return;
   if (pedalDown) { sustained.add(m); return; }
-  endVoice(held.get(m)); held.delete(m); light(m, false);
+  held.get(m).forEach(v => endVoice(v)); held.delete(m); light(m, false);
 }
 function pedal(down) {
   pedalDown = down;
   if (!down) { const list = [...sustained]; sustained.clear(); list.forEach(noteOff); }
 }
+function panic() {
+  stopDrone();
+  if (ctx) for (const vs of held.values()) vs.forEach(v => endVoice(v, true));
+  held.clear(); sustained.clear(); pedalDown = false;
+  document.querySelectorAll('#kb .on').forEach(k => k.classList.remove('on'));
+}
 
-// ── 드론 ──
+// ── 드론 (현재 세트의 첫 패드 레이어로 연주) ──
 let drone = null;
 function startDrone(k) {
   if (!ensureAudio()) return;
   stopDrone();
+  const s = strips.find(x => isPad(x.P)) || hidden;
   let root = 48 + k; if (root > 53) root -= 12;
-  drone = { key: k, voices: [root - 12, root, root + 7, root + 12].map((m, i) => makeVoice(m, i ? .4 : .5)) };
+  drone = { key: k, voices: [root - 12, root, root + 7, root + 12].map((m, i) => makeVoice(s, m, i ? .4 : .5)) };
   renderDrone();
 }
 function stopDrone() {
@@ -304,70 +505,140 @@ function stopDrone() {
   renderDrone();
 }
 function renderDrone() {
-  document.querySelectorAll('#drone button').forEach((b, i) => b.setAttribute('aria-pressed', drone?.key === i));
+  document.querySelectorAll('#drone .btn').forEach((b, i) => b.setAttribute('aria-pressed', drone?.key === i));
 }
 
+// ── 노브 (사운드 노브 + 트랜스포즈 공용) ──
+function createKnob(parent, label, o) {
+  const wrap = document.createElement('div');
+  wrap.className = 'knob-wrap' + (o.cls ? ' ' + o.cls : '');
+  wrap.innerHTML = `<div class="ring"><div class="knob" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div></div><div class="kval"></div><div class="kname">${label}</div>`;
+  const ring = wrap.querySelector('.ring'), knob = wrap.querySelector('.knob'),
+    ind = wrap.querySelector('.ind'), val = wrap.querySelector('.kval');
+  const render = () => {
+    const v = o.get(), text = o.fmt(v);
+    ring.style.setProperty('--pct', v);
+    ind.style.transform = `rotate(${-135 + 270 * v}deg)`;
+    val.textContent = text;
+    knob.setAttribute('aria-valuenow', Math.round(v * 100));
+    knob.setAttribute('aria-valuetext', text);
+  };
+  const set = v => { o.set(clamp(v)); render(); };
+  let y0, v0;
+  knob.onpointerdown = e => { knob.setPointerCapture(e.pointerId); y0 = e.clientY; v0 = o.get(); knob.focus(); };
+  knob.onpointermove = e => { if (knob.hasPointerCapture(e.pointerId)) set(v0 + (y0 - e.clientY) / (e.shiftKey ? 600 : 150)); };
+  knob.onwheel = e => { e.preventDefault(); set(o.get() - (o.step ? Math.sign(e.deltaY) * o.step : e.deltaY * 0.001)); };
+  knob.ondblclick = () => set(o.reset());
+  knob.onkeydown = e => {
+    const step = (o.step || 0.02) * (e.shiftKey ? 5 : 1);
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') set(o.get() + step);
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') set(o.get() - step);
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  };
+  parent.append(wrap);
+  return render;
+}
+const knobRender = {};
+for (const [id, label, fmt] of PARAMS) {
+  knobRender[id] = createKnob($('#knobs'), label, {
+    get: () => states[sel][id], set: v => setParam(id, v, false), fmt, reset: () => base(current)[sel][id],
+  });
+}
+const renderTranspose = createKnob($('#transposeBox'), 'Transpose', {
+  cls: 'small', step: 1 / 24, reset: () => .5,
+  get: () => (transpose + 12) / 24,
+  set: v => { transpose = Math.round(v * 24) - 12; },
+  fmt: () => transpose > 0 ? '+' + transpose : String(transpose),
+});
+function setParam(id, v, render = true) {
+  states[sel][id] = clamp(v);
+  if (render) knobRender[id]();
+  applyGlobal(); updateDirty();
+}
+const renderKnobs = () => PARAMS.forEach(([id]) => knobRender[id]());
+
 // ── 화면 ──
+let midiNames = [];
 function showStatus() {
   const midi = midiNames.length ? 'MIDI: ' + midiNames.join(', ') : 'MIDI 장치 없음';
-  const audio = !ctx || ctx.state !== 'running' ? '화면을 한 번 누르면 소리가 켜져요 · ' : '';
-  $('#status').textContent = audio + midi;
+  $('#status').textContent = (!ctx || ctx.state !== 'running' ? '화면을 한 번 누르면 소리가 켜져요 · ' : '') + midi;
 }
-function renderPatchList() {
-  const box = $('#patches'); box.innerHTML = '';
-  let cat;
-  for (const P of PATCHES) {
-    if (P.cat !== cat) { cat = P.cat; const h = document.createElement('div'); h.className = 'cat'; h.textContent = cat; box.append(h); }
+const visible = () => filterCat === '전체' ? ENTRIES : ENTRIES.filter(e => e.cat === filterCat);
+function renderLcd() {
+  const box = $('#lcd'); box.innerHTML = '';
+  for (const E of visible()) {
     const b = document.createElement('button');
-    b.className = 'patch'; b.textContent = P.name + (saved[P.name] ? ' •' : '');
-    b.setAttribute('aria-pressed', P === current);
-    b.onclick = () => selectPatch(P);
+    b.className = 'row'; b.setAttribute('role', 'option');
+    b.textContent = `${PREFIX[E.cat]} – ${E.name}${saved[E.name] ? ' •' : ''}`;
+    b.setAttribute('aria-selected', E === current);
+    b.onclick = () => selectEntry(E);
+    box.append(b);
+  }
+  const on = box.querySelector('[aria-selected=true]');
+  if (on) box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.offsetHeight / 2;
+}
+function renderChips() {
+  const box = $('#chips'); box.innerHTML = '';
+  for (const c of CATS) {
+    const n = c === '전체' ? ENTRIES.length : ENTRIES.filter(e => e.cat === c).length;
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = `${c} ${n}`;
+    b.setAttribute('aria-pressed', c === filterCat);
+    b.onclick = () => { filterCat = c; renderChips(); renderLcd(); };
     box.append(b);
   }
 }
-const knobEls = {};
-function buildKnobs() {
-  for (const [id, label, fmt] of PARAMS) {
-    const wrap = document.createElement('div'); wrap.className = 'knob-wrap';
-    wrap.innerHTML = `<div class="ring"><div class="knob" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="0" aria-valuemax="100"><div class="ind"></div></div></div><div class="kval"></div><div class="kname">${label}</div>`;
-    const knob = wrap.querySelector('.knob');
-    knobEls[id] = { ring: wrap.querySelector('.ring'), knob, ind: wrap.querySelector('.ind'), val: wrap.querySelector('.kval'), fmt };
-    let y0, v0;
-    knob.onpointerdown = e => { knob.setPointerCapture(e.pointerId); y0 = e.clientY; v0 = state[id]; knob.focus(); };
-    knob.onpointermove = e => { if (knob.hasPointerCapture(e.pointerId)) setParam(id, v0 + (y0 - e.clientY) / (e.shiftKey ? 600 : 150)); };
-    knob.onwheel = e => { e.preventDefault(); setParam(id, state[id] - e.deltaY * 0.001); };
-    knob.ondblclick = () => setParam(id, base(current)[id]);
-    knob.onkeydown = e => {
-      const step = e.shiftKey ? 0.1 : 0.02;
-      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') setParam(id, state[id] + step);
-      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') setParam(id, state[id] - step);
-      else return;
-      e.preventDefault(); e.stopPropagation();
-    };
-    $('#knobs').append(wrap);
-  }
+function renderLayers() {
+  const box = $('#layers'); box.innerHTML = '';
+  box.style.display = current.layers.length > 1 ? '' : 'none';
+  current.layers.forEach((L, i) => {
+    const range = L.lo != null || L.hi != null ? ` · ${noteName(L.lo ?? 0)}–${noteName(L.hi ?? 127)}` : '';
+    const b = document.createElement('button');
+    b.className = 'btn'; b.textContent = `${i + 1}. ${L.s}${range}`;
+    b.setAttribute('aria-pressed', i === sel);
+    b.onclick = () => { sel = i; renderLayers(); renderKnobs(); };
+    box.append(b);
+  });
+  $('#knobTitle').textContent = (current.layers.length > 1 ? `레이어 ${sel + 1} (${current.layers[sel].s}) 조절` : '사운드 조절')
+    + ' · 위아래 드래그 / 휠 / 방향키 · 더블클릭은 저장값으로';
 }
-function renderKnob(id) {
-  const k = knobEls[id], v = state[id], text = k.fmt(v);
-  k.ring.style.setProperty('--pct', v);
-  k.ind.style.transform = `rotate(${-135 + 270 * v}deg)`;
-  k.val.textContent = text;
-  k.knob.setAttribute('aria-valuenow', Math.round(v * 100));
-  k.knob.setAttribute('aria-valuetext', text);
-}
-function setParam(id, v) { state[id] = clamp(v); renderKnob(id); apply(); updateDirty(); }
 function updateDirty() {
   const b = base(current);
-  $('#dirty').style.visibility = PARAMS.some(([id]) => Math.abs(b[id] - state[id]) > 0.001) ? 'visible' : 'hidden';
+  const dirty = states.some((st, i) => PARAMS.some(([id]) => Math.abs(b[i][id] - st[id]) > 0.001));
+  $('#dirty').style.visibility = dirty ? 'visible' : 'hidden';
 }
-function selectPatch(P) {
-  current = P; state = base(P);
-  $('#pname').textContent = P.name; $('#pdesc').textContent = P.desc;
-  renderPatchList();
-  PARAMS.forEach(([id]) => renderKnob(id));
-  apply(); updateDirty();
-  if (drone) startDrone(drone.key);
+function selectEntry(E) {
+  current = E; states = base(E); sel = 0;
+  $('#pname').textContent = E.name; $('#pdesc').textContent = E.desc;
+  renderLcd(); renderLayers(); renderKnobs(); updateDirty();
+  rebuildStrips();
 }
+function step(d) {
+  const list = visible(), i = list.indexOf(current);
+  selectEntry(list[i < 0 ? 0 : Math.min(list.length - 1, Math.max(0, i + d))]);
+}
+
+// ── 템포 ──
+function setBpm(b) {
+  bpm = Math.round(Math.min(200, Math.max(40, b)) * 10) / 10;
+  $('#bpm').textContent = bpm.toFixed(1);
+  applyGlobal();
+}
+let taps = [];
+$('#tap').onclick = () => {
+  const now = performance.now();
+  taps = taps.filter(t => now - t < 2500).slice(-4);
+  taps.push(now);
+  if (taps.length > 1) setBpm(60000 * (taps.length - 1) / (now - taps[0]));
+};
+$('#tap').onwheel = e => { e.preventDefault(); setBpm(bpm - Math.sign(e.deltaY)); };
+$('#tap').onkeydown = e => {
+  if (e.key === 'ArrowUp' || e.key === 'ArrowRight') setBpm(bpm + 1);
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') setBpm(bpm - 1);
+  else return;
+  e.preventDefault(); e.stopPropagation();
+};
 
 // ── 건반 ──
 let octave = 3;
@@ -385,12 +656,12 @@ function buildKeyboard() {
       k.style.left = `calc(${wi / W * 100}% - ${bw / 2}%)`; k.style.width = bw + '%';
     } else {
       k.className = 'key white'; wi++;
-      if (m % 12 === 0) k.textContent = 'C' + (m / 12 - 1);
+      if (m % 12 === 0) k.textContent = noteName(m);
     }
     if (held.has(m)) k.classList.add('on');
     kb.append(k);
   }
-  $('#octLabel').textContent = `C${octave} ~ C${octave + 2}`;
+  $('#octLabel').textContent = `${noteName(start)} ~ ${noteName(end)}`;
 }
 function light(m, on) { document.querySelector(`#kb [data-midi="${m}"]`)?.classList.toggle('on', on); }
 const pointerNote = new Map();
@@ -407,7 +678,11 @@ function setOctave(o) { octave = Math.min(6, Math.max(1, o)); buildKeyboard(); }
 const CODES = ['KeyA','KeyW','KeyS','KeyE','KeyD','KeyF','KeyT','KeyG','KeyY','KeyH','KeyU','KeyJ','KeyK','KeyO','KeyL','KeyP','Semicolon'];
 const keyNote = new Map();
 window.addEventListener('keydown', e => {
-  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === 'ArrowUp') { e.preventDefault(); return step(-1); }
+  if (e.code === 'ArrowDown') { e.preventDefault(); return step(1); }
+  if (e.repeat) return;
+  if (e.code === 'Escape') return panic();
   if (e.code === 'KeyZ') return setOctave(octave - 1);
   if (e.code === 'KeyX') return setOctave(octave + 1);
   if (e.code === 'Space') { e.preventDefault(); return pedal(true); }
@@ -420,13 +695,13 @@ window.addEventListener('keyup', e => {
 });
 
 // ── MIDI ──
-let midiNames = [];
 function onMidi({ data: [st, d1, d2] }) {
   const c = st & 0xf0;
   if (c === 0x90 && d2 > 0) noteOn(d1, d2 / 127);
   else if (c === 0x80 || (c === 0x90 && d2 === 0)) noteOff(d1);
   else if (c === 0xB0 && d1 === 64) pedal(d2 >= 64);
-  else if (c === 0xB0 && d1 === 1) setParam('cutoff', d2 / 127);  // 모드 휠 = 필터
+  else if (c === 0xB0 && d1 === 1) setParam('cutoff', d2 / 127);   // 모드 휠 = 선택한 레이어 필터
+  else if (c === 0xC0 && ENTRIES[d1]) selectEntry(ENTRIES[d1]);      // 프로그램 체인지 = 패치 번호
 }
 navigator.requestMIDIAccess?.().then(acc => {
   const hook = () => {
@@ -438,14 +713,11 @@ navigator.requestMIDIAccess?.().then(acc => {
 }).catch(() => {});
 
 // ── 버튼 ──
-$('#save').onclick = () => { saved[current.name] = { ...state }; persist(); renderPatchList(); updateDirty(); };
-$('#reset').onclick = () => { delete saved[current.name]; persist(); selectPatch(current); };
-$('#panic').onclick = () => {
-  stopDrone();
-  if (ctx) for (const v of held.values()) endVoice(v, true);
-  held.clear(); sustained.clear(); pedalDown = false;
-  document.querySelectorAll('#kb .on').forEach(k => k.classList.remove('on'));
-};
+$('#save').onclick = () => { saved[current.name] = states.map(s => ({ ...s })); persist(); renderLcd(); updateDirty(); };
+$('#reset').onclick = () => { delete saved[current.name]; persist(); selectEntry(current); };
+$('#panic').onclick = panic;
+$('#prev').onclick = () => step(-1);
+$('#next').onclick = () => step(1);
 $('#octDown').onclick = () => setOctave(octave - 1);
 $('#octUp').onclick = () => setOctave(octave + 1);
 NOTE.forEach((n, i) => {
@@ -455,9 +727,10 @@ NOTE.forEach((n, i) => {
 });
 document.addEventListener('pointerdown', ensureAudio, { once: true });
 
-buildKnobs();
+renderChips();
+renderTranspose();
 buildKeyboard();
-selectPatch(current);
+selectEntry(current);
 showStatus();
 </script>
 </body>
