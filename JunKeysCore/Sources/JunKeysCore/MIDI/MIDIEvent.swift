@@ -25,6 +25,25 @@ public enum MIDIEvent: Equatable, Sendable {
         self.init(bytes: [UInt8(ump >> 16 & 0xFF), UInt8(ump >> 8 & 0xFF), UInt8(ump & 0xFF)])
     }
 
+    /// One event per UMP message. Multi-word messages (SysEx, MIDI 2.0, ...) are skipped whole,
+    /// so their data words are never read as message heads.
+    public static func events(ump words: some Collection<UInt32>) -> [MIDIEvent] {
+        var out: [MIDIEvent] = []
+        var i = words.startIndex
+        while i != words.endIndex {
+            let w = words[i]
+            out.append(MIDIEvent(ump: w))
+            let size = switch w >> 28 {
+            case 0x3, 0x4, 0x8, 0x9, 0xA: 2
+            case 0xB, 0xC: 3
+            case 0x5, 0xD, 0xE, 0xF: 4
+            default: 1
+            }
+            i = words.index(i, offsetBy: size, limitedBy: words.endIndex) ?? words.endIndex
+        }
+        return out
+    }
+
     /// MIDI 1.0 bytes for sending to an Audio Unit. Empty for `.other`.
     public var bytes: [UInt8] {
         switch self {

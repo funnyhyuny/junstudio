@@ -25,7 +25,7 @@ final class MIDIInput: Sendable {
         var p = MIDIPortRef()
         st = MIDIInputPortCreateWithProtocol(c, "JunKeys In" as CFString, ._1_0, &p) { list, _ in
             for packet in list.unsafeSequence() {
-                for word in packet.words() { handler(MIDIEvent(ump: word)) }
+                for e in MIDIEvent.events(ump: packet.words()) { handler(e) }
             }
         }
         guard st == noErr else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(st)) }

@@ -61,6 +61,14 @@ enum DeviceInfo {
         if st != noErr { throw NSError(domain: NSOSStatusErrorDomain, code: Int(st)) }
     }
 
+    static func setSampleRate(_ rate: Double, _ id: AudioDeviceID) throws {
+        guard nominalSampleRate(id) != rate else { return }
+        var addr = address(kAudioDevicePropertyNominalSampleRate)
+        var v = Float64(rate)
+        let st = AudioObjectSetPropertyData(id, &addr, 0, nil, UInt32(MemoryLayout<Float64>.size), &v)
+        if st != noErr { throw NSError(domain: NSOSStatusErrorDomain, code: Int(st)) }
+    }
+
     static func bufferFrames(_ id: AudioDeviceID) -> Int {
         Int(get(id, kAudioDevicePropertyBufferFrameSize, kAudioObjectPropertyScopeGlobal, UInt32(0)) ?? 0)
     }

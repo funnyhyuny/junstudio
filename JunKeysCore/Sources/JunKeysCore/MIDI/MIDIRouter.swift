@@ -45,7 +45,8 @@ public struct MIDIRouter: Sendable {
         if learning {
             switch e {
             case let .noteOn(ch, n, v): return [.control(.note(channel: ch, number: n), value: v)]
-            case let .noteOff(ch, n): return [.control(.note(channel: ch, number: n), value: 0)]
+            // A note held before Learn started still releases its layer (no stuck note).
+            case let .noteOff(ch, n): return [.control(.note(channel: ch, number: n), value: 0)] + release(ch, n)
             case let .cc(ch, num, v): return [.control(.cc(channel: ch, number: num), value: v)]
             default: return []
             }
@@ -66,8 +67,8 @@ public struct MIDIRouter: Sendable {
             return outs.map { .layer(slot: $0.slot, event: .noteOn(channel: ch, note: $0.note, velocity: v)) }
 
         case let .noteOff(ch, note):
-            if boundSources.contains(.note(channel: ch, number: note)) { return [.control(.note(channel: ch, number: note), value: 0)] }
-            return tracker.release(input: note).map { .layer(slot: $0.slot, event: .noteOff(channel: ch, note: $0.note)) }
+            if boundSources.contains(.note(channel: ch, number: note)) { return [.control(.note(channel: ch, number: note), value: 0)] + release(ch, note) }
+            return release(ch, note)
 
         case let .cc(ch, num, value):
             if boundSources.contains(.cc(channel: ch, number: num)) { return [.control(.cc(channel: ch, number: num), value: value)] }
@@ -91,6 +92,10 @@ public struct MIDIRouter: Sendable {
         case .other:
             return []
         }
+    }
+
+    private mutating func release(_ ch: UInt8, _ note: UInt8) -> [RouteTarget] {
+        tracker.release(input: note).map { .layer(slot: $0.slot, event: .noteOff(channel: ch, note: $0.note)) }
     }
 
     /// All Notes Off + sustain release on every slot that ever received an event.

@@ -152,11 +152,13 @@ final class TempoClock: Sendable {
         return fallback
     }
 
-    /// Points the output node at the chosen device (or the default when it is gone) and sets its buffer size.
+    /// Points the output node at the chosen device (or the default when it is gone) and sets its sample rate and buffer size.
     private func pinOutputDevice() {
         let all = DeviceInfo.outputs().map { (id: $0.id, uid: $0.uid) }
         guard let id = Self.chooseOutput(preferredUID: audioSettings.outputDeviceUID, available: all, fallback: DeviceInfo.defaultOutput()) else { return }
         try? engine.outputNode.auAudioUnit.setDeviceID(id)
+        // Devices that lack the rate keep their own; the mixer converts (spec 5.1: 48 kHz, changeable in settings).
+        try? DeviceInfo.setSampleRate(audioSettings.sampleRate, id)
         try? DeviceInfo.setBufferFrames(UInt32(audioSettings.bufferFrames), id)
     }
 

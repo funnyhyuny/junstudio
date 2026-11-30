@@ -106,6 +106,33 @@ import Testing
         #expect(slots(r.process(.cc(channel: 0, number: 64, value: 0))) == [0, 1])
     }
 
+    @Test func noteHeldBeforeLearningStillReleasesLayer() {
+        var r = router([.init(slot: 0, keyRange: 0...127, transpose: 0)])
+        _ = r.process(.noteOn(channel: 0, note: 60, velocity: 100))
+        r.learning = true
+        let out = r.process(.noteOff(channel: 0, note: 60))
+        #expect(out.contains(.layer(slot: 0, event: .noteOff(channel: 0, note: 60))))
+        #expect(out.contains(.control(.note(channel: 0, number: 60), value: 0)))
+        #expect(r.busySlots.isEmpty)
+    }
+
+    @Test func noteHeldBeforeBindingStillReleasesLayer() {
+        var r = router([.init(slot: 0, keyRange: 0...127, transpose: 0)])
+        _ = r.process(.noteOn(channel: 0, note: 60, velocity: 100))
+        r.boundSources = [.note(channel: 0, number: 60)]
+        #expect(r.process(.noteOff(channel: 0, note: 60)).contains(.layer(slot: 0, event: .noteOff(channel: 0, note: 60))))
+        #expect(r.busySlots.isEmpty)
+    }
+
+    @Test func multiWordUMPDataWordsAreNotEvents() {
+        // SysEx7 (type 3, 2 words) whose 2nd word starts with 0x2_ would look like a Note On if parsed alone.
+        let words: [UInt32] = [0x3006_7E7F, 0x2090_3C64, 0x2080_3C00]
+        #expect(MIDIEvent.events(ump: words) == [.other, .noteOff(channel: 0, note: 60)])
+        // 128-bit (type 5) message: 4 words, only the first is a message head.
+        #expect(MIDIEvent.events(ump: [0x5000_0000, 0x2090_3C64, 0x2090_3C64, 0x2090_3C64]) == [.other])
+        #expect(MIDIEvent.events(ump: [0x2090_3C64, 0x2090_3E64]).count == 2)
+    }
+
     @Test func setLayersWithoutSustainSendsNothing() {
         var r = router([.init(slot: 0, keyRange: 0...127, transpose: 0)])
         #expect(r.setLayers([.init(slot: 1, keyRange: 0...127, transpose: 0)]).isEmpty)
