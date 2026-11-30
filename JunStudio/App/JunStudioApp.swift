@@ -56,6 +56,10 @@ struct JunStudioApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     @MainActor var state: AppState?
 
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        MainActor.assumeIsolated { SingleInstall.enforce() }
+    }
+
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         MainActor.assumeIsolated {
             state?.saveSession()
