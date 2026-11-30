@@ -8,12 +8,12 @@
       "parts": [
         {
           "name": "Verse",
-          "patch": "dev-pad",
+          "patch": "Warm Pad",
           "overrides": {}
         },
         {
           "name": "Chorus",
-          "patch": "dev-piano",
+          "patch": "Felt Piano",
           "overrides": {}
         }
       ]
@@ -25,17 +25,17 @@
       "parts": [
         {
           "name": "Verse",
-          "patch": "dev-piano",
+          "patch": "Felt Piano",
           "overrides": {}
         },
         {
           "name": "Chorus",
-          "patch": "dev-strings",
+          "patch": "String Pad",
           "overrides": {}
         },
         {
           "name": "Bridge",
-          "patch": "dev-pad",
+          "patch": "Warm Pad",
           "overrides": {}
         }
       ]
@@ -47,17 +47,17 @@
       "parts": [
         {
           "name": "Intro",
-          "patch": "dev-pad",
+          "patch": "Warm Pad",
           "overrides": {}
         },
         {
           "name": "Verse",
-          "patch": "dev-piano",
+          "patch": "Felt Piano",
           "overrides": {}
         },
         {
           "name": "Chorus",
-          "patch": "dev-strings",
+          "patch": "String Pad",
           "overrides": {}
         }
       ]

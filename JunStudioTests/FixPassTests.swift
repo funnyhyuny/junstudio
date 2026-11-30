@@ -98,7 +98,7 @@ import JunStudioCore
         await settle()
         let expected = s.library[s.currentPart!.patch]!.category
         #expect(s.layerInfos.first?.category == expected)
-        #expect(s.layerInfos.first?.name.lowercased().contains(s.currentPart!.patch.replacingOccurrences(of: "dev-", with: "")) == true)
+        #expect(s.layerInfos.first?.name.lowercased().contains(s.currentPart!.patch.replacingOccurrences(of: "dev-", with: "").lowercased()) == true)
     }
 
     // I5: applying the settings sheet must not undo learn/calibration done meanwhile.
