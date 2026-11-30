@@ -307,7 +307,10 @@ final class TempoClock: Sendable {
         var unit: AVAudioUnit
         var useGM = false
         var backup = false
-        if FallbackSound.isAppleSampler(spec.component) && spec.state == nil {
+        let sf2 = FallbackSound.isAppleSampler(spec.component) ? BundledSampler.bank(in: spec.state) : nil
+        if sf2 != nil {
+            unit = AVAudioUnitSampler()
+        } else if FallbackSound.isAppleSampler(spec.component) && spec.state == nil {
             unit = AVAudioUnitSampler()
             useGM = true
         } else {
@@ -321,6 +324,10 @@ final class TempoClock: Sendable {
             }
         }
         engine.attach(unit)
+        if let sf2, let s = unit as? AVAudioUnitSampler {
+            // Missing or broken sample bank: same-kind GM sound, marked as backup.
+            do { try BundledSampler.load(s, sf2) } catch { useGM = true; backup = true }
+        }
         if useGM, let s = unit as? AVAudioUnitSampler { try? FallbackSound.load(s, category) }
         let slot = LayerSlot(id: nextSlotID, patchName: patch.name, layerIndex: i, category: category, isBackup: backup, spec: spec, unit: unit)
         nextSlotID += 1

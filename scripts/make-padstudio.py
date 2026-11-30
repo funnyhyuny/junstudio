@@ -3,7 +3,7 @@
 
 Single source of truth. Writes:
   JunStudio/Engine/PadSynthPresets.swift      oscillator recipes the synth plays
-  JunStudio/Resources/Patches/ps-*.json        29 single sounds + 20 layer/split sets
+  JunStudio/Resources/Patches/ps-*.json        single sounds + layer/split sets (sampled pianos use the Apple sampler)
 
 Usage: python3 scripts/make-padstudio.py
 """
@@ -91,21 +91,65 @@ PRESETS = [
          p=dict(volume=.75, cutoff=.25, resonance=.5, attack=.01, release=.15, chorus=0, motion=0, delay=0, reverb=.05, shimmer=0)),
     dict(name="808 Sub", cat="synth-bass", osc=[("sine", -1, 0, .9), ("triangle", -1, 0, .15)], dec=1.5, sus=0,
          p=dict(volume=.85, cutoff=.35, resonance=0, attack=.01, release=.4, chorus=0, motion=0, delay=0, reverb=0, shimmer=0)),
+    # 추가: 스트링·브라스
+    dict(name="Slow Strings", cat="strings", osc=[("saw", 0, -8, .4), ("saw", 0, 0, .4), ("saw", 0, 8, .4), ("triangle", -1, 0, .2)], dec=1, sus=1,
+         p=dict(volume=.75, cutoff=.4, resonance=.05, attack=.7, release=.7, chorus=.6, motion=.1, delay=.05, reverb=.7, shimmer=.1)),
+    dict(name="Bright Strings", cat="strings", osc=[("saw", 0, -6, .45), ("saw", 0, 6, .45), ("square", 1, 0, .1)], dec=1, sus=1,
+         p=dict(volume=.7, cutoff=.6, resonance=.1, attack=.35, release=.5, chorus=.5, motion=.05, delay=.05, reverb=.55, shimmer=.05)),
+    dict(name="Low Strings", cat="strings", osc=[("saw", -1, -6, .45), ("saw", -1, 6, .45), ("saw", 0, 0, .25)], dec=1, sus=1,
+         p=dict(volume=.75, cutoff=.3, resonance=.05, attack=.45, release=.55, chorus=.4, motion=.05, delay=0, reverb=.6, shimmer=0)),
+    dict(name="Shimmer Strings", cat="strings", osc=[("saw", 0, -9, .35), ("saw", 0, 9, .35), ("triangle", 1, 0, .25)], dec=1, sus=1,
+         p=dict(volume=.75, cutoff=.5, resonance=.05, attack=.6, release=.75, chorus=.6, motion=.15, delay=.2, reverb=.8, shimmer=.6)),
+    dict(name="Horn Swell", cat="synth-lead", osc=[("saw", 0, -6, .5), ("saw", 0, 6, .5), ("triangle", -1, 0, .3)], dec=.8, sus=.85,
+         p=dict(volume=.7, cutoff=.35, resonance=.15, attack=.45, release=.4, chorus=.3, motion=0, delay=.05, reverb=.55, shimmer=0)),
+    # 추가: 오르간·EP
+    dict(name="Rock Organ", cat="organ", osc=[("sine", -1, 0, .4), ("sine", 0, 0, .5), ("sine", 0, 702, .35), ("sine", 1, 0, .35), ("square", 1, 0, .08)],
+         dec=1, sus=1, rate=6.5,
+         p=dict(volume=.7, cutoff=.85, resonance=0, attack=.01, release=.08, chorus=.6, motion=.05, delay=0, reverb=.2, shimmer=0)),
+    dict(name="Church Organ", cat="organ", osc=[("sine", -1, 0, .5), ("sine", 0, 0, .5), ("sine", 1, 0, .4), ("square", 0, 0, .12), ("sine", 2, 0, .15)],
+         dec=1, sus=1,
+         p=dict(volume=.7, cutoff=.6, resonance=0, attack=.1, release=.35, chorus=.1, motion=0, delay=0, reverb=.8, shimmer=0)),
+    dict(name="Tine EP", cat="ep", osc=[("sine", 0, 0, .7), ("sine", 2, 4, .12), ("triangle", 3, 0, .04)], dec=2.5, sus=.2,
+         p=dict(volume=.8, cutoff=.7, resonance=0, attack=.01, release=.3, chorus=.5, motion=0, delay=.15, reverb=.35, shimmer=0)),
+    dict(name="Dark EP", cat="ep", osc=[("sine", 0, 0, .75), ("triangle", 1, 0, .15)], dec=2, sus=.3,
+         p=dict(volume=.85, cutoff=.35, resonance=0, attack=.02, release=.3, chorus=.4, motion=0, delay=.1, reverb=.45, shimmer=0)),
+    dict(name="Glass Bells", cat="ep", osc=[("sine", 1, 0, .5), ("sine", 3, 0, .2), ("sine", 2, 702, .1)], dec=3, sus=0,
+         p=dict(volume=.7, cutoff=.8, resonance=0, attack=.01, release=.6, chorus=.3, motion=0, delay=.35, reverb=.75, shimmer=.4)),
+    # 추가: 신스·패드
+    dict(name="Poly Synth", cat="synth-lead", osc=[("saw", 0, -8, .45), ("saw", 0, 8, .45), ("square", -1, 0, .2)], dec=.5, sus=.7,
+         p=dict(volume=.7, cutoff=.55, resonance=.15, attack=.03, release=.3, chorus=.9, motion=0, delay=.2, reverb=.45, shimmer=0)),
+    dict(name="Chime Pluck", cat="synth-lead", osc=[("triangle", 1, 0, .5), ("sine", 2, 0, .2), ("square", 0, 3, .1)], dec=.5, sus=0,
+         p=dict(volume=.7, cutoff=.7, resonance=.1, attack=.01, release=.4, chorus=.3, motion=0, delay=.5, reverb=.6, shimmer=.3)),
+    dict(name="Juno Pad", cat="pad", osc=[("saw", 0, -10, .45), ("saw", 0, 10, .45), ("square", -1, 0, .2)], dec=1, sus=1,
+         p=dict(volume=.75, cutoff=.45, resonance=.1, attack=.5, release=.6, chorus=1, motion=.15, delay=.1, reverb=.6, shimmer=.1)),
+    dict(name="Ocean Pad", cat="pad", osc=[("sine", 0, 0, .6), ("triangle", 0, 7, .4), ("sine", -1, 0, .3)], dec=1, sus=1, rate=.05,
+         p=dict(volume=.8, cutoff=.45, resonance=.1, attack=.75, release=.85, chorus=.5, motion=.6, delay=.25, reverb=.85, shimmer=.3)),
+    dict(name="Bright Hope Pad", cat="pad", osc=[("saw", 0, -6, .4), ("triangle", 0, 6, .4), ("sine", 1, 0, .25)], dec=1, sus=1,
+         p=dict(volume=.75, cutoff=.65, resonance=.05, attack=.5, release=.7, chorus=.5, motion=.15, delay=.2, reverb=.75, shimmer=.5)),
+]
+
+# 샘플 피아노 (Resources/Pianos, scripts/fetch-pianos.sh). Apple 샘플러가 SF2를 연주한다.
+GRAND, UPRIGHT = "YDP-GrandPiano-20160804.sf2", "UprightPianoKW-20220221.sf2"
+SAMPLED = [
+    dict(name="Grand Piano", cat="piano", sf2=GRAND, p=dict(volume=.9, delay=.05, reverb=.35, shimmer=0)),
+    dict(name="Grand Piano Ambient", cat="piano", sf2=GRAND, p=dict(volume=.85, delay=.3, reverb=.85, shimmer=0)),
+    dict(name="Upright Piano", cat="piano", sf2=UPRIGHT, p=dict(volume=.9, delay=.05, reverb=.45, shimmer=0)),
+    dict(name="Upright Piano Ambient", cat="piano", sf2=UPRIGHT, p=dict(volume=.85, delay=.35, reverb=.85, shimmer=0)),
 ]
 
 SPLIT = 60  # C4: left hand below, right hand from here
 SETS = [
-    ("Morning Light", [dict(s="Bright Piano"), dict(s="Warm Pad", over=dict(volume=.5))]),
-    ("Piano & Strings", [dict(s="Bright Piano"), dict(s="String Pad", over=dict(volume=.55))]),
-    ("Felt & Air", [dict(s="Felt Piano"), dict(s="Soft Air", over=dict(volume=.6))]),
+    ("Morning Light", [dict(s="Grand Piano"), dict(s="Warm Pad", over=dict(volume=.5))]),
+    ("Piano & Strings", [dict(s="Grand Piano"), dict(s="String Pad", over=dict(volume=.55))]),
+    ("Felt & Air", [dict(s="Upright Piano"), dict(s="Soft Air", over=dict(volume=.6))]),
     ("Keys & Shimmer", [dict(s="Electric Keys"), dict(s="Shimmer Pad", over=dict(volume=.5))]),
     ("Open Heaven", [dict(s="Cathedral Pad"), dict(s="Shimmer Pad", over=dict(volume=.45)), dict(s="Bell Keys", lo=72, over=dict(volume=.4))]),
-    ("Prayer Room", [dict(s="Prayer Ambient"), dict(s="Felt Piano", over=dict(volume=.5, reverb=.75))]),
+    ("Prayer Room", [dict(s="Prayer Ambient"), dict(s="Upright Piano", over=dict(volume=.5, reverb=.75))]),
     ("Atmosphere Wash", [dict(s="Swell Riser", over=dict(attack=.75)), dict(s="Glass Pad", over=dict(volume=.45)), dict(s="Soft Air", over=dict(volume=.5))]),
     ("Ambient Lead Wash", [dict(s="Soft Lead"), dict(s="Prayer Ambient", over=dict(volume=.5))]),
     ("Pluck & Pad", [dict(s="Pluck"), dict(s="Warm Pad", over=dict(volume=.45))]),
     ("Pulse Drive", [dict(s="Pulse Pad", lo=SPLIT), dict(s="Sub Bass", hi=SPLIT - 1)]),
-    ("Split - Bass | Piano", [dict(s="Sub Bass", hi=SPLIT - 1), dict(s="Bright Piano", lo=SPLIT)]),
+    ("Split - Bass | Piano", [dict(s="Sub Bass", hi=SPLIT - 1), dict(s="Grand Piano", lo=SPLIT)]),
     ("Split - Bass | Pad", [dict(s="Analog Bass", hi=SPLIT - 1), dict(s="Warm Pad", lo=SPLIT)]),
     ("Split - 808 | Pluck", [dict(s="808 Sub", hi=SPLIT - 1), dict(s="Pluck", lo=SPLIT), dict(s="Soft Air", lo=SPLIT, over=dict(volume=.45))]),
     ("Gospel Stack", [dict(s="Gospel Organ"), dict(s="Sub Bass", hi=SPLIT - 1, over=dict(volume=.6))]),
@@ -115,6 +159,15 @@ SETS = [
     ("Bell Choir", [dict(s="Bell Keys"), dict(s="Choir Pad", over=dict(volume=.6))]),
     ("Glass & Pulse", [dict(s="Glass Pad"), dict(s="Pulse Pad", over=dict(volume=.45))]),
     ("Dark Intro", [dict(s="Dark Drone"), dict(s="Ambient Keys", over=dict(volume=.6))]),
+    ("Grand & Slow Strings", [dict(s="Grand Piano"), dict(s="Slow Strings", over=dict(volume=.5))]),
+    ("Grand Ambient Wash", [dict(s="Grand Piano Ambient"), dict(s="Cathedral Pad", over=dict(volume=.45))]),
+    ("Upright & Ocean", [dict(s="Upright Piano"), dict(s="Ocean Pad", over=dict(volume=.5))]),
+    ("Grand & Juno", [dict(s="Grand Piano"), dict(s="Juno Pad", over=dict(volume=.45))]),
+    ("Tine EP & Pad", [dict(s="Tine EP"), dict(s="Warm Pad", over=dict(volume=.45))]),
+    ("Dark EP & Air", [dict(s="Dark EP"), dict(s="Soft Air", over=dict(volume=.55))]),
+    ("Strings & Pad", [dict(s="Slow Strings"), dict(s="Warm Pad", over=dict(volume=.5))]),
+    ("Shimmer Strings Wash", [dict(s="Shimmer Strings"), dict(s="Bright Hope Pad", over=dict(volume=.45))]),
+    ("Church Organ & Strings", [dict(s="Church Organ"), dict(s="Low Strings", over=dict(volume=.5))]),
 ]
 
 # Mirrors SoundCategory.defaultButtons in JunStudioCore.
@@ -126,7 +179,7 @@ BUTTONS = {
 }
 KEYS_BUS = {"piano", "ep", "organ"}
 PADS_BUS = {"pad", "strings", "drone", "arp"}
-BY_NAME = {p["name"]: p for p in PRESETS}
+BY_NAME = {p["name"]: p for p in PRESETS + SAMPLED}
 
 
 def r(x, n=3):
@@ -137,9 +190,14 @@ def layer_json(layer):
     pre = BY_NAME[layer["s"]]
     p = {**pre["p"], **layer.get("over", {})}
     cat = pre["cat"]
-    state = {"preset": pre["name"], "params": {k: r(p[k]) for k in PARAMS}}
+    if "sf2" in pre:
+        component = {"type": "aumu", "subtype": "samp", "manufacturer": "appl"}
+        state = {"sf2": pre["sf2"], "program": 0}
+    else:
+        component = {"type": "aumu", "subtype": "pdst", "manufacturer": "JunS"}
+        state = {"preset": pre["name"], "params": {k: r(p[k]) for k in PARAMS}}
     out = {
-        "component": {"type": "aumu", "subtype": "pdst", "manufacturer": "JunS"},
+        "component": component,
         "state": base64.b64encode(plistlib.dumps(state, fmt=plistlib.FMT_BINARY)).decode(),
         "keyRange": [layer.get("lo", 0), layer.get("hi", 127)],
         "transpose": 0,
@@ -150,7 +208,9 @@ def layer_json(layer):
         "category": cat,
     }
     # MOD (pads) speeds up the filter motion; LESLIE FAST (organ) deepens the chorus.
-    if BUTTONS[cat][0] == "MOD":
+    if "sf2" in pre:
+        pass
+    elif BUTTONS[cat][0] == "MOD":
         out["buttonParams"] = {"0": {"parameter": PARAMS.index("motion"), "off": r(p["motion"]), "on": r(max(p["motion"], .7))}}
     elif BUTTONS[cat][0] == "LESLIE FAST":
         out["buttonParams"] = {"0": {"parameter": PARAMS.index("chorus"), "off": r(p["chorus"]), "on": 1.0}}
@@ -162,9 +222,11 @@ def patch_json(name, layers):
     macros = []
     for i, (_, p, cat) in enumerate(built):
         # Knob 8 SYNTH TONE moves the cutoff around this layer's own value (knob centre = the patch as designed).
+        if cat in KEYS_BUS or "cutoff" not in p:
+            continue
         c = p["cutoff"]
         d = min(c, 1 - c, .4)
-        if cat not in KEYS_BUS and d > .01:
+        if d > .01:
             macros.append({"knob": 8, "layer": i, "parameter": PARAMS.index("cutoff"), "min": r(c - d), "max": r(c + d)})
     shimmer = max([p["shimmer"] for _, p, cat in built if cat in PADS_BUS] or [0])
     knob_defaults = {"4": r(shimmer)}
@@ -208,19 +270,20 @@ def write_swift():
 
 
 def main():
-    assert len({p["name"] for p in PRESETS} | {n for n, _ in SETS}) == len(PRESETS) + len(SETS), "duplicate names"
+    singles = PRESETS + SAMPLED
+    assert len({p["name"] for p in singles} | {n for n, _ in SETS}) == len(singles) + len(SETS), "duplicate names"
     for p in PRESETS:
         assert 1 <= len(p["osc"]) <= 8 and p["cat"] in BUTTONS, p["name"]
         assert all(0 <= p["p"][k] <= 1 for k in p["p"]), p["name"]
     for f in os.listdir(PATCH_DIR):
         if f.startswith("ps-") and f.endswith(".json"):
             os.remove(os.path.join(PATCH_DIR, f))
-    for p in PRESETS:
+    for p in singles:
         write(f"ps-{slug(p['name'])}.json", patch_json(p["name"], [dict(s=p["name"])]))
     for name, layers in SETS:
         write(f"ps-set-{slug(name)}.json", patch_json(name, layers))
     write_swift()
-    print(f"{len(PRESETS)} sounds + {len(SETS)} sets -> {os.path.relpath(PATCH_DIR, ROOT)}; presets -> {os.path.relpath(SWIFT_OUT, ROOT)}")
+    print(f"{len(singles)} sounds + {len(SETS)} sets -> {os.path.relpath(PATCH_DIR, ROOT)}; presets -> {os.path.relpath(SWIFT_OUT, ROOT)}")
 
 
 def write(fname, obj):

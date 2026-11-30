@@ -1,0 +1,41 @@
+{
+  "name": "Slow Strings",
+  "category": "strings",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0KDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+ZmZmZmZmYjP+MzMzMzMzMjP9mZmZmZmZojP7mZmZmZmZojP6mZmZmZmZpcU2xvdyBTdHJpbmdzCA0UGygvNj1ETFZfaHF6gwAAAAAAAAEBAAAAAAAAABAAAAAAAAAAAAAAAAAAAACQ",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.7,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "strings"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.8
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.1,
+    "8": 0.5
+  }
+}

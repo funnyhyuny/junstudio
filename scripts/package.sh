@@ -6,6 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 BUILD="${BUILD_NUMBER:-1}"
 VERSION=$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' JunStudioCore/Sources/JunStudioCore/JunStudioCore.swift)
+scripts/fetch-pianos.sh
 xcodegen generate -q
 xcodebuild -project JunStudio.xcodeproj -scheme JunStudio -configuration Release -destination 'platform=macOS,arch=arm64' \
   -derivedDataPath build MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" build -quiet

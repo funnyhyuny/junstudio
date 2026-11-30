@@ -1,0 +1,41 @@
+{
+  "name": "Shimmer Strings",
+  "category": "strings",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoKCwwNDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+MzMzMzMzMjP+AAAAAAAAAjP8MzMzMzMzMjP+gAAAAAAAAjP6mZmZmZmZpfEA9TaGltbWVyIFN0cmluZ3MIDRQbKC82PURMVl9ocXqDAAAAAAAAAQEAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAJU=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.8,
+      "delaySend": 0.16,
+      "buttons": [
+        "OCTAVE",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "strings"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.1,
+      "max": 0.9
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.6,
+    "8": 0.5
+  }
+}

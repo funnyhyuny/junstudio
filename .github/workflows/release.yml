@@ -26,6 +26,13 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
+      # package.sh fetches the piano sound banks; keep the archives between runs.
+      - name: Cache piano samples
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/JunStudio-pianos
+          key: pianos-${{ hashFiles('scripts/fetch-pianos.sh') }}
+
       - name: Core tests
         run: swift test --package-path JunStudioCore
 

@@ -76,6 +76,12 @@ struct SettingsSheet: View {
                         }
                     }
                 }
+                Section("소리 출처") {
+                    Text("Grand Piano: YDP Grand Piano — Zenph Studios 샘플, FreePats (CC BY 3.0)")
+                    Text("Upright Piano: Upright Piano KW — FreePats (CC0)")
+                    Text("그 밖의 소리는 JunStudio 내장 신스로 만들었어요.")
+                }
+                .font(Theme.koLabel).foregroundStyle(Theme.textMuted)
             }
             .formStyle(.grouped)
         }

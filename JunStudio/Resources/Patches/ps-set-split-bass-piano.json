@@ -27,16 +27,16 @@
     {
       "component": {
         "type": "aumu",
-        "subtype": "pdst",
-        "manufacturer": "JunS"
+        "subtype": "samp",
+        "manufacturer": "appl"
       },
-      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP6mZmZmZmZojP+ZmZmZmZmYjAAAAAAAAAAAjP9MzMzMzMzNcQnJpZ2h0IFBpYW5vCA0UGygvNj1ETFZfaHF6gwAAAAAAAAEBAAAAAAAAABAAAAAAAAAAAAAAAAAAAACQ",
+      "state": "YnBsaXN0MDDSAQIDBFdwcm9ncmFtU3NmMhAAXxAbWURQLUdyYW5kUGlhbm8tMjAxNjA4MDQuc2YyCA0VGRsAAAAAAAABAQAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAOQ==",
       "keyRange": [
         60,
         127
       ],
       "transpose": 0,
-      "volumeDb": -1.9,
+      "volumeDb": -0.9,
       "reverbSend": 0.35,
       "delaySend": 0.04,
       "buttons": [

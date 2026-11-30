@@ -1,0 +1,41 @@
+{
+  "name": "Poly Synth",
+  "category": "synth-lead",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP564UeuFHrgjP+zMzMzMzM0jP+GZmZmZmZojAAAAAAAAAAAjP9MzMzMzMzMjP8MzMzMzMzNaUG9seSBTeW50aAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJc=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -3.1,
+      "reverbSend": 0.45,
+      "delaySend": 0.16,
+      "buttons": [
+        "OCTAVE",
+        "GLIDE",
+        "DELAY"
+      ],
+      "category": "synth-lead"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.15,
+      "max": 0.95
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.0,
+    "8": 0.5
+  }
+}

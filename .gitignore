@@ -10,3 +10,6 @@ DerivedData/
 docs/Screenshot*
 # iCloud conflict copies moved out of the source tree
 _icloud-duplicates/
+
+# Piano sound banks are fetched at build time (scripts/fetch-pianos.sh)
+JunStudio/Resources/Pianos/*.sf2

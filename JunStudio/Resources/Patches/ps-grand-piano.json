@@ -1,0 +1,32 @@
+{
+  "name": "Grand Piano",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "samp",
+        "manufacturer": "appl"
+      },
+      "state": "YnBsaXN0MDDSAQIDBFdwcm9ncmFtU3NmMhAAXxAbWURQLUdyYW5kUGlhbm8tMjAxNjA4MDQuc2YyCA0VGRsAAAAAAAABAQAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAOQ==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -0.9,
+      "reverbSend": 0.35,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ],
+      "category": "piano"
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}

@@ -10,15 +10,17 @@ import JunStudioCore
         return e
     }
 
+    /// Bundled patches made by scripts/make-padstudio.py: built-in synth or bundled SF2 piano layers.
     func padStudioPatches(_ lib: PatchLibrary) -> [Patch] {
-        lib.all.filter { $0.layers.allSatisfy { $0.component == PadSynth.component } }
+        lib.all.filter { $0.layers.allSatisfy { $0.component == PadSynth.component || BundledSampler.bank(in: $0.state) != nil } }
     }
 
     @Test func everyPadStudioPatchLoadsAndSounds() async throws {
         let lib = TestPatches.library()
         #expect(lib.problems.isEmpty)
         let patches = padStudioPatches(lib)
-        #expect(patches.count == 49)
+        #expect(patches.count >= 77)
+        #expect(lib.all.count >= 80)   // spec 6: 80 patches
         for p in patches {
             let e = try makeEngine()
             let rig = await e.loadRig(song: TestPatches.song([p.name]), index: 0, library: lib)
@@ -30,6 +32,12 @@ import JunStudioCore
             }
             let b = try e.renderOffline(seconds: 1.5)
             #expect(TestPatches.rms(b) > -60, "\(p.name) is silent")
+        }
+    }
+
+    @Test func sampledPianosAreBundled() {
+        for f in ["YDP-GrandPiano-20160804.sf2", "UprightPianoKW-20220221.sf2"] {
+            #expect(BundledSampler.url(f) != nil, "\(f) missing: run scripts/fetch-pianos.sh")
         }
     }
 

@@ -19,11 +19,15 @@ targets:
     platform: macOS
     sources:
       - path: JunStudio
-        excludes: [Resources/Patches, Resources/Patches/**, Resources/Drones, Resources/Drones/**]
+        excludes: [Resources/Patches, Resources/Patches/**, Resources/Drones, Resources/Drones/**, Resources/Pianos, Resources/Pianos/**]
       - path: JunStudio/Resources/Patches
         type: folder
         buildPhase: resources
       - path: JunStudio/Resources/Drones
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: JunStudio/Resources/Pianos
         type: folder
         buildPhase: resources
         optional: true

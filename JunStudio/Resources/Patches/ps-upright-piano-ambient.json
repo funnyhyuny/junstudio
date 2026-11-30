@@ -1,0 +1,32 @@
+{
+  "name": "Upright Piano Ambient",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "samp",
+        "manufacturer": "appl"
+      },
+      "state": "YnBsaXN0MDDSAQIDBFdwcm9ncmFtU3NmMhAAXxAbVXByaWdodFBpYW5vS1ctMjAyMjAyMjEuc2YyCA0VGRsAAAAAAAABAQAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAOQ==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.4,
+      "reverbSend": 0.85,
+      "delaySend": 0.28,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ],
+      "category": "piano"
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}
