@@ -170,6 +170,37 @@ SETS = [
     ("Church Organ & Strings", [dict(s="Church Organ"), dict(s="Low Strings", over=dict(volume=.5))]),
 ]
 
+# 아르페지오 (synth 내장 아르페지에이터, 템포는 곡을 따름). mode: up/down/updown · rate: 1/8, 1/16, 1/8T
+ARP_PARAMS = ["arpOn", "arpMode", "arpRate", "arpOctaves", "arpGate", "arpHalf"]   # PadParam 6...11
+ARP_MODES = {"up": 0, "down": 1, "updown": 2}
+ARP_RATES = {"1/8": 0, "1/16": 1, "1/8T": 2}
+
+
+def arp(base, mode, rate, octaves, gate, **over):
+    return dict(s=base, cat="arp", arp=dict(mode=mode, rate=rate, octaves=octaves, gate=gate), over=over)
+
+
+ARP_PLUCK = arp("Pluck", "up", "1/16", 2, .5)
+ARP_CHIME = arp("Chime Pluck", "updown", "1/8", 2, .6)
+ARP_GLASS = arp("Glass Bells", "up", "1/8T", 2, .7)
+ARP_JUNO = arp("Juno Pad", "up", "1/8", 2, .6, attack=.05, release=.25)
+ARPS = [
+    ("Arp Pluck 16th", ARP_PLUCK),
+    ("Arp Chime 8th", ARP_CHIME),
+    ("Arp Glass Triplet", ARP_GLASS),
+    ("Arp Poly Down", arp("Poly Synth", "down", "1/16", 1, .4, release=.2)),
+    ("Arp Soft Pulse", arp("Soft Lead", "up", "1/8", 1, .7, attack=.02)),
+    ("Arp Bright Run", arp("Bright Lead", "updown", "1/16", 3, .35, delay=.3)),
+    ("Arp Bell 16th", arp("Bell Keys", "up", "1/16", 2, .5)),
+    ("Arp Juno 8th", ARP_JUNO),
+]
+SETS += [
+    ("Arp Pluck & Warm Pad", [ARP_PLUCK, dict(s="Warm Pad", over=dict(volume=.45))]),
+    ("Arp Chime & Ocean", [ARP_CHIME, dict(s="Ocean Pad", over=dict(volume=.5))]),
+    ("Arp Glass & Cathedral", [ARP_GLASS, dict(s="Cathedral Pad", over=dict(volume=.45))]),
+    ("Arp Juno & Strings", [ARP_JUNO, dict(s="Slow Strings", over=dict(volume=.5))]),
+]
+
 # Mirrors SoundCategory.defaultButtons in JunStudioCore.
 BUTTONS = {
     "piano": ["OCTAVE", "BRIGHT", "SOFT"], "ep": ["TREMOLO", "DRIVE", "OCTAVE"],
@@ -189,13 +220,17 @@ def r(x, n=3):
 def layer_json(layer):
     pre = BY_NAME[layer["s"]]
     p = {**pre["p"], **layer.get("over", {})}
-    cat = pre["cat"]
+    cat = layer.get("cat", pre["cat"])
     if "sf2" in pre:
         component = {"type": "aumu", "subtype": "samp", "manufacturer": "appl"}
         state = {"sf2": pre["sf2"], "program": 0}
     else:
         component = {"type": "aumu", "subtype": "pdst", "manufacturer": "JunS"}
         state = {"preset": pre["name"], "params": {k: r(p[k]) for k in PARAMS}}
+        if "arp" in layer:
+            a = layer["arp"]
+            state["params"].update(arpOn=1.0, arpMode=float(ARP_MODES[a["mode"]]), arpRate=float(ARP_RATES[a["rate"]]),
+                                   arpOctaves=float(a["octaves"]), arpGate=r(a["gate"]), arpHalf=0.0)
     out = {
         "component": component,
         "state": base64.b64encode(plistlib.dumps(state, fmt=plistlib.FMT_BINARY)).decode(),
@@ -212,6 +247,8 @@ def layer_json(layer):
         pass
     elif BUTTONS[cat][0] == "MOD":
         out["buttonParams"] = {"0": {"parameter": PARAMS.index("motion"), "off": r(p["motion"]), "on": r(max(p["motion"], .7))}}
+    elif BUTTONS[cat][0] == "HALF TIME":
+        out["buttonParams"] = {"0": {"parameter": len(PARAMS) + ARP_PARAMS.index("arpHalf"), "off": 0.0, "on": 1.0}}
     elif BUTTONS[cat][0] == "LESLIE FAST":
         out["buttonParams"] = {"0": {"parameter": PARAMS.index("chorus"), "off": r(p["chorus"]), "on": 1.0}}
     return out, p, cat
@@ -271,7 +308,8 @@ def write_swift():
 
 def main():
     singles = PRESETS + SAMPLED
-    assert len({p["name"] for p in singles} | {n for n, _ in SETS}) == len(singles) + len(SETS), "duplicate names"
+    names = [p["name"] for p in singles] + [n for n, _ in SETS + ARPS]
+    assert len(set(names)) == len(names), "duplicate names"
     for p in PRESETS:
         assert 1 <= len(p["osc"]) <= 8 and p["cat"] in BUTTONS, p["name"]
         assert all(0 <= p["p"][k] <= 1 for k in p["p"]), p["name"]
@@ -280,10 +318,12 @@ def main():
             os.remove(os.path.join(PATCH_DIR, f))
     for p in singles:
         write(f"ps-{slug(p['name'])}.json", patch_json(p["name"], [dict(s=p["name"])]))
+    for name, layer in ARPS:
+        write(f"ps-{slug(name)}.json", patch_json(name, [layer]))
     for name, layers in SETS:
         write(f"ps-set-{slug(name)}.json", patch_json(name, layers))
     write_swift()
-    print(f"{len(singles)} sounds + {len(SETS)} sets -> {os.path.relpath(PATCH_DIR, ROOT)}; presets -> {os.path.relpath(SWIFT_OUT, ROOT)}")
+    print(f"{len(singles)} sounds + {len(ARPS)} arps + {len(SETS)} sets -> {os.path.relpath(PATCH_DIR, ROOT)}; presets -> {os.path.relpath(SWIFT_OUT, ROOT)}")
 
 
 def write(fname, obj):

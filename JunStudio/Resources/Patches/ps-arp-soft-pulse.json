@@ -1,0 +1,48 @@
+{
+  "name": "Arp Soft Pulse",
+  "category": "arp",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDGFZwYXJhbXNWcHJlc2V03AQFBgcICQoLDA0ODxARERISERMUFREWF1dhcnBHYXRlV2FycEhhbGZXYXJwTW9kZVphcnBPY3RhdmVzVWFycE9uV2FycFJhdGVWYXR0YWNrVmNob3J1c1ZjdXRvZmZWbW90aW9uV3JlbGVhc2VZcmVzb25hbmNlIz/mZmZmZmZmIwAAAAAAAAAAIz/wAAAAAAAAIz+UeuFHrhR7Iz/ZmZmZmZmaIz/hmZmZmZmaIz/WZmZmZmZmIz+5mZmZmZmaWVNvZnQgTGVhZAgNFBs0PERMV11lbHN6gYmTnKWut8DJ0tsAAAAAAAABAQAAAAAAAAAZAAAAAAAAAAAAAAAAAAAA5Q==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.5,
+      "delaySend": 0.32,
+      "buttons": [
+        "HALF TIME",
+        "DELAY",
+        "LOW CUT"
+      ],
+      "category": "arp",
+      "buttonParams": {
+        "0": {
+          "parameter": 11,
+          "off": 0.0,
+          "on": 1.0
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.15,
+      "max": 0.95
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.1,
+    "8": 0.5
+  }
+}

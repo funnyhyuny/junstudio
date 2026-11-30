@@ -20,11 +20,32 @@ enum PadSynth {
     static func register() { _ = registration }
 }
 
-/// AU parameter addresses (patch `macros` / `buttonParams` refer to these numbers). All 0...1.
+/// AU parameter addresses (patch `macros` / `buttonParams` refer to these numbers).
 enum PadParam: Int, CaseIterable {
+    /// Sound, 0...1.
     case cutoff, resonance, attack, release, chorus, motion
-    static let count = 6
+    /// Arpeggiator (spec 5.2.1): on 0/1, mode `ArpMode`, rate `ArpRate`, octaves 1...3, gate 0.1...1, HALF TIME 0/1.
+    case arpOn, arpMode, arpRate, arpOctaves, arpGate, arpHalf
+    static let count = 12
     var id: String { String(describing: self) }
+
+    var range: ClosedRange<Float> {
+        switch self {
+        case .arpMode, .arpRate: 0...2
+        case .arpOctaves: 1...3
+        case .arpGate: 0.1...1
+        default: 0...1
+        }
+    }
+
+    /// Value before a preset sets it (arpeggiator off, 1/16, one octave, half gate).
+    var initial: Float {
+        switch self {
+        case .arpRate, .arpOctaves: 1
+        case .arpGate: 0.5
+        default: 0
+        }
+    }
 }
 
 enum PadWave: Sendable { case sine, triangle, saw, square }
@@ -68,7 +89,7 @@ final class PadSynthAU: AUAudioUnit {
         busArray = AUAudioUnitBusArray(audioUnit: self, busType: .output, busses: [outputBus])
         tree = AUParameterTree.createTree(withChildren: PadParam.allCases.map {
             AUParameterTree.createParameter(withIdentifier: $0.id, name: $0.id, address: AUParameterAddress($0.rawValue),
-                                            min: 0, max: 1, unit: .generic, unitName: nil,
+                                            min: $0.range.lowerBound, max: $0.range.upperBound, unit: .generic, unitName: nil,
                                             flags: [.flag_IsReadable, .flag_IsWritable], valueStrings: nil, dependentParameters: nil)
         })
         let k = kernel
@@ -86,6 +107,7 @@ final class PadSynthAU: AUAudioUnit {
 
     private func loadPreset(_ i: Int) {
         kernel.presetIndex = i
+        for p in PadParam.allCases { tree.parameter(withAddress: AUParameterAddress(p.rawValue))?.value = p.initial }
         for (a, v) in PadPresets.all[i].defaults.enumerated() {
             tree.parameter(withAddress: AUParameterAddress(a))?.value = AUValue(v)
         }
@@ -175,6 +197,18 @@ final class PadKernel: @unchecked Sendable {
     private var z1 = SIMD2<Float>(), z2 = SIMD2<Float>()
     private var b0: Float = 1, b1: Float = 0, b2: Float = 0, a1: Float = 0, a2: Float = 0
 
+    // Arpeggiator: held keys (ascending) and the step clock, in samples
+    private static let arpMax = 16
+    private let arpHeld = UnsafeMutablePointer<UInt8>.allocate(capacity: arpMax)
+    private let arpDown = UnsafeMutablePointer<Bool>.allocate(capacity: arpMax)
+    private var arpCount = 0
+    private var arpStep = 0
+    private var arpCounter: Float = 0
+    private var arpOff: Float = 0
+    private var arpNote: UInt8 = 0
+    private var arpSounding = false
+    private var arpVel: UInt8 = 100
+
     init() {
         let all = PadPresets.all
         presetCount = all.count
@@ -191,14 +225,21 @@ final class PadKernel: @unchecked Sendable {
         }
         voices.initialize(repeating: Voice(), count: Self.maxVoices)
         params.initialize(repeating: 0, count: PadParam.count)
+        for p in PadParam.allCases { params[p.rawValue] = p.initial }
+        arpHeld.initialize(repeating: 0, count: Self.arpMax)
+        arpDown.initialize(repeating: false, count: Self.arpMax)
     }
 
     deinit {
         infos.deallocate(); oscs.deallocate(); voices.deallocate(); params.deallocate()
+        arpHeld.deallocate(); arpDown.deallocate()
         chorusBuf?.deallocate(); outBuf?.deallocate()
     }
 
-    func setParam(_ i: Int, _ v: Float) { if i >= 0 && i < PadParam.count { params[i] = min(max(v, 0), 1) } }
+    func setParam(_ i: Int, _ v: Float) {
+        guard let p = PadParam(rawValue: i) else { return }
+        params[i] = min(max(v, p.range.lowerBound), p.range.upperBound)
+    }
     func param(_ i: Int) -> Float { i >= 0 && i < PadParam.count ? params[i] : 0 }
 
     func prepare(sampleRate: Double, maxFrames: Int) {
@@ -212,6 +253,7 @@ final class PadKernel: @unchecked Sendable {
         outBuf!.initialize(repeating: 0, count: maxFrames * 2)
         for i in 0..<Self.maxVoices { voices[i].active = false }
         z1 = .zero; z2 = .zero; writePos = 0; pedal = false; smoothCut = -1
+        arpCount = 0; arpSounding = false
     }
 
     // MARK: Render
@@ -260,19 +302,89 @@ final class PadKernel: @unchecked Sendable {
         }
     }
 
+    private var arpOn: Bool { params[PadParam.arpOn.rawValue] >= 0.5 }
+
     private func midi(_ status: UInt8, _ d1: UInt8, _ d2: UInt8) {
         switch status & 0xF0 {
-        case 0x90 where d2 > 0: noteOn(d1, d2)
-        case 0x80, 0x90: noteOff(d1)
+        case 0x90 where d2 > 0: if arpOn { arpPress(d1, d2) } else { noteOn(d1, d2) }
+        case 0x80, 0x90: if arpOn { arpRelease(d1) } else { noteOff(d1) }
         case 0xB0:
             if d1 == 64 {
                 pedal = d2 >= 64
-                if !pedal { for i in 0..<Self.maxVoices where voices[i].active && voices[i].sustained { release(i) } }
+                if !pedal {
+                    for i in 0..<Self.maxVoices where voices[i].active && voices[i].sustained { release(i) }
+                    for i in stride(from: arpCount - 1, through: 0, by: -1) where !arpDown[i] { arpRemove(at: i) }
+                }
             } else if d1 == 120 || d1 == 123 {
+                arpCount = 0
                 for i in 0..<Self.maxVoices where voices[i].active { release(i, seconds: d1 == 120 ? 0.01 : nil) }
             }
         default:
             break
+        }
+    }
+
+    // MARK: Arpeggiator (spec 5.2.1)
+
+    private func arpPress(_ n: UInt8, _ vel: UInt8) {
+        arpVel = vel
+        var i = 0
+        while i < arpCount && arpHeld[i] < n { i += 1 }
+        if i < arpCount && arpHeld[i] == n { arpDown[i] = true; return }
+        guard arpCount < Self.arpMax else { return }
+        if arpCount == 0 { arpStep = 0; arpCounter = 0 }   // first key = beat 1
+        var j = arpCount
+        while j > i { arpHeld[j] = arpHeld[j - 1]; arpDown[j] = arpDown[j - 1]; j -= 1 }
+        arpHeld[i] = n; arpDown[i] = true
+        arpCount += 1
+    }
+
+    private func arpRelease(_ n: UInt8) {
+        for i in 0..<arpCount where arpHeld[i] == n {
+            if pedal { arpDown[i] = false } else { arpRemove(at: i) }
+            return
+        }
+    }
+
+    private func arpRemove(at i: Int) {
+        var j = i
+        while j + 1 < arpCount { arpHeld[j] = arpHeld[j + 1]; arpDown[j] = arpDown[j + 1]; j += 1 }
+        arpCount -= 1
+    }
+
+    /// Releases voices of note `n` now, ignoring the pedal (arpeggiated steps end on their own).
+    private func releaseNote(_ n: UInt8) {
+        for i in 0..<Self.maxVoices where voices[i].active && voices[i].note == n && voices[i].stage != 2 { release(i) }
+    }
+
+    /// One sample of the arpeggiator clock. `stepSamples` follows tempo, rate and HALF TIME.
+    @inline(__always) private func arpTick(stepSamples: Float) {
+        guard arpOn else {
+            if arpSounding { releaseNote(arpNote); arpSounding = false }
+            arpCount = 0
+            return
+        }
+        if arpCount == 0 {
+            if arpSounding { releaseNote(arpNote); arpSounding = false }
+            return
+        }
+        if arpCounter <= 0 {
+            if arpSounding { releaseNote(arpNote); arpSounding = false }
+            let mode = ArpMode(rawValue: Int(params[PadParam.arpMode.rawValue].rounded())) ?? .up
+            let octaves = Int(params[PadParam.arpOctaves.rawValue].rounded())
+            if let n = ArpPattern.note(step: arpStep, held: UnsafeBufferPointer(start: arpHeld, count: arpCount), mode: mode, octaves: octaves) {
+                noteOn(n, arpVel)
+                arpNote = n
+                arpSounding = true
+                arpOff = params[PadParam.arpGate.rawValue] * stepSamples
+            }
+            arpStep += 1
+            arpCounter += stepSamples
+        }
+        arpCounter -= 1
+        if arpSounding {
+            arpOff -= 1
+            if arpOff <= 0 { releaseNote(arpNote); arpSounding = false }
         }
     }
 
@@ -374,8 +486,12 @@ final class PadKernel: @unchecked Sendable {
         let baseDelay = SIMD2<Float>(0.012, 0.019) * sr
         let depth = 0.003 * sr
         let len = Float(chorusLen)
+        let rate = ArpRate(rawValue: Int(params[PadParam.arpRate.rawValue].rounded())) ?? .sixteenth
+        let stepSamples = max(1, Float(ArpPattern.stepSeconds(tempo: tempo, rate: rate,
+                                                              halfTime: params[PadParam.arpHalf.rawValue] >= 0.5)) * sr)
 
         for i in 0..<n {
+            arpTick(stepSamples: stepSamples)
             if i & 31 == 0 {   // filter and LFO move every 32 samples
                 lfoPhase += lfoHz * 32 / sr
                 if lfoPhase >= 1 { lfoPhase -= floorf(lfoPhase) }

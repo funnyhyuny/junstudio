@@ -1,0 +1,48 @@
+{
+  "name": "Arp Pluck 16th",
+  "category": "arp",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDGFZwYXJhbXNWcHJlc2V03AQFBgcICQoLDA0ODxARERITExQVFhEVF1dhcnBHYXRlV2FycEhhbGZXYXJwTW9kZVphcnBPY3RhdmVzVWFycE9uV2FycFJhdGVWYXR0YWNrVmNob3J1c1ZjdXRvZmZWbW90aW9uV3JlbGVhc2VZcmVzb25hbmNlIz/gAAAAAAAAIwAAAAAAAAAAI0AAAAAAAAAAIz/wAAAAAAAAIz+EeuFHrhR7Iz/TMzMzMzMzIz/hmZmZmZmaIz/QAAAAAAAAVVBsdWNrCA0UGzQ8RExXXWVsc3qBiZOcpa63wMnS2wAAAAAAAAEBAAAAAAAAABkAAAAAAAAAAAAAAAAAAADh",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.45,
+      "delaySend": 0.36,
+      "buttons": [
+        "HALF TIME",
+        "DELAY",
+        "LOW CUT"
+      ],
+      "category": "arp",
+      "buttonParams": {
+        "0": {
+          "parameter": 11,
+          "off": 0.0,
+          "on": 1.0
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.15,
+      "max": 0.95
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.1,
+    "8": 0.5
+  }
+}

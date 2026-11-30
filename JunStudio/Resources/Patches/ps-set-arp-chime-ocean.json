@@ -1,0 +1,84 @@
+{
+  "name": "Arp Chime & Ocean",
+  "category": "arp",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDGVZwYXJhbXNWcHJlc2V03AQFBgcICQoLDA0ODxAREhITERQVFhEXGFdhcnBHYXRlV2FycEhhbGZXYXJwTW9kZVphcnBPY3RhdmVzVWFycE9uV2FycFJhdGVWYXR0YWNrVmNob3J1c1ZjdXRvZmZWbW90aW9uV3JlbGVhc2VZcmVzb25hbmNlIz/jMzMzMzMzIwAAAAAAAAAAI0AAAAAAAAAAIz/wAAAAAAAAIz+EeuFHrhR7Iz/TMzMzMzMzIz/mZmZmZmZmIz/ZmZmZmZmaIz+5mZmZmZmaW0NoaW1lIFBsdWNrCA0UGzQ8RExXXWVsc3qBiZOcpa63wMnS2+QAAAAAAAABAQAAAAAAAAAaAAAAAAAAAAAAAAAAAAAA8A==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -3.1,
+      "reverbSend": 0.6,
+      "delaySend": 0.4,
+      "buttons": [
+        "HALF TIME",
+        "DELAY",
+        "LOW CUT"
+      ],
+      "category": "arp",
+      "buttonParams": {
+        "0": {
+          "parameter": 11,
+          "off": 0.0,
+          "on": 1.0
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+gAAAAAAAAjP+AAAAAAAAAjP9zMzMzMzM0jP+MzMzMzMzMjP+szMzMzMzMjP7mZmZmZmZpZT2NlYW4gUGFkCA0UGygvNj1ETFZfaHF6g4wAAAAAAAABAQAAAAAAAAARAAAAAAAAAAAAAAAAAAAAlg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.0,
+      "reverbSend": 0.85,
+      "delaySend": 0.2,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.6,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.4,
+      "max": 1.0
+    },
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.05,
+      "max": 0.85
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.3,
+    "8": 0.5
+  }
+}

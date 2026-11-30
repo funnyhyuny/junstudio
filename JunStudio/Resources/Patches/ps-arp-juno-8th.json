@@ -1,0 +1,48 @@
+{
+  "name": "Arp Juno 8th",
+  "category": "arp",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDGVZwYXJhbXNWcHJlc2V03AQFBgcICQoLDA0ODxARERITERQTFRYXGFdhcnBHYXRlV2FycEhhbGZXYXJwTW9kZVphcnBPY3RhdmVzVWFycE9uV2FycFJhdGVWYXR0YWNrVmNob3J1c1ZjdXRvZmZWbW90aW9uV3JlbGVhc2VZcmVzb25hbmNlIz/jMzMzMzMzIwAAAAAAAAAAI0AAAAAAAAAAIz/wAAAAAAAAIz+pmZmZmZmaIz/czMzMzMzNIz/DMzMzMzMzIz/QAAAAAAAAIz+5mZmZmZmaWEp1bm8gUGFkCA0UGzQ8RExXXWVsc3qBiZOcpa63wMnS2+QAAAAAAAABAQAAAAAAAAAaAAAAAAAAAAAAAAAAAAAA7Q==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.6,
+      "delaySend": 0.08,
+      "buttons": [
+        "HALF TIME",
+        "DELAY",
+        "LOW CUT"
+      ],
+      "category": "arp",
+      "buttonParams": {
+        "0": {
+          "parameter": 11,
+          "off": 0.0,
+          "on": 1.0
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.05,
+      "max": 0.85
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.1,
+    "8": 0.5
+  }
+}

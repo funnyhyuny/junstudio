@@ -1,0 +1,48 @@
+{
+  "name": "Arp Bell 16th",
+  "category": "arp",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDF1ZwYXJhbXNWcHJlc2V03AQFBgcICQoLDA0ODxARERITExQVFhEQEVdhcnBHYXRlV2FycEhhbGZXYXJwTW9kZVphcnBPY3RhdmVzVWFycE9uV2FycFJhdGVWYXR0YWNrVmNob3J1c1ZjdXRvZmZWbW90aW9uV3JlbGVhc2VZcmVzb25hbmNlIz/gAAAAAAAAIwAAAAAAAAAAI0AAAAAAAAAAIz/wAAAAAAAAIz+EeuFHrhR7Iz/JmZmZmZmaIz/oAAAAAAAAWUJlbGwgS2V5cwgNFBs0PERMV11lbHN6gYmTnKWut8DJ0gAAAAAAAAEBAAAAAAAAABgAAAAAAAAAAAAAAAAAAADc",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.6,
+      "delaySend": 0.24,
+      "buttons": [
+        "HALF TIME",
+        "DELAY",
+        "LOW CUT"
+      ],
+      "category": "arp",
+      "buttonParams": {
+        "0": {
+          "parameter": 11,
+          "off": 0.0,
+          "on": 1.0
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.5,
+      "max": 1.0
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.3,
+    "8": 0.5
+  }
+}
