@@ -1,0 +1,33 @@
+{
+  "name": "Velvet Rhodes",
+  "category": "ep",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjP+AAAAAAAAAjP964UeuFHrgjAAAAAAAAAAAjP9ZmZmZmZmYjP6mZmZmZmZpdVmVsdmV0IFJob2RlcwgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJo=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.4,
+      "delaySend": 0.12,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep",
+      "name": "Velvet Rhodes"
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}

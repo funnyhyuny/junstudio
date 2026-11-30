@@ -22,7 +22,8 @@
         "DRIVE",
         "OCTAVE"
       ],
-      "category": "ep"
+      "category": "ep",
+      "name": "Ambient Keys"
     }
   ],
   "macros": [],

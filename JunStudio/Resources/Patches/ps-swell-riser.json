@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Swell Riser",
       "buttonParams": {
         "0": {
           "parameter": 5,

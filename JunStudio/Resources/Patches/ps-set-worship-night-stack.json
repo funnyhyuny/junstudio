@@ -1,0 +1,155 @@
+{
+  "name": "Worship Night Stack",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjP9zMzMzMzM0jP9mZmZmZmZojAAAAAAAAAAAjP9MzMzMzMzNaVGFwZSBQaWFubwgNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAjg==",
+      "keyRange": [
+        60,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.45,
+      "delaySend": 0.08,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ],
+      "category": "piano",
+      "name": "Tape Piano"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjP+AAAAAAAAAjP964UeuFHrgjAAAAAAAAAAAjP9ZmZmZmZmYjP6mZmZmZmZpdVmVsdmV0IFJob2RlcwgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJo=",
+      "keyRange": [
+        60,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -8.0,
+      "reverbSend": 0.4,
+      "delaySend": 0.12,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep",
+      "name": "Velvet Rhodes"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+gAAAAAAAAjP9zMzMzMzM0jP+AAAAAAAAAjP9ZmZmZmZmYjP+mZmZmZmZojP6mZmZmZmZpaQnJlYXRoIFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJc=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.0,
+      "reverbSend": 0.85,
+      "delaySend": 0.16,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Breath Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.35,
+          "on": 0.7
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDAsNDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjAAAAAAAAAAAjP9HrhR64UewjP8cKPXCj1wojP7mZmZmZmZpaUm91bmQgQmFzcwgNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAjg==",
+      "keyRange": [
+        0,
+        59
+      ],
+      "transpose": 0,
+      "volumeDb": -1.4,
+      "reverbSend": 0.0,
+      "delaySend": 0.0,
+      "buttons": [
+        "OCTAVE",
+        "DRIVE",
+        "MONO"
+      ],
+      "category": "synth-bass",
+      "name": "Round Bass"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP9MzMzMzMzMjP+ZmZmZmZmYjAAAAAAAAAAAjP9mZmZmZmZojP8MzMzMzMzNdU3BhcmtsZSBQbHVjawgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJo=",
+      "keyRange": [
+        72,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -10.5,
+      "reverbSend": 0.55,
+      "delaySend": 0.44,
+      "buttons": [
+        "OCTAVE",
+        "GLIDE",
+        "DELAY"
+      ],
+      "category": "synth-lead",
+      "name": "Sparkle Pluck"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 2,
+      "parameter": 0,
+      "min": 0.1,
+      "max": 0.9
+    },
+    {
+      "knob": 8,
+      "layer": 3,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.56
+    },
+    {
+      "knob": 8,
+      "layer": 4,
+      "parameter": 0,
+      "min": 0.4,
+      "max": 1.0
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.4,
+    "8": 0.5
+  }
+}

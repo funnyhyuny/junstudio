@@ -1,0 +1,49 @@
+{
+  "name": "Stack Pad",
+  "category": "pad",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP9ZmZmZmZmYjP+MzMzMzMzMjP+AAAAAAAAAjP9AAAAAAAAAjP+GZmZmZmZojP7mZmZmZmZpZU3RhY2sgUGFkCA0UGygvNj1ETFZfaHF6g4wAAAAAAAABAQAAAAAAAAARAAAAAAAAAAAAAAAAAAAAlg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -3.1,
+      "reverbSend": 0.65,
+      "delaySend": 0.16,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Stack Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.25,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.1,
+      "max": 0.9
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.2,
+    "8": 0.5
+  }
+}

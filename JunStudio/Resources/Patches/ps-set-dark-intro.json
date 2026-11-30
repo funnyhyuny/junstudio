@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "drone",
+      "name": "Dark Drone",
       "buttonParams": {
         "0": {
           "parameter": 5,
@@ -51,7 +52,8 @@
         "DRIVE",
         "OCTAVE"
       ],
-      "category": "ep"
+      "category": "ep",
+      "name": "Ambient Keys"
     }
   ],
   "macros": [

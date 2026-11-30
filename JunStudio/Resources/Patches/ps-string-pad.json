@@ -22,7 +22,8 @@
         "AIR",
         "LOW CUT"
       ],
-      "category": "strings"
+      "category": "strings",
+      "name": "String Pad"
     }
   ],
   "macros": [

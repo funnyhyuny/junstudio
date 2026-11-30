@@ -1,0 +1,109 @@
+{
+  "name": "Dream Keys Wash",
+  "category": "ep",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDDlZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0MDVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP564UeuFHrgjP+ZmZmZmZmYjP+MzMzMzMzMjAAAAAAAAAABaRHJlYW0gS2V5cwgNFBsoLzY9RExWX2hxegAAAAAAAAEBAAAAAAAAAA8AAAAAAAAAAAAAAAAAAACF",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.2,
+      "reverbSend": 0.7,
+      "delaySend": 0.36,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep",
+      "name": "Dream Keys"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLCgwNDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+MzMzMzMzMjP9mZmZmZmZojP8MzMzMzMzMjP+ZmZmZmZmYjP6mZmZmZmZpbU2hpbW1lciBQYWQIDRQbKC82PURMVl9ocXqDAAAAAAAAAQEAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAI8=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.9,
+      "reverbSend": 0.8,
+      "delaySend": 0.2,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Shimmer Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.15,
+          "on": 0.7
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+gAAAAAAAAjP9zMzMzMzM0jP+AAAAAAAAAjP9ZmZmZmZmYjP+mZmZmZmZojP6mZmZmZmZpaQnJlYXRoIFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJc=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.9,
+      "reverbSend": 0.85,
+      "delaySend": 0.16,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Breath Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.35,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.2,
+      "max": 1.0
+    },
+    {
+      "knob": 8,
+      "layer": 2,
+      "parameter": 0,
+      "min": 0.1,
+      "max": 0.9
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.7,
+    "8": 0.5
+  }
+}

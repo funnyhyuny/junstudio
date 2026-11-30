@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Swell Riser",
       "buttonParams": {
         "0": {
           "parameter": 5,
@@ -52,6 +53,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Glass Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,
@@ -81,6 +83,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Soft Air",
       "buttonParams": {
         "0": {
           "parameter": 5,

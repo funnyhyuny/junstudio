@@ -1,0 +1,33 @@
+{
+  "name": "Concert Grand",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP6mZmZmZmZojP+PXCj1wo9cjAAAAAAAAAAAjP9ZmZmZmZmZdQ29uY2VydCBHcmFuZAgNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAkQ==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.7,
+      "reverbSend": 0.4,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ],
+      "category": "piano",
+      "name": "Concert Grand"
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}

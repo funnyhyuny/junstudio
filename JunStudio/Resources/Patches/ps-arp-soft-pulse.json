@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "arp",
+      "name": "Soft Lead",
       "buttonParams": {
         "0": {
           "parameter": 11,

@@ -1,0 +1,42 @@
+{
+  "name": "Cello Swell",
+  "category": "strings",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0KDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+GZmZmZmZojP+AAAAAAAAAjP9ZmZmZmZmYjP7mZmZmZmZojP6mZmZmZmZpbQ2VsbG8gU3dlbGwIDRQbKC82PURMVl9ocXqDAAAAAAAAAQEAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAI8=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.55,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "strings",
+      "name": "Cello Swell"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.7
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.0,
+    "8": 0.5
+  }
+}

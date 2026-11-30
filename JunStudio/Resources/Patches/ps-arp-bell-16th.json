@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "arp",
+      "name": "Bell Keys",
       "buttonParams": {
         "0": {
           "parameter": 11,

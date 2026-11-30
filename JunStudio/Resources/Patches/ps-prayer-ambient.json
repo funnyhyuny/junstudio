@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Prayer Ambient",
       "buttonParams": {
         "0": {
           "parameter": 5,

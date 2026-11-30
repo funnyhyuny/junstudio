@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Prayer Ambient",
       "buttonParams": {
         "0": {
           "parameter": 5,
@@ -51,7 +52,8 @@
         "BRIGHT",
         "SOFT"
       ],
-      "category": "piano"
+      "category": "piano",
+      "name": "Upright Piano"
     }
   ],
   "macros": [

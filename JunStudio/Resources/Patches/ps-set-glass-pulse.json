@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Glass Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,
@@ -52,6 +53,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Pulse Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,

@@ -17,9 +17,9 @@ import JunStudioCore
     @Test func addSongAppendsTemplateAndSaves() async throws {
         let s = await started()
         s.addSong(title: "새 곡")
-        #expect(s.setList.songs.count == 4)
+        #expect(s.setList.songs.count == 5)
         #expect(s.setList.songs.last?.parts.map(\.name) == ["Verse"])
-        #expect(try storedSetList()?.songs.count == 4)
+        #expect(try storedSetList()?.songs.count == 5)
     }
 
     @Test func moveSongKeepsCursorOnSameSong() async {
@@ -34,9 +34,10 @@ import JunStudioCore
         let s = await started()
         await s.navigate(.nextSong)
         await s.navigate(.nextSong)
-        await s.deleteSong(at: 2)
-        #expect(s.setList.songs.count == 2)
-        #expect(s.cursor == SetCursor(song: 1, part: 0))
+        await s.navigate(.nextSong)
+        await s.deleteSong(at: 3)
+        #expect(s.setList.songs.count == 3)
+        #expect(s.cursor == SetCursor(song: 2, part: 0))
     }
 
     @Test func setPartPatchReloadsCurrentLayers() async {

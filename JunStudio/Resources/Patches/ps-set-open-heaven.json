@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Cathedral Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,
@@ -52,6 +53,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Shimmer Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,
@@ -80,7 +82,8 @@
         "DRIVE",
         "OCTAVE"
       ],
-      "category": "ep"
+      "category": "ep",
+      "name": "Bell Keys"
     }
   ],
   "macros": [

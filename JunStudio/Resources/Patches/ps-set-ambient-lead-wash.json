@@ -22,7 +22,8 @@
         "GLIDE",
         "DELAY"
       ],
-      "category": "synth-lead"
+      "category": "synth-lead",
+      "name": "Soft Lead"
     },
     {
       "component": {
@@ -45,6 +46,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Prayer Ambient",
       "buttonParams": {
         "0": {
           "parameter": 5,

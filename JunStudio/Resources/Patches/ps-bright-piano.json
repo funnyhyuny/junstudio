@@ -22,7 +22,8 @@
         "BRIGHT",
         "SOFT"
       ],
-      "category": "piano"
+      "category": "piano",
+      "name": "Bright Piano"
     }
   ],
   "macros": [],

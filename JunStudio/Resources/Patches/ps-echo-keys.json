@@ -1,0 +1,33 @@
+{
+  "name": "Echo Keys",
+  "category": "ep",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDDlZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0MDVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjP9ZmZmZmZmYjP+GZmZmZmZojAAAAAAAAAABZRWNobyBLZXlzCA0UGygvNj1ETFZfaHF6AAAAAAAAAQEAAAAAAAAADwAAAAAAAAAAAAAAAAAAAIQ=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.5,
+      "reverbSend": 0.7,
+      "delaySend": 0.56,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep",
+      "name": "Echo Keys"
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}

@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Bright Hope Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,

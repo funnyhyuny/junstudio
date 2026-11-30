@@ -1,0 +1,65 @@
+{
+  "name": "Split - Lofi Bass | EP",
+  "category": "synth-bass",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDDlZwYXJhbXNWcHJlc2V01gQFBgcICQoLDAsNDVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjAAAAAAAAAAAjP8wo9cKPXCkjP8mZmZmZmZpZTG9maSBCYXNzCA0UGygvNj1ETFZfaHF6AAAAAAAAAQEAAAAAAAAADwAAAAAAAAAAAAAAAAAAAIQ=",
+      "keyRange": [
+        0,
+        59
+      ],
+      "transpose": 0,
+      "volumeDb": -1.4,
+      "reverbSend": 0.05,
+      "delaySend": 0.0,
+      "buttons": [
+        "OCTAVE",
+        "DRIVE",
+        "MONO"
+      ],
+      "category": "synth-bass",
+      "name": "Lofi Bass"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjP+GZmZmZmZojP+PXCj1wo9cjAAAAAAAAAAAjP9MzMzMzMzMjP7mZmZmZmZpYU3RhZ2UgRVAIDRQbKC82PURMVl9ocXqDjAAAAAAAAAEBAAAAAAAAABEAAAAAAAAAAAAAAAAAAACV",
+      "keyRange": [
+        60,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.2,
+      "reverbSend": 0.35,
+      "delaySend": 0.16,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep",
+      "name": "Stage EP"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.44
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.0,
+    "8": 0.5
+  }
+}

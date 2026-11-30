@@ -1,0 +1,42 @@
+{
+  "name": "Round Bass",
+  "category": "synth-bass",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDAsNDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjAAAAAAAAAAAjP9HrhR64UewjP8cKPXCj1wojP7mZmZmZmZpaUm91bmQgQmFzcwgNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAjg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.4,
+      "reverbSend": 0.0,
+      "delaySend": 0.0,
+      "buttons": [
+        "OCTAVE",
+        "DRIVE",
+        "MONO"
+      ],
+      "category": "synth-bass",
+      "name": "Round Bass"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.56
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.0,
+    "8": 0.5
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "name": "Night Prayer",
+  "category": "pad",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+MzMzMzMzMjP+AAAAAAAAAjP9Cj1wo9cKQjP9MzMzMzMzMjP+mZmZmZmZojP8MzMzMzMzNZTmlnaHQgUGFkCA0UGygvNj1ETFZfaHF6g4wAAAAAAAABAQAAAAAAAAARAAAAAAAAAAAAAAAAAAAAlg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.2,
+      "reverbSend": 0.75,
+      "delaySend": 0.12,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Night Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.3,
+          "on": 0.7
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDDlZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0MDVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjP9ZmZmZmZmYjP+GZmZmZmZojAAAAAAAAAABZRWNobyBLZXlzCA0UGygvNj1ETFZfaHF6AAAAAAAAAQEAAAAAAAAADwAAAAAAAAAAAAAAAAAAAIQ=",
+      "keyRange": [
+        60,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.9,
+      "reverbSend": 0.7,
+      "delaySend": 0.56,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep",
+      "name": "Echo Keys"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0KDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+GZmZmZmZojP+AAAAAAAAAjP9ZmZmZmZmYjP7mZmZmZmZojP6mZmZmZmZpbQ2VsbG8gU3dlbGwIDRQbKC82PURMVl9ocXqDAAAAAAAAAQEAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAI8=",
+      "keyRange": [
+        0,
+        59
+      ],
+      "transpose": 0,
+      "volumeDb": -6.0,
+      "reverbSend": 0.55,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "strings",
+      "name": "Cello Swell"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.52
+    },
+    {
+      "knob": 8,
+      "layer": 2,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.7
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.15,
+    "8": 0.5
+  }
+}

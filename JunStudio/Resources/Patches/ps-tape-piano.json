@@ -1,0 +1,33 @@
+{
+  "name": "Tape Piano",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjP9zMzMzMzM0jP9mZmZmZmZojAAAAAAAAAAAjP9MzMzMzMzNaVGFwZSBQaWFubwgNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAjg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.45,
+      "delaySend": 0.08,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ],
+      "category": "piano",
+      "name": "Tape Piano"
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}

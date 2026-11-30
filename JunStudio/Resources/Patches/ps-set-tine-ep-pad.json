@@ -22,7 +22,8 @@
         "DRIVE",
         "OCTAVE"
       ],
-      "category": "ep"
+      "category": "ep",
+      "name": "Tine EP"
     },
     {
       "component": {
@@ -45,6 +46,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Warm Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,

@@ -1,0 +1,49 @@
+{
+  "name": "Breath Pad",
+  "category": "pad",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+gAAAAAAAAjP9zMzMzMzM0jP+AAAAAAAAAjP9ZmZmZmZmYjP+mZmZmZmZojP6mZmZmZmZpaQnJlYXRoIFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJc=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.7,
+      "reverbSend": 0.85,
+      "delaySend": 0.16,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Breath Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.35,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.1,
+      "max": 0.9
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.4,
+    "8": 0.5
+  }
+}

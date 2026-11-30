@@ -1,0 +1,49 @@
+{
+  "name": "Sanctuary Pad",
+  "category": "pad",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+MzMzMzMzMjP+GZmZmZmZojP9hR64UeuFIjP8mZmZmZmZojP+gAAAAAAAAjP6mZmZmZmZpdU2FuY3R1YXJ5IFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJo=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.8,
+      "delaySend": 0.12,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Sanctuary Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.2,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.76
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.35,
+    "8": 0.5
+  }
+}

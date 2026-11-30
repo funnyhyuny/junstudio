@@ -1,0 +1,72 @@
+{
+  "name": "Grand & Sanctuary",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP6mZmZmZmZojP+PXCj1wo9cjAAAAAAAAAAAjP9ZmZmZmZmZdQ29uY2VydCBHcmFuZAgNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAkQ==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.7,
+      "reverbSend": 0.4,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ],
+      "category": "piano",
+      "name": "Concert Grand"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+MzMzMzMzMjP+GZmZmZmZojP9hR64UeuFIjP8mZmZmZmZojP+gAAAAAAAAjP6mZmZmZmZpdU2FuY3R1YXJ5IFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJo=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.0,
+      "reverbSend": 0.8,
+      "delaySend": 0.12,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Sanctuary Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.2,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.76
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.35,
+    "8": 0.5
+  }
+}

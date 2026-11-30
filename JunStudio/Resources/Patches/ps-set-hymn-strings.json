@@ -1,0 +1,109 @@
+{
+  "name": "Hymn Strings",
+  "category": "pad",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0LDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP9zMzMzMzM0jP+GZmZmZmZojP9cKPXCj1wojP9AAAAAAAAAjP9ZmZmZmZmZaSHltbiBDaG9pcggNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAjg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.7,
+      "reverbSend": 0.65,
+      "delaySend": 0.04,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Hymn Choir",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.25,
+          "on": 0.7
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0KDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+GZmZmZmZojP+AAAAAAAAAjP9ZmZmZmZmYjP7mZmZmZmZojP6mZmZmZmZpbQ2VsbG8gU3dlbGwIDRQbKC82PURMVl9ocXqDAAAAAAAAAQEAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAI8=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.0,
+      "reverbSend": 0.55,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "strings",
+      "name": "Cello Swell"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+AAAAAAAAAjP+ZmZmZmZmYjP9zMzMzMzM0jP8MzMzMzMzMjP+GZmZmZmZojP6mZmZmZmZpaU3RyaW5nIFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJc=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.9,
+      "reverbSend": 0.55,
+      "delaySend": 0.04,
+      "buttons": [
+        "OCTAVE",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "strings",
+      "name": "String Pad"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.72
+    },
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.7
+    },
+    {
+      "knob": 8,
+      "layer": 2,
+      "parameter": 0,
+      "min": 0.05,
+      "max": 0.85
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.1,
+    "8": 0.5
+  }
+}

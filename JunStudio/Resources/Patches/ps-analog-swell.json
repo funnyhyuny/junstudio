@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Analog Swell",
       "buttonParams": {
         "0": {
           "parameter": 5,

@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "arp",
+      "name": "Pluck",
       "buttonParams": {
         "0": {
           "parameter": 11,
@@ -52,6 +53,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Warm Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,

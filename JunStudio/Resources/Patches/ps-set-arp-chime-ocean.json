@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "arp",
+      "name": "Chime Pluck",
       "buttonParams": {
         "0": {
           "parameter": 11,
@@ -52,6 +53,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Ocean Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,

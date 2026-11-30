@@ -1,0 +1,49 @@
+{
+  "name": "Hymn Choir",
+  "category": "pad",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0LDlZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP9zMzMzMzM0jP+GZmZmZmZojP9cKPXCj1wojP9AAAAAAAAAjP9ZmZmZmZmZaSHltbiBDaG9pcggNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAjg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.7,
+      "reverbSend": 0.65,
+      "delaySend": 0.04,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Hymn Choir",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.25,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.72
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.1,
+    "8": 0.5
+  }
+}

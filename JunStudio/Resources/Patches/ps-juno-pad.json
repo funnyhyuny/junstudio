@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Juno Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,

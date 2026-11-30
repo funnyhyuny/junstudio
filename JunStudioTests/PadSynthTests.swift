@@ -19,7 +19,7 @@ import JunStudioCore
         let lib = TestPatches.library()
         #expect(lib.problems.isEmpty)
         let patches = padStudioPatches(lib)
-        #expect(patches.count >= 77)
+        #expect(patches.count >= 127)
         #expect(lib.all.count >= 80)   // spec 6: 80 patches
         for p in patches {
             let e = try makeEngine()

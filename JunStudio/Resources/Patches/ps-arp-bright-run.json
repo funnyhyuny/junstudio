@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "arp",
+      "name": "Bright Lead",
       "buttonParams": {
         "0": {
           "parameter": 11,

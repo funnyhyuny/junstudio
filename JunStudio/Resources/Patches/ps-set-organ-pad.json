@@ -23,6 +23,7 @@
         "PERC"
       ],
       "category": "organ",
+      "name": "Soft Organ",
       "buttonParams": {
         "0": {
           "parameter": 4,
@@ -52,6 +53,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Cathedral Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,

@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "drone",
+      "name": "Dark Drone",
       "buttonParams": {
         "0": {
           "parameter": 5,

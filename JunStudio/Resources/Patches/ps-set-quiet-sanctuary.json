@@ -1,0 +1,95 @@
+{
+  "name": "Quiet Sanctuary",
+  "category": "piano",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP564UeuFHrgjP7mZmZmZmZojP+AAAAAAAAAjAAAAAAAAAAAjP9MzMzMzMzNaRmVsdCBQaWFubwgNFBsoLzY9RExWX2hxeoMAAAAAAAABAQAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAjg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.4,
+      "reverbSend": 0.5,
+      "delaySend": 0.08,
+      "buttons": [
+        "OCTAVE",
+        "BRIGHT",
+        "SOFT"
+      ],
+      "category": "piano",
+      "name": "Felt Piano"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDDlZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0MDVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP5R64UeuFHsjP9ZmZmZmZmYjP+GZmZmZmZojAAAAAAAAAABZRWNobyBLZXlzCA0UGygvNj1ETFZfaHF6AAAAAAAAAQEAAAAAAAAADwAAAAAAAAAAAAAAAAAAAIQ=",
+      "keyRange": [
+        60,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -8.0,
+      "reverbSend": 0.7,
+      "delaySend": 0.56,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep",
+      "name": "Echo Keys"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+MzMzMzMzMjP+GZmZmZmZojP9hR64UeuFIjP8mZmZmZmZojP+gAAAAAAAAjP6mZmZmZmZpdU2FuY3R1YXJ5IFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJo=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.0,
+      "reverbSend": 0.8,
+      "delaySend": 0.12,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Sanctuary Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.2,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 2,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.76
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.35,
+    "8": 0.5
+  }
+}

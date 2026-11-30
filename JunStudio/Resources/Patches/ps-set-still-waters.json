@@ -1,0 +1,109 @@
+{
+  "name": "Still Waters",
+  "category": "pad",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP+MzMzMzMzMjP+GZmZmZmZojP9hR64UeuFIjP8mZmZmZmZojP+gAAAAAAAAjP6mZmZmZmZpdU2FuY3R1YXJ5IFBhZAgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJo=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -1.9,
+      "reverbSend": 0.8,
+      "delaySend": 0.12,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Sanctuary Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.2,
+          "on": 0.7
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP9zMzMzMzM0jP+AAAAAAAAAjP+TMzMzMzM0jP8mZmZmZmZojP+ZmZmZmZmZZR2xhc3MgUGFkCA0UGygvNj1ETFZfaHF6gwAAAAAAAAEBAAAAAAAAABAAAAAAAAAAAAAAAAAAAACN",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -8.0,
+      "reverbSend": 0.75,
+      "delaySend": 0.24,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Glass Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.2,
+          "on": 0.7
+        }
+      }
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDD1ZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0ODVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP6mZmZmZmZojP9MzMzMzMzMjP+GZmZmZmZojAAAAAAAAAAAjP+AAAAAAAABcQW1iaWVudCBLZXlzCA0UGygvNj1ETFZfaHF6gwAAAAAAAAEBAAAAAAAAABAAAAAAAAAAAAAAAAAAAACQ",
+      "keyRange": [
+        72,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -8.0,
+      "reverbSend": 0.85,
+      "delaySend": 0.4,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep",
+      "name": "Ambient Keys"
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.0,
+      "max": 0.76
+    },
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.3,
+      "max": 1.0
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.4,
+    "8": 0.5
+  }
+}

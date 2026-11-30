@@ -22,7 +22,8 @@
         "DRIVE",
         "MONO"
       ],
-      "category": "synth-bass"
+      "category": "synth-bass",
+      "name": "808 Sub"
     }
   ],
   "macros": [

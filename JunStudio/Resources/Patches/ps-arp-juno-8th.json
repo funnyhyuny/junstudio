@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "arp",
+      "name": "Juno Pad",
       "buttonParams": {
         "0": {
           "parameter": 11,

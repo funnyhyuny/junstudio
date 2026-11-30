@@ -22,7 +22,8 @@
         "GLIDE",
         "DELAY"
       ],
-      "category": "synth-lead"
+      "category": "synth-lead",
+      "name": "Synth Brass"
     },
     {
       "component": {
@@ -44,7 +45,8 @@
         "DRIVE",
         "MONO"
       ],
-      "category": "synth-bass"
+      "category": "synth-bass",
+      "name": "Analog Bass"
     }
   ],
   "macros": [

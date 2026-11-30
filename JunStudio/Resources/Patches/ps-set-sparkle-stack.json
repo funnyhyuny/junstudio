@@ -1,0 +1,79 @@
+{
+  "name": "Sparkle & Stack",
+  "category": "synth-lead",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP4R64UeuFHsjP9MzMzMzMzMjP+ZmZmZmZmYjAAAAAAAAAAAjP9mZmZmZmZojP8MzMzMzMzNdU3BhcmtsZSBQbHVjawgNFBsoLzY9RExWX2hxeoOMAAAAAAAAAQEAAAAAAAAAEQAAAAAAAAAAAAAAAAAAAJo=",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.9,
+      "reverbSend": 0.55,
+      "delaySend": 0.44,
+      "buttons": [
+        "OCTAVE",
+        "GLIDE",
+        "DELAY"
+      ],
+      "category": "synth-lead",
+      "name": "Sparkle Pluck"
+    },
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDEFZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0OD1ZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP9ZmZmZmZmYjP+MzMzMzMzMjP+AAAAAAAAAjP9AAAAAAAAAjP+GZmZmZmZojP7mZmZmZmZpZU3RhY2sgUGFkCA0UGygvNj1ETFZfaHF6g4wAAAAAAAABAQAAAAAAAAARAAAAAAAAAAAAAAAAAAAAlg==",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -6.9,
+      "reverbSend": 0.65,
+      "delaySend": 0.16,
+      "buttons": [
+        "MOD",
+        "AIR",
+        "LOW CUT"
+      ],
+      "category": "pad",
+      "name": "Stack Pad",
+      "buttonParams": {
+        "0": {
+          "parameter": 5,
+          "off": 0.25,
+          "on": 0.7
+        }
+      }
+    }
+  ],
+  "macros": [
+    {
+      "knob": 8,
+      "layer": 0,
+      "parameter": 0,
+      "min": 0.4,
+      "max": 1.0
+    },
+    {
+      "knob": 8,
+      "layer": 1,
+      "parameter": 0,
+      "min": 0.1,
+      "max": 0.9
+    }
+  ],
+  "knobDefaults": {
+    "4": 0.2,
+    "8": 0.5
+  }
+}

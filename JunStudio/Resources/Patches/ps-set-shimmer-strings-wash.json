@@ -22,7 +22,8 @@
         "AIR",
         "LOW CUT"
       ],
-      "category": "strings"
+      "category": "strings",
+      "name": "Shimmer Strings"
     },
     {
       "component": {
@@ -45,6 +46,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Bright Hope Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,

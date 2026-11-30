@@ -23,6 +23,7 @@
         "PERC"
       ],
       "category": "organ",
+      "name": "Rock Organ",
       "buttonParams": {
         "0": {
           "parameter": 4,

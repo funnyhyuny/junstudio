@@ -1,0 +1,33 @@
+{
+  "name": "Dream Keys",
+  "category": "ep",
+  "layers": [
+    {
+      "component": {
+        "type": "aumu",
+        "subtype": "pdst",
+        "manufacturer": "JunS"
+      },
+      "state": "YnBsaXN0MDDSAQIDDlZwYXJhbXNWcHJlc2V01gQFBgcICQoLDA0MDVZhdHRhY2tWY2hvcnVzVmN1dG9mZlZtb3Rpb25XcmVsZWFzZVlyZXNvbmFuY2UjP564UeuFHrgjP+ZmZmZmZmYjP+MzMzMzMzMjAAAAAAAAAABaRHJlYW0gS2V5cwgNFBsoLzY9RExWX2hxegAAAAAAAAEBAAAAAAAAAA8AAAAAAAAAAAAAAAAAAACF",
+      "keyRange": [
+        0,
+        127
+      ],
+      "transpose": 0,
+      "volumeDb": -2.2,
+      "reverbSend": 0.7,
+      "delaySend": 0.36,
+      "buttons": [
+        "TREMOLO",
+        "DRIVE",
+        "OCTAVE"
+      ],
+      "category": "ep",
+      "name": "Dream Keys"
+    }
+  ],
+  "macros": [],
+  "knobDefaults": {
+    "4": 0.0
+  }
+}

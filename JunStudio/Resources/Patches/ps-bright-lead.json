@@ -22,7 +22,8 @@
         "GLIDE",
         "DELAY"
       ],
-      "category": "synth-lead"
+      "category": "synth-lead",
+      "name": "Bright Lead"
     }
   ],
   "macros": [

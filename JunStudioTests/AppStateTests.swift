@@ -14,7 +14,7 @@ import JunStudioCore
 
     @Test func firstRunCopiesExampleSetlist() async {
         let s = await started()
-        #expect(s.setList.songs.count == 3)
+        #expect(s.setList.songs.count == 4)
         #expect(s.cursor == SetCursor(song: 0, part: 0))
         #expect(s.problems.isEmpty)
     }
@@ -64,7 +64,7 @@ import JunStudioCore
         _ = await started()
         try Data("{garbage".utf8).write(to: root.appendingPathComponent("setlist.json"))
         let t = await started()
-        #expect(t.setList.songs.count == 3)
+        #expect(t.setList.songs.count == 4)
         #expect(!t.problems.isEmpty)
     }
 

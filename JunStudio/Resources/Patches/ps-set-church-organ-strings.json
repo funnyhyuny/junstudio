@@ -23,6 +23,7 @@
         "PERC"
       ],
       "category": "organ",
+      "name": "Church Organ",
       "buttonParams": {
         "0": {
           "parameter": 4,
@@ -51,7 +52,8 @@
         "AIR",
         "LOW CUT"
       ],
-      "category": "strings"
+      "category": "strings",
+      "name": "Low Strings"
     }
   ],
   "macros": [

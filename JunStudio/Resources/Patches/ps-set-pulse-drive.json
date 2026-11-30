@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "pad",
+      "name": "Pulse Pad",
       "buttonParams": {
         "0": {
           "parameter": 5,
@@ -51,7 +52,8 @@
         "DRIVE",
         "MONO"
       ],
-      "category": "synth-bass"
+      "category": "synth-bass",
+      "name": "Sub Bass"
     }
   ],
   "macros": [

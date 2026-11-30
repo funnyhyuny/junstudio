@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "arp",
+      "name": "Poly Synth",
       "buttonParams": {
         "0": {
           "parameter": 11,

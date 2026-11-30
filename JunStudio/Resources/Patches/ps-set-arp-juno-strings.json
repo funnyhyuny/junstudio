@@ -23,6 +23,7 @@
         "LOW CUT"
       ],
       "category": "arp",
+      "name": "Juno Pad",
       "buttonParams": {
         "0": {
           "parameter": 11,
@@ -51,7 +52,8 @@
         "AIR",
         "LOW CUT"
       ],
-      "category": "strings"
+      "category": "strings",
+      "name": "Slow Strings"
     }
   ],
   "macros": [

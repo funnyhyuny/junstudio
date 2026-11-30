@@ -22,7 +22,8 @@
         "DRIVE",
         "MONO"
       ],
-      "category": "synth-bass"
+      "category": "synth-bass",
+      "name": "Sub Bass"
     },
     {
       "component": {
@@ -44,7 +45,8 @@
         "BRIGHT",
         "SOFT"
       ],
-      "category": "piano"
+      "category": "piano",
+      "name": "Grand Piano"
     }
   ],
   "macros": [

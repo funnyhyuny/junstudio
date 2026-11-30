@@ -7,13 +7,18 @@
       "tempo": 64,
       "parts": [
         {
+          "name": "Intro",
+          "patch": "Still Waters",
+          "overrides": {}
+        },
+        {
           "name": "Verse",
-          "patch": "Warm Pad",
+          "patch": "Quiet Sanctuary",
           "overrides": {}
         },
         {
           "name": "Chorus",
-          "patch": "Felt Piano",
+          "patch": "Grand & Sanctuary",
           "overrides": {}
         }
       ]
@@ -25,17 +30,17 @@
       "parts": [
         {
           "name": "Verse",
-          "patch": "Felt Piano",
+          "patch": "Upright & Air",
           "overrides": {}
         },
         {
           "name": "Chorus",
-          "patch": "String Pad",
+          "patch": "Full Band Keys",
           "overrides": {}
         },
         {
           "name": "Bridge",
-          "patch": "Warm Pad",
+          "patch": "Echo Prayer",
           "overrides": {}
         }
       ]
@@ -47,17 +52,669 @@
       "parts": [
         {
           "name": "Intro",
-          "patch": "Warm Pad",
+          "patch": "Stage EP & Pad",
           "overrides": {}
         },
         {
           "name": "Verse",
-          "patch": "Felt Piano",
+          "patch": "Split - Lofi Bass | EP",
           "overrides": {}
         },
         {
           "name": "Chorus",
+          "patch": "Stack Anthem",
+          "overrides": {}
+        }
+      ]
+    },
+    {
+      "title": "프리셋 둘러보기",
+      "key": "C",
+      "tempo": 72,
+      "parts": [
+        {
+          "name": "Ambient Lead Wash",
+          "patch": "Ambient Lead Wash",
+          "overrides": {}
+        },
+        {
+          "name": "Anthem Build",
+          "patch": "Anthem Build",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Chime & Ocean",
+          "patch": "Arp Chime & Ocean",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Glass & Cathedral",
+          "patch": "Arp Glass & Cathedral",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Juno & Strings",
+          "patch": "Arp Juno & Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Pluck & Warm Pad",
+          "patch": "Arp Pluck & Warm Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Atmosphere Wash",
+          "patch": "Atmosphere Wash",
+          "overrides": {}
+        },
+        {
+          "name": "Bell Choir",
+          "patch": "Bell Choir",
+          "overrides": {}
+        },
+        {
+          "name": "Brass Hits",
+          "patch": "Brass Hits",
+          "overrides": {}
+        },
+        {
+          "name": "Church Organ & Strings",
+          "patch": "Church Organ & Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Dark EP & Air",
+          "patch": "Dark EP & Air",
+          "overrides": {}
+        },
+        {
+          "name": "Dark Intro",
+          "patch": "Dark Intro",
+          "overrides": {}
+        },
+        {
+          "name": "Dream Keys Wash",
+          "patch": "Dream Keys Wash",
+          "overrides": {}
+        },
+        {
+          "name": "Echo Prayer",
+          "patch": "Echo Prayer",
+          "overrides": {}
+        },
+        {
+          "name": "Felt & Air",
+          "patch": "Felt & Air",
+          "overrides": {}
+        },
+        {
+          "name": "Flute & Air",
+          "patch": "Flute & Air",
+          "overrides": {}
+        },
+        {
+          "name": "Full Band Keys",
+          "patch": "Full Band Keys",
+          "overrides": {}
+        },
+        {
+          "name": "Glass & Pulse",
+          "patch": "Glass & Pulse",
+          "overrides": {}
+        },
+        {
+          "name": "Gospel Stack",
+          "patch": "Gospel Stack",
+          "overrides": {}
+        },
+        {
+          "name": "Grand Ambient Wash",
+          "patch": "Grand Ambient Wash",
+          "overrides": {}
+        },
+        {
+          "name": "Grand & Cello",
+          "patch": "Grand & Cello",
+          "overrides": {}
+        },
+        {
+          "name": "Grand & Juno",
+          "patch": "Grand & Juno",
+          "overrides": {}
+        },
+        {
+          "name": "Grand & Sanctuary",
+          "patch": "Grand & Sanctuary",
+          "overrides": {}
+        },
+        {
+          "name": "Grand & Slow Strings",
+          "patch": "Grand & Slow Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Hymn & Organ",
+          "patch": "Hymn & Organ",
+          "overrides": {}
+        },
+        {
+          "name": "Hymn Strings",
+          "patch": "Hymn Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Hymn Strings",
+          "patch": "Hymn Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Keys & Shimmer",
+          "patch": "Keys & Shimmer",
+          "overrides": {}
+        },
+        {
+          "name": "Morning Light",
+          "patch": "Morning Light",
+          "overrides": {}
+        },
+        {
+          "name": "Night Prayer",
+          "patch": "Night Prayer",
+          "overrides": {}
+        },
+        {
+          "name": "Open Heaven",
+          "patch": "Open Heaven",
+          "overrides": {}
+        },
+        {
+          "name": "Organ & Pad",
+          "patch": "Organ & Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Piano & Strings",
+          "patch": "Piano & Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Pluck & Pad",
+          "patch": "Pluck & Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Prayer Room",
+          "patch": "Prayer Room",
+          "overrides": {}
+        },
+        {
+          "name": "Pulse Drive",
+          "patch": "Pulse Drive",
+          "overrides": {}
+        },
+        {
+          "name": "Quiet Sanctuary",
+          "patch": "Quiet Sanctuary",
+          "overrides": {}
+        },
+        {
+          "name": "Quiet Sanctuary",
+          "patch": "Quiet Sanctuary",
+          "overrides": {}
+        },
+        {
+          "name": "Shimmer Strings Wash",
+          "patch": "Shimmer Strings Wash",
+          "overrides": {}
+        },
+        {
+          "name": "Sparkle & Stack",
+          "patch": "Sparkle & Stack",
+          "overrides": {}
+        },
+        {
+          "name": "Split - 808 | Pluck",
+          "patch": "Split - 808 | Pluck",
+          "overrides": {}
+        },
+        {
+          "name": "Split - Bass | Pad",
+          "patch": "Split - Bass | Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Split - Bass | Piano",
+          "patch": "Split - Bass | Piano",
+          "overrides": {}
+        },
+        {
+          "name": "Split - Lofi Bass | EP",
+          "patch": "Split - Lofi Bass | EP",
+          "overrides": {}
+        },
+        {
+          "name": "Split - Round Bass | Grand",
+          "patch": "Split - Round Bass | Grand",
+          "overrides": {}
+        },
+        {
+          "name": "Split - Round Bass | Rhodes",
+          "patch": "Split - Round Bass | Rhodes",
+          "overrides": {}
+        },
+        {
+          "name": "Stack Anthem",
+          "patch": "Stack Anthem",
+          "overrides": {}
+        },
+        {
+          "name": "Stage EP & Pad",
+          "patch": "Stage EP & Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Still Waters",
+          "patch": "Still Waters",
+          "overrides": {}
+        },
+        {
+          "name": "Strings & Pad",
+          "patch": "Strings & Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Tape Piano & Night",
+          "patch": "Tape Piano & Night",
+          "overrides": {}
+        },
+        {
+          "name": "Tine EP & Pad",
+          "patch": "Tine EP & Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Upright & Air",
+          "patch": "Upright & Air",
+          "overrides": {}
+        },
+        {
+          "name": "Upright & Ocean",
+          "patch": "Upright & Ocean",
+          "overrides": {}
+        },
+        {
+          "name": "Velvet Rhodes & Pad",
+          "patch": "Velvet Rhodes & Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Worship Night Stack",
+          "patch": "Worship Night Stack",
+          "overrides": {}
+        },
+        {
+          "name": "808 Sub",
+          "patch": "808 Sub",
+          "overrides": {}
+        },
+        {
+          "name": "Ambient Keys",
+          "patch": "Ambient Keys",
+          "overrides": {}
+        },
+        {
+          "name": "Analog Bass",
+          "patch": "Analog Bass",
+          "overrides": {}
+        },
+        {
+          "name": "Analog Swell",
+          "patch": "Analog Swell",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Bell 16th",
+          "patch": "Arp Bell 16th",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Bright Run",
+          "patch": "Arp Bright Run",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Chime 8th",
+          "patch": "Arp Chime 8th",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Glass Triplet",
+          "patch": "Arp Glass Triplet",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Juno 8th",
+          "patch": "Arp Juno 8th",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Pluck 16th",
+          "patch": "Arp Pluck 16th",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Poly Down",
+          "patch": "Arp Poly Down",
+          "overrides": {}
+        },
+        {
+          "name": "Arp Soft Pulse",
+          "patch": "Arp Soft Pulse",
+          "overrides": {}
+        },
+        {
+          "name": "Bell Keys",
+          "patch": "Bell Keys",
+          "overrides": {}
+        },
+        {
+          "name": "Breath Pad",
+          "patch": "Breath Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Bright Hope Pad",
+          "patch": "Bright Hope Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Bright Lead",
+          "patch": "Bright Lead",
+          "overrides": {}
+        },
+        {
+          "name": "Bright Piano",
+          "patch": "Bright Piano",
+          "overrides": {}
+        },
+        {
+          "name": "Bright Strings",
+          "patch": "Bright Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Cathedral Pad",
+          "patch": "Cathedral Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Cello Swell",
+          "patch": "Cello Swell",
+          "overrides": {}
+        },
+        {
+          "name": "Chime Pluck",
+          "patch": "Chime Pluck",
+          "overrides": {}
+        },
+        {
+          "name": "Choir Pad",
+          "patch": "Choir Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Church Organ",
+          "patch": "Church Organ",
+          "overrides": {}
+        },
+        {
+          "name": "Concert Grand",
+          "patch": "Concert Grand",
+          "overrides": {}
+        },
+        {
+          "name": "Dark Drone",
+          "patch": "Dark Drone",
+          "overrides": {}
+        },
+        {
+          "name": "Dark EP",
+          "patch": "Dark EP",
+          "overrides": {}
+        },
+        {
+          "name": "Dream Keys",
+          "patch": "Dream Keys",
+          "overrides": {}
+        },
+        {
+          "name": "Echo Keys",
+          "patch": "Echo Keys",
+          "overrides": {}
+        },
+        {
+          "name": "Electric Keys",
+          "patch": "Electric Keys",
+          "overrides": {}
+        },
+        {
+          "name": "Felt Piano",
+          "patch": "Felt Piano",
+          "overrides": {}
+        },
+        {
+          "name": "Flute Lead",
+          "patch": "Flute Lead",
+          "overrides": {}
+        },
+        {
+          "name": "Glass Bells",
+          "patch": "Glass Bells",
+          "overrides": {}
+        },
+        {
+          "name": "Glass Pad",
+          "patch": "Glass Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Gospel Organ",
+          "patch": "Gospel Organ",
+          "overrides": {}
+        },
+        {
+          "name": "Grand Piano Ambient",
+          "patch": "Grand Piano Ambient",
+          "overrides": {}
+        },
+        {
+          "name": "Grand Piano",
+          "patch": "Grand Piano",
+          "overrides": {}
+        },
+        {
+          "name": "Horn Swell",
+          "patch": "Horn Swell",
+          "overrides": {}
+        },
+        {
+          "name": "Hymn Choir",
+          "patch": "Hymn Choir",
+          "overrides": {}
+        },
+        {
+          "name": "Juno Pad",
+          "patch": "Juno Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Lofi Bass",
+          "patch": "Lofi Bass",
+          "overrides": {}
+        },
+        {
+          "name": "Low Strings",
+          "patch": "Low Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Night Pad",
+          "patch": "Night Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Ocean Pad",
+          "patch": "Ocean Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Pluck",
+          "patch": "Pluck",
+          "overrides": {}
+        },
+        {
+          "name": "Poly Synth",
+          "patch": "Poly Synth",
+          "overrides": {}
+        },
+        {
+          "name": "Prayer Ambient",
+          "patch": "Prayer Ambient",
+          "overrides": {}
+        },
+        {
+          "name": "Pulse Pad",
+          "patch": "Pulse Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Rock Organ",
+          "patch": "Rock Organ",
+          "overrides": {}
+        },
+        {
+          "name": "Round Bass",
+          "patch": "Round Bass",
+          "overrides": {}
+        },
+        {
+          "name": "Sanctuary Pad",
+          "patch": "Sanctuary Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Shimmer Pad",
+          "patch": "Shimmer Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Shimmer Strings",
+          "patch": "Shimmer Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Slow Strings",
+          "patch": "Slow Strings",
+          "overrides": {}
+        },
+        {
+          "name": "Soft Air",
+          "patch": "Soft Air",
+          "overrides": {}
+        },
+        {
+          "name": "Soft Lead",
+          "patch": "Soft Lead",
+          "overrides": {}
+        },
+        {
+          "name": "Soft Organ",
+          "patch": "Soft Organ",
+          "overrides": {}
+        },
+        {
+          "name": "Sparkle Pluck",
+          "patch": "Sparkle Pluck",
+          "overrides": {}
+        },
+        {
+          "name": "Stack Pad",
+          "patch": "Stack Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Stage EP",
+          "patch": "Stage EP",
+          "overrides": {}
+        },
+        {
+          "name": "String Pad",
           "patch": "String Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Sub Bass",
+          "patch": "Sub Bass",
+          "overrides": {}
+        },
+        {
+          "name": "Supersaw",
+          "patch": "Supersaw",
+          "overrides": {}
+        },
+        {
+          "name": "Swell Riser",
+          "patch": "Swell Riser",
+          "overrides": {}
+        },
+        {
+          "name": "Synth Bass",
+          "patch": "Synth Bass",
+          "overrides": {}
+        },
+        {
+          "name": "Synth Brass",
+          "patch": "Synth Brass",
+          "overrides": {}
+        },
+        {
+          "name": "Tape Piano",
+          "patch": "Tape Piano",
+          "overrides": {}
+        },
+        {
+          "name": "Tine EP",
+          "patch": "Tine EP",
+          "overrides": {}
+        },
+        {
+          "name": "Upright Keys",
+          "patch": "Upright Keys",
+          "overrides": {}
+        },
+        {
+          "name": "Upright Piano Ambient",
+          "patch": "Upright Piano Ambient",
+          "overrides": {}
+        },
+        {
+          "name": "Upright Piano",
+          "patch": "Upright Piano",
+          "overrides": {}
+        },
+        {
+          "name": "Velvet Rhodes",
+          "patch": "Velvet Rhodes",
+          "overrides": {}
+        },
+        {
+          "name": "Warm Pad",
+          "patch": "Warm Pad",
+          "overrides": {}
+        },
+        {
+          "name": "Wurli Keys",
+          "patch": "Wurli Keys",
           "overrides": {}
         }
       ]
